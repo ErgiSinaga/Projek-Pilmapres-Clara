@@ -35,7 +35,7 @@ export function mascotSVG(state = {}, { animated = true, size = 400 } = {}) {
 }
 
 // Komponen hidup. host = elemen kontainer. Hanya SATU instance beranimasi per layar; instance kecil pakai animated:false.
-export function createMascot(host, initial = {}, { animated = true, size = 400, track = true, sleepAfter = 0, enableClick = true } = {}) {
+export function createMascot(host, initial = {}, { animated = true, size = 400, track = true, sleepAfter = 0, enableClick = true, onInteract = null } = {}) {
   let state = { expression: 'senang', pose: 'sikat', kebersihan: 100, equipped: {}, ...initial };
   let lastStructural = '', lastExpr = '';
   let speakTimer = null, idleTimer = null, idleExprTimer = null, glanceTimer = null, lastMouseMove = 0, raf = 0;
@@ -199,9 +199,12 @@ export function createMascot(host, initial = {}, { animated = true, size = 400, 
     const pick = clickReactions[Math.floor(Math.random() * clickReactions.length)];
     set({ expression: pick.expression });
     react(pick.react);
+    speak(true);
     burstSparkles();
-    try { sound.playEffect('sparkle'); } catch (e) {}
+    const spoken = typeof onInteract === 'function' ? onInteract(pick) : '';
+    try { sound.playBuddyInteract(typeof spoken === 'string' ? spoken : ''); } catch (e) {}
     setTimeout(() => {
+      speak(false);
       if (state.expression === pick.expression) set({ expression: prevExpr });
     }, pick.duration);
   };

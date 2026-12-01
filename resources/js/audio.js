@@ -188,6 +188,27 @@ class SoundManager {
       } else if (name === 'sparkle') {
         tone(783.99, 1046.5, 0.08, 0.07, 'sine', 0);
         tone(1046.5, 1318.5, 0.11, 0.07, 'sine', 0.06);
+      } else if (name === 'buddyGiggle') {
+        // Suara tawa kecil lucu "hi-hi-hii!" saat Toothy disentuh
+        tone(680, 920, 0.08, 0.11, 'sine', 0);
+        tone(760, 1040, 0.08, 0.11, 'sine', 0.09);
+        tone(840, 1240, 0.14, 0.12, 'sine', 0.18);
+        tone(1240, 1480, 0.12, 0.06, 'triangle', 0.2);
+      } else if (name === 'buddyHello') {
+        // Suara sapaan ceria "Ha-lo!" dua nada hangat
+        tone(523.25, 659.25, 0.11, 0.11, 'sine', 0);
+        tone(783.99, 1046.5, 0.18, 0.12, 'sine', 0.11);
+        tone(1046.5, 1318.5, 0.14, 0.06, 'triangle', 0.13);
+      } else if (name === 'buddyCheer') {
+        // Suara sorak gembira "Yeay!"
+        tone(587.33, 880, 0.09, 0.1, 'triangle', 0);
+        tone(880, 1174.66, 0.14, 0.12, 'sine', 0.08);
+        tone(1174.66, 1567.98, 0.18, 0.1, 'sine', 0.17);
+      } else if (name === 'buddyTickle') {
+        // Suara geli gelembung ceria
+        tone(620, 880, 0.06, 0.1, 'sine', 0);
+        tone(900, 680, 0.06, 0.09, 'sine', 0.065);
+        tone(740, 1180, 0.12, 0.11, 'sine', 0.13);
       } else if (name === 'levelUp') {
         tone(523.25, 523.25, 0.1, 0.09, 'triangle', 0);
         tone(659.25, 659.25, 0.1, 0.09, 'triangle', 0.08);
@@ -195,6 +216,35 @@ class SoundManager {
         tone(1046.5, 1046.5, 0.24, 0.11, 'triangle', 0.24);
       }
     } catch (e) {}
+  }
+
+  /**
+   * Memainkan suara interaksi karakter Toothy Tooth Buddy secara acak (plus suara TTS Indonesia jika tersedia di OS).
+   */
+  playBuddyInteract(spokenPhrase = '') {
+    this.hasUserInteracted = true;
+    if (this.muted) return;
+    const sounds = ['buddyGiggle', 'buddyHello', 'buddyCheer', 'buddyTickle'];
+    const pick = sounds[Math.floor(Math.random() * sounds.length)];
+    this.playEffect(pick);
+
+    // Jika OS memiliki suara native bahasa Indonesia (id-ID), bacakan kalimat sapaan dengan nada ceria
+    if (spokenPhrase && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        const voices = window.speechSynthesis.getVoices() || [];
+        const idVoice = voices.find(v => (v.lang || '').toLowerCase().startsWith('id'));
+        if (idVoice) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(spokenPhrase);
+          utter.voice = idVoice;
+          utter.lang = idVoice.lang;
+          utter.pitch = 1.45;
+          utter.rate = 1.08;
+          utter.volume = 0.85;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {}
+    }
   }
 }
 

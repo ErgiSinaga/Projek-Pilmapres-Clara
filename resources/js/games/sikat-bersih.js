@@ -64,32 +64,32 @@ export async function createSikatBersihGame(container, router) {
   let finished = false;
   let keydownHandler = null;
 
-  // 12 gigi (6 atas, 6 bawah)
+  // 12 gigi (6 atas, 6 bawah) tersusun rapi di dalam mulut proporsional
   const teeth = [
     // Gigi Atas
-    { id: 'u1', x: 86,  y: 120, w: 42, h: 46, r: 10, rot: -14, plaque: 100, foam: 0 },
-    { id: 'u2', x: 130, y: 108, w: 44, h: 52, r: 11, rot: -7,  plaque: 100, foam: 0 },
-    { id: 'u3', x: 176, y: 102, w: 48, h: 56, r: 12, rot: -2,  plaque: 100, foam: 0 },
-    { id: 'u4', x: 226, y: 102, w: 48, h: 56, r: 12, rot: 2,   plaque: 100, foam: 0 },
-    { id: 'u5', x: 276, y: 108, w: 44, h: 52, r: 11, rot: 7,   plaque: 100, foam: 0 },
-    { id: 'u6', x: 322, y: 120, w: 42, h: 46, r: 10, rot: 14,  plaque: 100, foam: 0 },
+    { id: 'u1', x: 136, y: 204, w: 28, h: 30, r: 8, rot: -12, plaque: 100, foam: 0 },
+    { id: 'u2', x: 166, y: 198, w: 30, h: 33, r: 8, rot: -6,  plaque: 100, foam: 0 },
+    { id: 'u3', x: 198, y: 195, w: 31, h: 35, r: 9, rot: -1,  plaque: 100, foam: 0 },
+    { id: 'u4', x: 231, y: 195, w: 31, h: 35, r: 9, rot: 1,   plaque: 100, foam: 0 },
+    { id: 'u5', x: 264, y: 198, w: 30, h: 33, r: 8, rot: 6,   plaque: 100, foam: 0 },
+    { id: 'u6', x: 296, y: 204, w: 28, h: 30, r: 8, rot: 12,  plaque: 100, foam: 0 },
     // Gigi Bawah
-    { id: 'd1', x: 92,  y: 238, w: 40, h: 44, r: 10, rot: 14,  plaque: 100, foam: 0 },
-    { id: 'd2', x: 134, y: 248, w: 42, h: 48, r: 11, rot: 7,   plaque: 100, foam: 0 },
-    { id: 'd3', x: 178, y: 252, w: 46, h: 50, r: 11, rot: 2,   plaque: 100, foam: 0 },
-    { id: 'd4', x: 226, y: 252, w: 46, h: 50, r: 11, rot: -2,  plaque: 100, foam: 0 },
-    { id: 'd5', x: 274, y: 248, w: 42, h: 48, r: 11, rot: -7,  plaque: 100, foam: 0 },
-    { id: 'd6', x: 318, y: 238, w: 40, h: 44, r: 10, rot: -14, plaque: 100, foam: 0 },
+    { id: 'd1', x: 140, y: 274, w: 27, h: 28, r: 8, rot: 12,  plaque: 100, foam: 0 },
+    { id: 'd2', x: 169, y: 280, w: 29, h: 30, r: 8, rot: 6,   plaque: 100, foam: 0 },
+    { id: 'd3', x: 200, y: 283, w: 29, h: 32, r: 8, rot: 1,   plaque: 100, foam: 0 },
+    { id: 'd4', x: 231, y: 283, w: 29, h: 32, r: 8, rot: -1,  plaque: 100, foam: 0 },
+    { id: 'd5', x: 262, y: 280, w: 29, h: 30, r: 8, rot: -6,  plaque: 100, foam: 0 },
+    { id: 'd6', x: 293, y: 274, w: 27, h: 28, r: 8, rot: -12, plaque: 100, foam: 0 },
   ];
 
   // 6 sisa makanan terselip di sela-sela gigi
   const debris = [
-    { id: 'f1', cx: 128, cy: 138, color: '#22C55E', kind: 'leaf', removed: false },
-    { id: 'f2', cx: 225, cy: 132, color: '#EF4444', kind: 'jam',  removed: false },
-    { id: 'f3', cx: 320, cy: 142, color: '#22C55E', kind: 'leaf', removed: false },
-    { id: 'f4', cx: 133, cy: 266, color: '#A855F7', kind: 'candy', removed: false },
-    { id: 'f5', cx: 225, cy: 274, color: '#F97316', kind: 'crumb', removed: false },
-    { id: 'f6', cx: 316, cy: 266, color: '#22C55E', kind: 'leaf', removed: false },
+    { id: 'f1', cx: 165, cy: 218, color: '#22C55E', kind: 'leaf',  removed: false },
+    { id: 'f2', cx: 230, cy: 214, color: '#EF4444', kind: 'jam',   removed: false },
+    { id: 'f3', cx: 295, cy: 218, color: '#22C55E', kind: 'leaf',  removed: false },
+    { id: 'f4', cx: 168, cy: 292, color: '#A855F7', kind: 'candy', removed: false },
+    { id: 'f5', cx: 230, cy: 297, color: '#F97316', kind: 'crumb', removed: false },
+    { id: 'f6', cx: 292, cy: 292, color: '#22C55E', kind: 'leaf',  removed: false },
   ];
 
   let style = document.getElementById('sikat-bersih-style');
@@ -252,88 +252,135 @@ export async function createSikatBersihGame(container, router) {
         ${getStepInstruction(metrics)}
       </div>
 
-      <!-- Panggung Karakter Anak Membuka Mulut (Seperti Referensi) -->
-      <div id="sb-stage" style="position: relative; width: 100%; max-width: 560px; margin: 0 auto 14px auto; border-radius: 28px; overflow: hidden; border: 3px solid #9BD2ED; border-bottom: 6px solid #67B7E1; background: linear-gradient(180deg, #D9F99D 0%, #BEF264 46%, #BAE6FD 46%, #7DD3FC 100%); box-shadow: inset 0 4px 12px rgba(0,0,0,0.05); user-select: none; touch-action: none; cursor: none;">
+      <!-- Panggung Karakter Anak Menggemaskan & Proporsional -->
+      <div id="sb-stage" style="position: relative; width: 100%; max-width: 470px; margin: 0 auto 12px auto; border-radius: 26px; overflow: hidden; border: 3px solid #9BD2ED; border-bottom: 6px solid #67B7E1; background: linear-gradient(180deg, #DCFCE7 0%, #BBF7D0 50%, #BAE6FD 50%, #7DD3FC 100%); user-select: none; touch-action: none; cursor: none;">
 
-        <!-- Latar Jendela Kamar Mandi Mini -->
-        <svg id="mouth-svg" viewBox="0 0 450 375" style="width: 100%; height: auto; display: block;">
-          <!-- Jendela kamar mandi kiri-atas -->
-          <rect x="336" y="18" width="84" height="72" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="4" opacity="0.85"/>
-          <rect x="342" y="24" width="72" height="60" rx="6" fill="#E0F4FD"/>
-          <line x1="378" y1="24" x2="378" y2="84" stroke="#B45309" stroke-width="3"/>
-          <line x1="342" y1="54" x2="414" y2="54" stroke="#B45309" stroke-width="3"/>
+        <svg id="mouth-svg" viewBox="0 0 460 365" style="width: 100%; height: auto; display: block;">
+          <defs>
+            <linearGradient id="sbSkin" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFE8D6"/>
+              <stop offset="100%" stop-color="#FFD2B3"/>
+            </linearGradient>
+            <linearGradient id="sbHair" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D97736"/>
+              <stop offset="55%" stop-color="#A84C19"/>
+              <stop offset="100%" stop-color="#7C2D12"/>
+            </linearGradient>
+            <linearGradient id="sbHairHi" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FDBA74" stop-opacity="0.1"/>
+              <stop offset="50%" stop-color="#FED7AA" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#FDBA74" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
 
-          <!-- Bahu & Kaos anak -->
-          <path d="M90 375 Q110 318 225 318 Q340 318 360 375 Z" fill="#F97316" stroke="#C2410C" stroke-width="4"/>
-
-          <!-- Rambut belakang & telinga -->
-          <circle cx="72" cy="156" r="24" fill="#FDBA8C" stroke="#D97757" stroke-width="3"/>
-          <circle cx="378" cy="156" r="24" fill="#FDBA8C" stroke="#D97757" stroke-width="3"/>
-          <path d="M56 150 C42 40, 130 4, 225 6 C320 4, 408 40, 394 150 Z" fill="#9A3412"/>
-
-          <!-- Wajah anak ceria -->
-          <ellipse cx="225" cy="178" rx="154" ry="150" fill="#FFE0C2" stroke="#E5A97C" stroke-width="4"/>
-
-          <!-- Poni rambut -->
-          <path d="M74 114 C90 22, 165 8, 225 12 C285 8, 360 22, 376 114 C342 74, 286 58, 225 68 C164 58, 108 74, 74 114 Z" fill="#B45309" stroke="#78350F" stroke-width="3.5" stroke-linejoin="round"/>
-
-          <!-- Alis & Mata ekspresif -->
-          <path d="M126 62 Q152 50 176 62" fill="none" stroke="#78350F" stroke-width="6" stroke-linecap="round"/>
-          <path d="M274 62 Q298 50 324 62" fill="none" stroke="#78350F" stroke-width="6" stroke-linecap="round"/>
-
-          <ellipse cx="152" cy="88" rx="22" ry="20" fill="#FFFFFF" stroke="#78350F" stroke-width="3"/>
-          <ellipse cx="298" cy="88" rx="22" ry="20" fill="#FFFFFF" stroke="#78350F" stroke-width="3"/>
-          <g id="sb-eyes-pupils">
-            <circle cx="154" cy="92" r="11" fill="#1E293B"/>
-            <circle cx="158" cy="88" r="3.8" fill="#FFFFFF"/>
-            <circle cx="296" cy="92" r="11" fill="#1E293B"/>
-            <circle cx="300" cy="88" r="3.8" fill="#FFFFFF"/>
+          <!-- Garis dinding kamar mandi pastel lembut -->
+          <g opacity="0.25" stroke="#4ADE80" stroke-width="2">
+            <line x1="40" y1="0" x2="40" y2="182"/><line x1="90" y1="0" x2="90" y2="182"/>
+            <line x1="140" y1="0" x2="140" y2="182"/><line x1="320" y1="0" x2="320" y2="182"/>
+            <line x1="370" y1="0" x2="370" y2="182"/><line x1="420" y1="0" x2="420" y2="182"/>
           </g>
 
-          <!-- Hidung mungil & pipi merona -->
-          <path d="M214 96 Q225 104 236 96" fill="none" stroke="#D97757" stroke-width="3.5" stroke-linecap="round"/>
-          <ellipse cx="96" cy="176" rx="18" ry="11" fill="#FDA4AF" opacity="0.55"/>
-          <ellipse cx="354" cy="176" rx="18" ry="11" fill="#FDA4AF" opacity="0.55"/>
+          <!-- Jendela kamar mandi kanan-atas -->
+          <rect x="352" y="16" width="84" height="72" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="4" opacity="0.9"/>
+          <rect x="358" y="22" width="72" height="60" rx="8" fill="#E0F4FD"/>
+          <circle cx="378" cy="40" r="9" fill="#FDE047"/>
+          <line x1="394" y1="22" x2="394" y2="82" stroke="#D97706" stroke-width="3"/>
+          <line x1="358" y1="52" x2="430" y2="52" stroke="#D97706" stroke-width="3"/>
 
-          <!-- Bingkai Mulut Terbuka Lebar (Bibir & Rongga Mulut) -->
-          <ellipse cx="225" cy="204" rx="162" ry="108" fill="#F472B6" stroke="#BE185D" stroke-width="5"/>
-          <ellipse cx="225" cy="204" rx="150" ry="96" fill="#6D1B2A"/>
-          <!-- Anak tekak & tenggorokan -->
-          <path d="M165 162 Q225 142 285 162 Q268 200 225 196 Q182 200 165 162 Z" fill="#4A0E1A"/>
-          <path d="M213 158 Q225 186 237 158" fill="#9F2B43"/>
-          <!-- Lidah merah muda -->
-          <path d="M126 248 Q225 202 324 248 Q290 294 225 294 Q160 294 126 248 Z" fill="#FB7185" stroke="#E11D48" stroke-width="3"/>
-          <path d="M225 224 V268" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+          <!-- Rambut Kuncir Kiri & Kanan Lucu + Pita -->
+          <path d="M98 122 C52 114, 30 156, 48 194 C64 214, 92 204, 102 178 Z" fill="url(#sbHair)" stroke="#6B250E" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M362 122 C408 114, 430 156, 412 194 C396 214, 368 204, 358 178 Z" fill="url(#sbHair)" stroke="#6B250E" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Karet pita kuncir warna biru cerah -->
+          <ellipse cx="98" cy="134" rx="10" ry="15" transform="rotate(-18 98 134)" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5"/>
+          <ellipse cx="362" cy="134" rx="10" ry="15" transform="rotate(18 362 134)" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5"/>
+
+          <!-- Leher & Bahu Kaos Ceria -->
+          <rect x="200" y="314" width="60" height="36" rx="16" fill="#FBC4A0" stroke="#E09B72" stroke-width="3"/>
+          <path d="M108 365 Q128 326 230 326 Q332 326 352 365 Z" fill="#FB923C" stroke="#C2410C" stroke-width="3.5"/>
+          <path d="M196 328 Q230 348 264 328" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Telinga Kiri & Kanan -->
+          <circle cx="96" cy="176" r="20" fill="#FFD5B8" stroke="#DDA07A" stroke-width="3"/>
+          <path d="M90 170 Q98 176 92 184" fill="none" stroke="#DDA07A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="364" cy="176" r="20" fill="#FFD5B8" stroke="#DDA07A" stroke-width="3"/>
+          <path d="M370 170 Q362 176 368 184" fill="none" stroke="#DDA07A" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Wajah Anak Bulat Menggemaskan -->
+          <path d="M102 154 C102 68, 160 28, 230 28 C300 28, 358 68, 358 154 C358 264, 304 334, 230 334 C156 334, 102 264, 102 154 Z" fill="url(#sbSkin)" stroke="#DDA07A" stroke-width="3.5"/>
+
+          <!-- Rambut Atas Berlapis & Poni Berombak Lucu (Bukan Mangkuk Kaku!) -->
+          <path d="M94 148 C88 64, 146 10, 230 12 C314 10, 372 64, 366 148 C354 114, 338 92, 314 82 C308 100, 290 108, 272 96 C258 112, 234 114, 218 98 C202 114, 174 112, 160 94 C144 108, 114 112, 94 148 Z" fill="url(#sbHair)" stroke="#6B250E" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Jambul atas mungil ceria -->
+          <path d="M222 14 Q236 -4 252 12 Q240 16 228 20 Z" fill="#C2591F" stroke="#6B250E" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Kilau rambut lembut -->
+          <path d="M142 52 Q188 26 238 30 Q284 28 322 54" fill="none" stroke="url(#sbHairHi)" stroke-width="11" stroke-linecap="round"/>
+
+          <!-- Alis Lembut Ramah -->
+          <path d="M144 110 Q164 100 184 108" fill="none" stroke="#7C2D12" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M276 108 Q296 100 316 110" fill="none" stroke="#7C2D12" stroke-width="4.5" stroke-linecap="round"/>
+
+          <!-- Mata Besar Kartun Menggemaskan dengan Iris & Kilau Ganda -->
+          <ellipse cx="166" cy="136" rx="22" ry="20" fill="#FFFFFF" stroke="#5B2C16" stroke-width="3"/>
+          <ellipse cx="294" cy="136" rx="22" ry="20" fill="#FFFFFF" stroke="#5B2C16" stroke-width="3"/>
+          <!-- Bulu mata atas manis -->
+          <path d="M144 128 Q166 112 188 128" fill="none" stroke="#3B1D0E" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M272 128 Q294 112 316 128" fill="none" stroke="#3B1D0E" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M144 128 L137 122 M316 128 L323 122" stroke="#3B1D0E" stroke-width="3" stroke-linecap="round"/>
+
+          <g id="sb-eyes-pupils">
+            <!-- Mata kiri -->
+            <circle cx="168" cy="139" r="12.5" fill="#451A03"/>
+            <circle cx="168" cy="141" r="8.5" fill="#78350F"/>
+            <circle cx="168" cy="139" r="5.5" fill="#1E1B18"/>
+            <circle cx="173" cy="133" r="4.2" fill="#FFFFFF"/>
+            <circle cx="162" cy="144" r="2.2" fill="#FFFFFF"/>
+            <!-- Mata kanan -->
+            <circle cx="292" cy="139" r="12.5" fill="#451A03"/>
+            <circle cx="292" cy="141" r="8.5" fill="#78350F"/>
+            <circle cx="292" cy="139" r="5.5" fill="#1E1B18"/>
+            <circle cx="297" cy="133" r="4.2" fill="#FFFFFF"/>
+            <circle cx="286" cy="144" r="2.2" fill="#FFFFFF"/>
+          </g>
+
+          <!-- Hidung Kecil Lucu & Pipi Merona -->
+          <path d="M222 162 Q230 170 238 162" fill="none" stroke="#D98B66" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="122" cy="176" rx="18" ry="10" fill="#FDA4AF" opacity="0.62"/>
+          <ellipse cx="338" cy="176" rx="18" ry="10" fill="#FDA4AF" opacity="0.62"/>
+
+          <!-- Mulut Terbuka Lebar Proporsional (Di Bawah Hidung, Tidak Menabrak Mata!) -->
+          <rect x="116" y="182" width="228" height="142" rx="71" fill="#F472B6" stroke="#DB2777" stroke-width="4.5"/>
+          <rect x="125" y="191" width="210" height="124" rx="62" fill="#7F1D3A"/>
+          <!-- Bagian dalam mulut & lidah -->
+          <path d="M180 226 Q230 212 280 226 Q266 254 230 250 Q194 254 180 226 Z" fill="#5B1126"/>
+          <path d="M221 224 Q230 242 239 224" fill="#A62B4E"/>
+          <path d="M150 286 Q230 252 310 286 Q284 314 230 314 Q176 314 150 286 Z" fill="#FB7185" stroke="#E11D48" stroke-width="2.5"/>
+          <path d="M230 268 V298" stroke="#E11D48" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
 
           <!-- 12 Gigi Individual (6 Atas + 6 Bawah) -->
           <g id="sb-teeth-layer">
             ${teeth.map(t => `
               <g class="sb-tooth" data-tooth-id="${t.id}" transform="rotate(${t.rot} ${t.x + t.w / 2} ${t.y + t.h / 2})">
-                <!-- Gigi putih bersih dasar -->
-                <rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="${t.r}" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
-                <!-- Lapisan plak kuning (menipis saat disikat) -->
+                <rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="${t.r}" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
                 <rect class="tooth-plaque" x="${t.x + 2}" y="${t.y + 2}" width="${t.w - 4}" height="${t.h - 4}" rx="${Math.max(4, t.r - 2)}" fill="#FACC15" opacity="0.82"/>
-                <circle class="tooth-spot" cx="${t.x + t.w * 0.35}" cy="${t.y + t.h * 0.45}" r="4.5" fill="#CA8A04" opacity="0.65"/>
-                <circle class="tooth-spot" cx="${t.x + t.w * 0.68}" cy="${t.y + t.h * 0.62}" r="3.5" fill="#EAB308" opacity="0.65"/>
-                <!-- Busa sabun (muncul saat disikat, hilang saat dibilas obat kumur) -->
+                <circle class="tooth-spot" cx="${t.x + t.w * 0.35}" cy="${t.y + t.h * 0.45}" r="3.2" fill="#CA8A04" opacity="0.62"/>
+                <circle class="tooth-spot" cx="${t.x + t.w * 0.68}" cy="${t.y + t.h * 0.62}" r="2.6" fill="#EAB308" opacity="0.62"/>
                 <g class="tooth-foam" opacity="0">
-                  <circle cx="${t.x + t.w * 0.3}" cy="${t.y + t.h * 0.35}" r="9" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2"/>
-                  <circle cx="${t.x + t.w * 0.68}" cy="${t.y + t.h * 0.5}" r="11" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2"/>
-                  <circle cx="${t.x + t.w * 0.46}" cy="${t.y + t.h * 0.72}" r="8" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2"/>
+                  <circle cx="${t.x + t.w * 0.3}" cy="${t.y + t.h * 0.35}" r="6.5" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.8"/>
+                  <circle cx="${t.x + t.w * 0.68}" cy="${t.y + t.h * 0.5}" r="7.5" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.8"/>
+                  <circle cx="${t.x + t.w * 0.46}" cy="${t.y + t.h * 0.72}" r="5.5" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.8"/>
                 </g>
-                <!-- Bintang kilau saat bersih & bebas busa -->
-                <path class="tooth-sparkle" opacity="0" d="M${t.x + t.w * 0.5} ${t.y + 6} L${t.x + t.w * 0.5 + 3} ${t.y + 13} L${t.x + t.w * 0.5 + 10} ${t.y + 16} L${t.x + t.w * 0.5 + 3} ${t.y + 19} L${t.x + t.w * 0.5} ${t.y + 26} L${t.x + t.w * 0.5 - 3} ${t.y + 19} L${t.x + t.w * 0.5 - 10} ${t.y + 16} L${t.x + t.w * 0.5 - 3} ${t.y + 13} Z" fill="#38BDF8"/>
+                <path class="tooth-sparkle" opacity="0" d="M${t.x + t.w * 0.5} ${t.y + 4} L${t.x + t.w * 0.5 + 2.5} ${t.y + 10} L${t.x + t.w * 0.5 + 8} ${t.y + 12} L${t.x + t.w * 0.5 + 2.5} ${t.y + 14.5} L${t.x + t.w * 0.5} ${t.y + 20} L${t.x + t.w * 0.5 - 2.5} ${t.y + 14.5} L${t.x + t.w * 0.5 - 8} ${t.y + 12} L${t.x + t.w * 0.5 - 2.5} ${t.y + 10} Z" fill="#38BDF8"/>
               </g>
             `).join('')}
           </g>
 
-          <!-- 6 Sisa Makanan Terselip (dibersihkan pakai Benang Gigi) -->
+          <!-- 6 Sisa Makanan Terselip -->
           <g id="sb-debris-layer">
             ${debris.map(d => `
               <g class="sb-debris" data-debris-id="${d.id}" style="transition: opacity 0.18s;">
                 ${d.kind === 'leaf'
-                  ? `<path d="M${d.cx} ${d.cy - 12} Q${d.cx + 10} ${d.cy - 2} ${d.cx + 2} ${d.cy + 12} Q${d.cx - 8} ${d.cy + 2} ${d.cx} ${d.cy - 12} Z" fill="#16A34A" stroke="#14532D" stroke-width="1.8"/>`
-                  : `<ellipse cx="${d.cx}" cy="${d.cy}" rx="6.5" ry="9" fill="${d.color}" stroke="#78350F" stroke-width="1.8"/>`
+                  ? `<path d="M${d.cx} ${d.cy - 9} Q${d.cx + 8} ${d.cy - 1} ${d.cx + 2} ${d.cy + 9} Q${d.cx - 6} ${d.cy + 1} ${d.cx} ${d.cy - 9} Z" fill="#16A34A" stroke="#14532D" stroke-width="1.6"/>`
+                  : `<ellipse cx="${d.cx}" cy="${d.cy}" rx="5" ry="7" fill="${d.color}" stroke="#78350F" stroke-width="1.6"/>`
                 }
               </g>
             `).join('')}
@@ -437,8 +484,8 @@ export async function createSikatBersihGame(container, router) {
       if (finished) return;
       const rect = mouthSvg.getBoundingClientRect();
       const stageRect = stage.getBoundingClientRect();
-      const sx = ((clientX - rect.left) / rect.width) * 450;
-      const sy = ((clientY - rect.top) / rect.height) * 375;
+      const sx = ((clientX - rect.left) / rect.width) * 460;
+      const sy = ((clientY - rect.top) / rect.height) * 365;
       const localX = clientX - stageRect.left;
       const localY = clientY - stageRect.top;
 

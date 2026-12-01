@@ -648,14 +648,35 @@ export async function createHomeScreen(container, router) {
     </div>
   `;
 
-  // Render hero maskot Dento di tengah kamar
+  // Fungsi pembaruan gelembung bicara saat Toothy disapa atau diklik
+  const sayBuddyGreeting = () => {
+    const line = greetings[greetIndex % greetings.length];
+    greetIndex++;
+    const bubbleP = container.querySelector('#home-bubble-text');
+    if (bubbleP) {
+      bubbleP.style.opacity = '0';
+      setTimeout(() => {
+        bubbleP.textContent = line;
+        bubbleP.style.opacity = '1';
+      }, 140);
+    }
+    return line;
+  };
+
+  // Render hero maskot Toothy Tooth Buddy di tengah kamar
   const mascotHost = container.querySelector('#mascot-home-host');
   mascotInstance = createMascot(mascotHost, {
     expression: mascotExpr,
     pose: mascotPose,
     kebersihan: pet.kebersihan,
     equipped: equipped,
-  }, { size: 300, animated: true, track: true, sleepAfter: 90000 });
+  }, {
+    size: 300,
+    animated: true,
+    track: true,
+    sleepAfter: 90000,
+    onInteract: () => sayBuddyGreeting(),
+  });
 
   // Event handlers audio (BGM & SFX)
   const syncAudioButtons = () => {
@@ -694,24 +715,15 @@ export async function createHomeScreen(container, router) {
     });
   });
 
-  // Event tombol Sapa Dento
+  // Event tombol Sapa Toothy Tooth Buddy
   container.querySelector('#btn-sapa-dento')?.addEventListener('click', () => {
-    const bubbleP = container.querySelector('#home-bubble-text');
     const reactChoices = ['jump', 'dance', 'pop'];
     const r = reactChoices[Math.floor(Math.random() * reactChoices.length)];
+    const spoken = sayBuddyGreeting();
     mascotInstance.set({ expression: 'semangat' });
     mascotInstance.react(r);
     mascotInstance.speak(true);
-    sound.playEffect('sparkle');
-
-    if (bubbleP) {
-      bubbleP.style.opacity = '0';
-      setTimeout(() => {
-        bubbleP.textContent = greetings[greetIndex % greetings.length];
-        greetIndex++;
-        bubbleP.style.opacity = '1';
-      }, 150);
-    }
+    sound.playBuddyInteract(spoken);
 
     setTimeout(() => {
       mascotInstance.speak(false);
