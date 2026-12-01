@@ -4,21 +4,21 @@ export async function createShopScreen(container, router) {
   let shopData = null;
 
   container.innerHTML = `
-    <div style="min-height: 100vh; background: #F8FAFC; padding: 28px 16px; box-sizing: border-box;">
-      <div style="max-width: 800px; margin: 0 auto;">
+    <div class="dento-scene-bg" style="padding: 28px 16px; box-sizing: border-box;">
+      <div style="max-width: 840px; margin: 0 auto;">
 
         <!-- Header Toko -->
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; background: #fff; padding: 16px 24px; border-radius: 18px; border: 2px solid #E8F6FB; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+        <div class="dento-card-3d" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding: 18px 24px; flex-wrap: wrap; gap: 14px;">
           <div>
             <h1 style="color: var(--color-title); font-size: 26px; font-weight: 800; margin: 0 0 4px 0;">Toko Aksesori Dento</h1>
-            <p style="color: #64748B; font-size: 14px; margin: 0;">Gunakan koin hasil belajarmu untuk menghias Dento!</p>
+            <p style="color: #64748B; font-size: 14px; font-weight: 600; margin: 0;">Gunakan koin hasil belajarmu untuk menghias Dento!</p>
           </div>
-          <div style="display: flex; align-items: center; gap: 16px;">
-            <div style="display: flex; align-items: center; gap: 6px; background: #FFFBEB; border: 1.5px solid #FCD34D; padding: 8px 16px; border-radius: 20px;">
-              <span style="font-size: 20px;">🪙</span>
-              <span id="shop-coin-display" style="font-size: 20px; font-weight: 800; color: #B45309;">0</span>
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="display: flex; align-items: center; gap: 6px; background: linear-gradient(180deg, #FEF9C3, #FEF08A); border: 2px solid #FCD34D; border-bottom: 4px solid #F59E0B; padding: 8px 16px; border-radius: 20px;">
+              <span style="font-size: 18px;">🪙</span>
+              <span id="shop-coin-display" style="font-size: 20px; font-weight: 800; color: #92400E;">0</span>
             </div>
-            <button id="btn-back-home" style="min-height: 44px; padding: 10px 18px; background: var(--color-sky-dark); color: #fff; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">
+            <button id="btn-back-home" class="dento-btn-3d" style="min-height: 44px; padding: 10px 18px; background: linear-gradient(180deg, #4AA8D8, #2F7FAE); --btn-lip: #1D597D; color: #fff; border-radius: 14px; font-size: 15px;">
               &larr; Rumah
             </button>
           </div>
@@ -46,13 +46,13 @@ export async function createShopScreen(container, router) {
   function renderItems() {
     const grid = container.querySelector('#shop-grid');
     grid.innerHTML = shopData.items.map(item => `
-      <div style="background: #ffffff; padding: 20px; border-radius: 18px; border: 2px solid ${item.is_equipped ? 'var(--color-sky)' : '#E2E8F0'}; box-shadow: 0 4px 10px rgba(0,0,0,0.02); display: flex; flex-direction: column; align-items: center; text-align: center;">
+      <div class="dento-card-3d" style="padding: 22px 20px; border-color: ${item.is_equipped ? 'var(--color-sky)' : '#CBE8F7'}; border-bottom-color: ${item.is_equipped ? 'var(--color-sky-dark)' : '#9BD2ED'}; display: flex; flex-direction: column; align-items: center; text-align: center;">
 
-        <div style="font-size: 11px; font-weight: 800; color: #64748B; text-transform: uppercase; margin-bottom: 8px;">
+        <div style="font-size: 11px; font-weight: 800; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px;">
           Slot: ${item.slot}
         </div>
 
-        <div style="width: 80px; height: 80px; border-radius: 16px; background: #E8F6FB; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 32px;">
+        <div style="width: 84px; height: 84px; border-radius: 22px; background: linear-gradient(180deg, #E8F6FB, #D2EEF9); border: 2px solid #B7E2F6; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 36px; box-shadow: inset 0 2px 6px rgba(255,255,255,0.8);">
           ${item.slot === 'topi' ? '🎩' : (item.slot === 'kacamata' ? '👓' : (item.slot === 'jubah' ? '🦸' : '🖼️'))}
         </div>
 
@@ -60,24 +60,24 @@ export async function createShopScreen(container, router) {
           ${item.nama}
         </div>
 
-        <div style="font-size: 15px; font-weight: 700; color: #B45309; margin-bottom: 16px;">
+        <div style="font-size: 15px; font-weight: 800; color: #B45309; margin-bottom: 16px;">
           🪙 ${item.harga} Koin
         </div>
 
         <div style="width: 100%; margin-top: auto;">
           ${!item.is_owned ? `
-            <button class="buy-btn" data-id="${item.id}"
-              style="min-height: 48px; width: 100%; background: #059669; color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer;">
+            <button class="buy-btn dento-btn-3d" data-id="${item.id}"
+              style="min-height: 48px; width: 100%; background: linear-gradient(180deg, #10B981, #059669); --btn-lip: #047857; color: #fff; border-radius: 14px; font-size: 15px;">
               Beli Aksesori
             </button>
           ` : (item.is_equipped ? `
             <button class="unequip-btn" data-slot="${item.slot}"
-              style="min-height: 48px; width: 100%; background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;">
+              style="min-height: 48px; width: 100%; background: #F1F5F9; color: #475569; border: 2px solid #CBD5E1; border-bottom: 4px solid #94A3B8; border-radius: 14px; font-weight: 800; font-size: 14px; cursor: pointer;">
               ✓ Terpasang (Lepas)
             </button>
           ` : `
-            <button class="equip-btn" data-slot="${item.slot}" data-id="${item.id}"
-              style="min-height: 48px; width: 100%; background: var(--color-sky-dark); color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer;">
+            <button class="equip-btn dento-btn-3d" data-slot="${item.slot}" data-id="${item.id}"
+              style="min-height: 48px; width: 100%; background: linear-gradient(180deg, #4AA8D8, #2F7FAE); --btn-lip: #1D597D; color: #fff; border-radius: 14px; font-size: 15px;">
               Pasang
             </button>
           `)}

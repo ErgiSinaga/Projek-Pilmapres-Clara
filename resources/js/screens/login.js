@@ -6,38 +6,47 @@ export function createLoginScreen(container, router) {
   let mascotInstance = null;
 
   container.innerHTML = `
-    <div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
-      <div style="background: #ffffff; padding: 36px 32px; border-radius: 28px; box-shadow: 0 12px 32px rgba(37, 67, 92, 0.08); max-width: 440px; width: 100%; text-align: center; border: 2px solid #E8F6FB;">
+    <div class="dento-scene-bg" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; position: relative; overflow: hidden;">
 
-        <div id="mascot-host" style="display: flex; justify-content: center; margin-bottom: 12px; height: 180px;"></div>
+      <!-- Dekorasi awan & gelembung lembut -->
+      <div style="position: absolute; top: 6%; left: 6%; width: 120px; height: 50px; background: rgba(255,255,255,0.7); border-radius: 40px; filter: blur(1px); animation: dento-float-slow 9s ease-in-out infinite; pointer-events: none;"></div>
+      <div style="position: absolute; top: 14%; right: 8%; width: 150px; height: 58px; background: rgba(255,255,255,0.65); border-radius: 50px; filter: blur(1px); animation: dento-float-slow 11s ease-in-out infinite reverse; pointer-events: none;"></div>
+      <div style="position: absolute; bottom: 8%; left: 10%; width: 90px; height: 90px; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(74,168,216,0.16)); border-radius: 50%; animation: dento-float-slow 7s ease-in-out infinite; pointer-events: none;"></div>
 
-        <h1 style="color: var(--color-title); font-size: 32px; font-weight: 800; margin: 0 0 6px 0;">Rumah Dento</h1>
-        <p style="color: #64748B; font-size: 18px; margin: 0 0 24px 0;">Sahabat Pahlawan Gigi Sehat</p>
+      <div class="dento-card-3d" style="padding: 36px 32px 32px; max-width: 440px; width: 100%; text-align: center; position: relative; z-index: 2;">
 
-        <div id="error-message" style="display: none; background: #FEF2F2; color: #991B1B; padding: 12px 16px; border-radius: 12px; font-size: 15px; margin-bottom: 20px; border-left: 4px solid #EF4444; text-align: left; line-height: 1.4;"></div>
+        <!-- Lencana kecil di atas -->
+        <div style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #E0F4FD, #CCFBF1); color: #0F766E; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 800; border: 1.5px solid #99F6E4; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(13,148,136,0.12);">
+          Petualangan Gigi Sehat
+        </div>
+
+        <div id="mascot-host" style="display: flex; justify-content: center; margin-bottom: 6px; height: 196px; cursor: pointer;"></div>
+
+        <h1 style="color: var(--color-title); font-size: 34px; font-weight: 800; margin: 0 0 4px 0; text-shadow: 0 2px 0 rgba(255,255,255,0.9);">Rumah Dento</h1>
+        <p style="color: #64748B; font-size: 16px; font-weight: 600; margin: 0 0 24px 0;">Sahabat Pahlawan Gigi Sehat</p>
+
+        <div id="error-message" style="display: none; background: #FEF2F2; color: #991B1B; padding: 12px 16px; border-radius: 14px; font-size: 14px; font-weight: 700; margin-bottom: 18px; border: 2px solid #FECACA; border-left: 5px solid #EF4444; text-align: left; line-height: 1.4;"></div>
 
         <form id="login-form" style="display: flex; flex-direction: column; gap: 16px;">
           <div style="text-align: left;">
-            <label for="input-kode" style="display: block; font-size: 15px; font-weight: 700; color: var(--color-navy); margin-bottom: 6px;">Kode Peserta</label>
-            <input type="text" id="input-kode" required placeholder="Contoh: S1-01" autocomplete="off"
-              style="width: 100%; padding: 14px 16px; border-radius: 12px; border: 2px solid #D8EEF9; font-size: 18px; font-weight: 700; text-transform: uppercase; box-sizing: border-box; outline: none; transition: border-color 0.2s;"
-              onfocus="this.style.borderColor='var(--color-sky)';" onblur="this.style.borderColor='#D8EEF9';">
+            <label for="input-kode" style="display: block; font-size: 14px; font-weight: 800; color: var(--color-navy); margin-bottom: 6px;">Kode Peserta</label>
+            <input type="text" id="input-kode" class="dento-input" required placeholder="Contoh: S1-01" autocomplete="off"
+              style="font-size: 18px; font-weight: 800; text-transform: uppercase;">
           </div>
 
           <div style="text-align: left;">
-            <label for="input-pin" style="display: block; font-size: 15px; font-weight: 700; color: var(--color-navy); margin-bottom: 6px;">4 Angka PIN</label>
-            <input type="password" id="input-pin" required maxlength="4" pattern="[0-9]*" inputmode="numeric" placeholder="••••"
-              style="width: 100%; padding: 14px 16px; border-radius: 12px; border: 2px solid #D8EEF9; font-size: 24px; font-weight: 800; letter-spacing: 6px; text-align: center; box-sizing: border-box; outline: none; transition: border-color 0.2s;"
-              onfocus="this.style.borderColor='var(--color-sky)';" onblur="this.style.borderColor='#D8EEF9';">
+            <label for="input-pin" style="display: block; font-size: 14px; font-weight: 800; color: var(--color-navy); margin-bottom: 6px;">4 Angka PIN</label>
+            <input type="password" id="input-pin" class="dento-input" required maxlength="4" pattern="[0-9]*" inputmode="numeric" placeholder="••••"
+              style="font-size: 24px; font-weight: 800; letter-spacing: 8px; text-align: center;">
           </div>
 
-          <button type="submit" id="btn-submit"
-            style="min-height: 56px; margin-top: 8px; background: var(--color-sky-dark); color: #ffffff; border: none; border-radius: 14px; font-size: 20px; font-weight: 700; cursor: pointer; transition: transform 0.1s, background-color 0.2s; box-shadow: 0 4px 12px rgba(47, 127, 174, 0.3);">
-            Mulai Bermain
+          <button type="submit" id="btn-submit" class="dento-btn-3d"
+            style="min-height: 58px; margin-top: 8px; background: linear-gradient(180deg, #4AA8D8 0%, #2F7FAE 100%); --btn-lip: #1D597D; color: #ffffff; font-size: 20px;">
+            Mulai Bermain &rarr;
           </button>
         </form>
 
-        <div style="margin-top: 24px; font-size: 14px; color: #94A3B8;">
+        <div style="margin-top: 22px; font-size: 13px; font-weight: 600; color: #64748B; background: #F1F8FC; padding: 10px 14px; border-radius: 14px; border: 1.5px solid #E0F1FA;">
           Belum punya kode? Tanyakan kepada gurumu di kelas ya!
         </div>
       </div>

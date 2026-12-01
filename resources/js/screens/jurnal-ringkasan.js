@@ -29,26 +29,26 @@ export async function createJurnalRingkasanScreen(container, router) {
   const reportedDays = ringkasan.hari_lapor_7_hari || 0;
 
   container.innerHTML = `
-    <div style="min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; background: #F8FAFC;">
+    <div class="dento-scene-bg" style="display: flex; flex-direction: column; justify-content: space-between;">
       
       <!-- Header -->
-      <header style="padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border-bottom: 2px solid #E2E8F0; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
-        <button id="btn-back-home" style="padding: 8px 16px; background: #F1F5F9; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; color: #475569; cursor: pointer;">
+      <header style="padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.88); backdrop-filter: blur(12px); border-bottom: 2px solid #CBE8F7; box-shadow: 0 4px 16px rgba(37,67,92,0.05);">
+        <button id="btn-back-home" style="padding: 9px 16px; background: #F1F5F9; border: 2px solid #E2E8F0; border-bottom: 4px solid #CBD5E1; border-radius: 12px; font-size: 14px; font-weight: 800; color: #475569; cursor: pointer;">
           &larr; Kembali ke Rumah Dento
         </button>
-        <h1 style="font-size: 18px; font-weight: 800; color: var(--color-navy); margin: 0;">
+        <h1 style="font-size: 19px; font-weight: 800; color: var(--color-navy); margin: 0;">
           Ringkasan Jurnal Gigi
         </h1>
-        <button id="btn-isi-jurnal" style="padding: 8px 18px; background: #0D9488; color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer;">
-          📝 Jurnal Hari Ini
+        <button id="btn-isi-jurnal" class="dento-btn-3d" style="padding: 9px 18px; background: linear-gradient(180deg, #14B8A6, #0D9488); --btn-lip: #0F766E; color: #fff; border-radius: 14px; font-size: 14px;">
+          Jurnal Hari Ini
         </button>
       </header>
 
       <!-- Main Content Container -->
-      <main style="flex: 1; max-width: 800px; width: 100%; margin: 0 auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 24px;">
+      <main style="flex: 1; max-width: 800px; width: 100%; margin: 0 auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box;">
         
         <!-- Banner Runtun Cerita (Streak) -->
-        <div style="background: linear-gradient(135deg, #0D9488, #059669); border-radius: 24px; padding: 24px; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 8px 24px rgba(13,148,136,0.25);">
+        <div style="background: linear-gradient(135deg, #0D9488, #059669); border-radius: 26px; border: 2.5px solid #2DD4BF; border-bottom: 6px solid #0F766E; padding: 24px; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 12px 28px rgba(13,148,136,0.28);">
           <div>
             <div style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #CCFBF1; margin-bottom: 4px;">
               Runtun Lapor Hari Sekolah
@@ -60,13 +60,13 @@ export async function createJurnalRingkasanScreen(container, router) {
               Konsistensimu melapor adalah kunci kebiasaan sehat gigimu.
             </div>
           </div>
-          <div style="width: 72px; height: 72px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <div style="width: 72px; height: 72px; background: rgba(255,255,255,0.22); border: 2px solid rgba(255,255,255,0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><path d="M12 2c2 4 4 6 4 9a4 4 0 0 1-8 0c0-3 2-5 4-9z"/><path d="M12 11c1 2 2 3 2 4.5a2 2 0 0 1-4 0c0-1.5 1-2.5 2-4.5z"/></svg>
           </div>
         </div>
 
         <!-- Kalender 14 Hari Lapor -->
-        <div style="background: #FFFFFF; border-radius: 24px; padding: 24px; border: 2px solid #E2E8F0; box-shadow: 0 4px 16px rgba(0,0,0,0.03);">
+        <div class="dento-card-3d" style="padding: 24px; border-color: #CCFBF1; border-bottom-color: #99F6E4;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
             <h2 style="font-size: 17px; font-weight: 800; color: var(--color-navy); margin: 0;">
               Kalender 2 Minggu Terakhir

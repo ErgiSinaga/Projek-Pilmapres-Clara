@@ -10,10 +10,10 @@ export function createOnboardingScreen(container, router) {
 
   function render() {
     container.innerHTML = `
-      <div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;">
-        <div style="background: #ffffff; padding: 36px 32px; border-radius: 28px; box-shadow: 0 12px 32px rgba(37, 67, 92, 0.08); max-width: 560px; width: 100%; text-align: center; border: 2px solid #E8F6FB;">
+      <div class="dento-scene-bg" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;">
+        <div class="dento-card-3d" style="padding: 36px 32px; max-width: 560px; width: 100%; text-align: center;">
 
-          <div id="mascot-box" style="display: flex; justify-content: center; margin-bottom: 12px; height: 180px;"></div>
+          <div id="mascot-box" style="display: flex; justify-content: center; margin-bottom: 12px; height: 192px; cursor: pointer;"></div>
 
           <div id="step-content"></div>
 

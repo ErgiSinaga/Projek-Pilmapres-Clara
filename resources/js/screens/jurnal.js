@@ -3,6 +3,53 @@ import { createMascot } from '../mascot/mascot.js';
 import { sound } from '../audio.js';
 
 export async function createJurnalScreen(container, router) {
+  // Inject animasi khusus jurnal
+  if (!document.getElementById('jurnal-anim-style')) {
+    const st = document.createElement('style');
+    st.id = 'jurnal-anim-style';
+    st.textContent = `
+      @keyframes jslide-in {
+        0% { opacity:0; transform: translateY(20px) scale(.97); }
+        100% { opacity:1; transform: translateY(0) scale(1); }
+      }
+      @keyframes jbubble-in {
+        0% { opacity:0; transform: scale(.93) translateY(-8px); }
+        100% { opacity:1; transform: scale(1) translateY(0); }
+      }
+      .j-slide-in { animation: jslide-in .45s cubic-bezier(.34,1.4,.64,1) forwards; }
+      .j-bubble-in { animation: jbubble-in .4s cubic-bezier(.34,1.56,.64,1) forwards; }
+      .btn-opsi-jurnal {
+        min-height: 62px; padding: 14px 20px;
+        background: linear-gradient(180deg, #FFFFFF 0%, #F7FDFB 100%);
+        border: 2.5px solid #CBECE5;
+        border-bottom: 5px solid #96DAD0;
+        border-radius: 20px;
+        display: flex; align-items: center; justify-content: space-between;
+        cursor: pointer;
+        transition: border-color .18s, background .18s, transform .18s cubic-bezier(.34,1.4,.64,1), box-shadow .18s;
+        box-shadow: 0 6px 16px rgba(13,148,136,0.08);
+        width: 100%;
+      }
+      .btn-opsi-jurnal:hover:not(:disabled) {
+        border-color: #0D9488;
+        background: linear-gradient(180deg, #F0FDFA 0%, #CCFBF1 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(13,148,136,0.16);
+      }
+      .btn-opsi-jurnal:active:not(:disabled) {
+        transform: translateY(2px);
+        border-bottom-width: 2.5px;
+      }
+      .btn-opsi-jurnal.selected {
+        border-color: #0D9488;
+        background: linear-gradient(135deg, #CCFBF1, #99F6E4);
+        box-shadow: 0 6px 20px rgba(13,148,136,0.25);
+      }
+      .dot-active { background: #0D9488 !important; }
+      .dot-done { background: #10B981 !important; }
+    `;
+    document.head.appendChild(st);
+  }
   container.innerHTML = `
     <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #E8F6FB;">
       <p style="font-size: 20px; color: var(--color-navy); font-weight: 700;">Membuka Jurnal Gigi Dento...</p>
@@ -66,60 +113,60 @@ export async function createJurnalScreen(container, router) {
     startTime = Date.now();
 
     container.innerHTML = `
-      <div style="min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(180deg, #F0FDF4 0%, #E8F6FB 100%);">
+      <div style="min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, #F0FDF4 0%, #E8F6FB 50%, #EEF9FF 100%);">
         
         <!-- Header & Progress -->
-        <header style="padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.85); backdrop-filter: blur(8px); border-bottom: 2px solid rgba(74, 168, 216, 0.2);">
-          <button id="btn-exit-jurnal" style="padding: 8px 16px; background: #F1F5F9; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; color: #475569; cursor: pointer;">
-            &larr; Nanti Dulu
+        <header style="padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.8); backdrop-filter: blur(16px) saturate(1.8); border-bottom: 1px solid rgba(13,148,136,0.2); box-shadow: 0 2px 12px rgba(13,148,136,0.06);">
+          <button id="btn-exit-jurnal" style="padding: 8px 18px; background: rgba(241,245,249,0.9); border: 1.5px solid #E2E8F0; border-radius: 12px; font-size: 14px; font-weight: 700; color: #475569; cursor: pointer; transition: background .15s, transform .15s;" onmouseover="this.style.background='#E2E8F0'" onmouseout="this.style.background='rgba(241,245,249,0.9)'">
+            ← Nanti Dulu
           </button>
           
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
             <div style="font-size: 14px; font-weight: 800; color: var(--color-navy);">
               Jurnal Gigi • Pertanyaan ${currentIndex + 1} dari ${visibleList.length}
             </div>
             <!-- Progress Dots -->
-            <div style="display: flex; gap: 6px;">
+            <div style="display: flex; gap: 6px; align-items: center;">
               ${visibleList.map((_, idx) => `
-                <div style="width: ${idx === currentIndex ? '24px' : '10px'}; height: 8px; border-radius: 4px; background: ${idx < currentIndex ? '#10B981' : (idx === currentIndex ? '#0D9488' : '#CBD5E1')}; transition: all 0.3s;"></div>
+                <div style="width: ${idx === currentIndex ? '28px' : '10px'}; height: 10px; border-radius: 6px; background: ${idx < currentIndex ? 'linear-gradient(90deg,#10B981,#34D399)' : (idx === currentIndex ? 'linear-gradient(90deg,#0D9488,#0F766E)' : '#E2E8F0')}; transition: all 0.4s cubic-bezier(.34,1.56,.64,1); box-shadow: ${idx === currentIndex ? '0 2px 8px rgba(13,148,136,0.4)' : 'none'};"></div>
               `).join('')}
             </div>
           </div>
 
-          <div style="font-size: 12px; font-weight: 700; color: #0D9488; background: #CCFBF1; padding: 6px 12px; border-radius: 20px;">
+          <div style="font-size: 12px; font-weight: 800; color: #0D9488; background: linear-gradient(135deg, #CCFBF1, #99F6E4); padding: 7px 14px; border-radius: 20px; border: 1.5px solid rgba(13,148,136,0.3);">
             Jujur & Santai
           </div>
         </header>
 
         <!-- Main Body: Mascot + Question + Speech Bubble -->
-        <main style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; max-width: 700px; margin: 0 auto; width: 100%;">
+        <main style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 24px; max-width: 700px; margin: 0 auto; width: 100%; box-sizing: border-box;">
           
           <!-- Maskot Dento dengan Balon Dialog -->
-          <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; width: 100%;">
-            <div id="mascot-jurnal-host" style="width: 220px; height: 220px; margin-bottom: 8px;"></div>
+          <div class="j-bubble-in" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; width: 100%;">
+            <div id="mascot-jurnal-host" style="width: 200px; height: 200px; margin-bottom: 10px; filter: drop-shadow(0 12px 20px rgba(13,148,136,0.18));"></div>
             
             <!-- Speech Bubble -->
-            <div id="jurnal-speech-bubble" style="background: #FFFFFF; border: 3px solid #0D9488; border-radius: 24px; padding: 20px 24px; position: relative; max-width: 540px; width: 100%; box-shadow: 0 8px 24px rgba(13, 148, 136, 0.15); text-align: center;">
-              <p style="font-size: 19px; font-weight: 800; color: var(--color-navy); line-height: 1.4; margin: 0 0 6px 0;">
+            <div id="jurnal-speech-bubble" style="background: rgba(255,255,255,0.96); border: 2.5px solid #0D9488; border-radius: 24px; padding: 20px 28px; position: relative; max-width: 540px; width: 100%; box-shadow: 0 10px 30px rgba(13,148,136,0.14), 0 2px 8px rgba(13,148,136,0.1); text-align: center; cursor: pointer; backdrop-filter: blur(8px);">
+              <p style="font-size: 18px; font-weight: 800; color: var(--color-navy); line-height: 1.5; margin: 0 0 8px 0;">
                 ${item.teks}
               </p>
-              <div id="feedback-text" style="font-size: 13px; font-weight: 600; color: #64748B;">
+              <div id="feedback-text" style="font-size: 13px; font-weight: 600; color: #64748B; transition: color .3s;">
                 Ceritakan dengan jujur ya, tidak ada jawaban yang salah.
               </div>
             </div>
           </div>
 
-          <!-- Opsi Jawaban (Tombol Besar >= 56px, Inline SVG) -->
-          <div id="options-container" style="display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 460px;">
-            ${(item.opsi || []).map(op => `
-              <button class="btn-opsi-jurnal" data-nilai="${op.nilai}" style="min-height: 58px; padding: 14px 20px; background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.04);">
-                <div style="display: flex; align-items: center; gap: 14px;">
-                  <div style="width: 36px; height: 36px; border-radius: 50%; background: #F0FDF4; border: 2px solid #10B981; display: flex; align-items: center; justify-content: center; color: #10B981;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/></svg>
+          <!-- Opsi Jawaban -->
+          <div class="j-slide-in" id="options-container" style="display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 480px;">
+            ${(item.opsi || []).map((op, i) => `
+              <button class="btn-opsi-jurnal" data-nilai="${op.nilai}" style="animation-delay: ${i * 0.07}s;">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                  <div style="width: 40px; height: 40px; flex-shrink:0; border-radius: 50%; background: linear-gradient(135deg, #F0FDF4, #DCFCE7); border: 2.5px solid #10B981; display: flex; align-items: center; justify-content: center; transition: all .2s;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><circle cx="12" cy="12" r="9"/></svg>
                   </div>
                   <span style="font-size: 17px; font-weight: 800; color: var(--color-navy); text-align: left;">${op.label}</span>
                 </div>
-                <div style="color: #94A3B8;">&rarr;</div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.5" style="flex-shrink:0; transition: transform .2s;"><path d="M9 18l6-6-6-6"/></svg>
               </button>
             `).join('')}
           </div>
@@ -127,8 +174,8 @@ export async function createJurnalScreen(container, router) {
         </main>
 
         <!-- Footer / Bantuan -->
-        <footer style="padding: 16px 24px; text-align: center; color: #64748B; font-size: 13px;">
-          Jawaban tersimpan otomatis demi kelancaran belajarmu.
+        <footer style="padding: 14px 24px; text-align: center; color: #94A3B8; font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.5);">
+          🔒 Jawaban tersimpan otomatis demi kelancaran belajarmu.
         </footer>
 
       </div>
@@ -273,12 +320,12 @@ export async function createJurnalScreen(container, router) {
 
 function renderCompletionScreen(container, router, reward, rekomendasi, alreadyFinished) {
   container.innerHTML = `
-    <div style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(180deg, #F0FDF4 0%, #E8F6FB 100%); padding: 24px; text-align: center;">
+    <div class="dento-scene-bg" style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center;">
       
-      <div style="background: #FFFFFF; border-radius: 28px; padding: 36px 28px; max-width: 520px; width: 100%; box-shadow: 0 16px 36px rgba(0,0,0,0.08); border: 2px solid #E2E8F0;">
+      <div class="dento-card-3d" style="padding: 36px 28px; max-width: 520px; width: 100%; border-color: #99F6E4; border-bottom-color: #2DD4BF;">
         
-        <div style="width: 80px; height: 80px; margin: 0 auto 16px auto; background: #CCFBF1; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #0D9488;">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+        <div style="width: 84px; height: 84px; margin: 0 auto 16px auto; background: linear-gradient(180deg, #CCFBF1, #99F6E4); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #0D9488; box-shadow: 0 8px 20px rgba(13,148,136,0.2);">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.8"><path d="M20 6L9 17l-5-5"/></svg>
         </div>
 
         <h1 style="color: var(--color-navy); font-size: 26px; font-weight: 800; margin: 0 0 8px 0;">
@@ -290,17 +337,17 @@ function renderCompletionScreen(container, router, reward, rekomendasi, alreadyF
 
         <!-- Hadiah Melapor -->
         ${reward ? `
-          <div style="background: #F8FAFC; border: 2px dashed #CBD5E1; border-radius: 18px; padding: 16px; margin-bottom: 24px; display: flex; justify-content: space-around; align-items: center;">
+          <div style="background: linear-gradient(180deg, #F8FAFC, #F1F5F9); border: 2px solid #CBD5E1; border-bottom: 4px solid #94A3B8; border-radius: 20px; padding: 16px; margin-bottom: 24px; display: flex; justify-content: space-around; align-items: center;">
             <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
-              <span style="font-size: 22px; font-weight: 800; color: #D97706;">+${reward.koin}</span>
+              <span style="font-size: 24px; font-weight: 800; color: #D97706;">+${reward.koin}</span>
               <span style="font-size: 12px; font-weight: 700; color: #64748B;">Koin Emas</span>
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
-              <span style="font-size: 22px; font-weight: 800; color: #2563EB;">+${reward.xp}</span>
+              <span style="font-size: 24px; font-weight: 800; color: #2563EB;">+${reward.xp}</span>
               <span style="font-size: 12px; font-weight: 700; color: #64748B;">XP Dento</span>
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
-              <span style="font-size: 22px; font-weight: 800; color: #EC4899;">+${reward.kebahagiaan}</span>
+              <span style="font-size: 24px; font-weight: 800; color: #EC4899;">+${reward.kebahagiaan}</span>
               <span style="font-size: 12px; font-weight: 700; color: #64748B;">Kebahagiaan</span>
             </div>
           </div>
@@ -308,18 +355,18 @@ function renderCompletionScreen(container, router, reward, rekomendasi, alreadyF
 
         <!-- Rekomendasi Adaptif Maksimal 1 -->
         ${rekomendasi ? `
-          <div style="background: #F0FDF4; border: 2px solid #10B981; border-radius: 18px; padding: 20px; margin-bottom: 24px; text-align: left;">
+          <div style="background: linear-gradient(180deg, #F0FDF4, #ECFDF5); border: 2px solid #34D399; border-bottom: 5px solid #10B981; border-radius: 20px; padding: 20px; margin-bottom: 24px; text-align: left;">
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
               <span style="font-size: 12px; font-weight: 800; color: #065F46; background: #D1FAE5; padding: 4px 10px; border-radius: 12px;">Rekomendasi Spesial</span>
-              <span style="font-size: 13px; font-weight: 700; color: #047857;">${rekomendasi.tipe === 'video' ? '🎬 Tontonan Seru' : '🎮 Permainan Seru'}</span>
+              <span style="font-size: 13px; font-weight: 700; color: #047857;">${rekomendasi.tipe === 'video' ? 'Tontonan Seru' : 'Permainan Seru'}</span>
             </div>
             <h3 style="font-size: 17px; font-weight: 800; color: var(--color-navy); margin: 0 0 6px 0;">${rekomendasi.judul}</h3>
             <p style="font-size: 14px; color: #374151; line-height: 1.4; margin: 0 0 16px 0;">${rekomendasi.deskripsi}</p>
             <div style="display: flex; gap: 10px;">
-              <button id="btn-accept-rec" style="flex: 1; min-height: 44px; padding: 10px; background: #10B981; color: #fff; border: none; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer;">
+              <button id="btn-accept-rec" class="dento-btn-3d" style="flex: 1; min-height: 46px; padding: 10px; background: linear-gradient(180deg, #10B981, #059669); --btn-lip: #047857; color: #fff; border-radius: 14px; font-size: 14px;">
                 ${rekomendasi.tipe === 'video' ? 'Ayo Tonton &rarr;' : 'Ayo Main &rarr;'}
               </button>
-              <button id="btn-decline-rec" style="padding: 10px 16px; background: #E2E8F0; color: #475569; border: none; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer;">
+              <button id="btn-decline-rec" style="padding: 10px 16px; background: #E2E8F0; color: #475569; border: none; border-bottom: 3px solid #CBD5E1; border-radius: 14px; font-weight: 700; font-size: 14px; cursor: pointer;">
                 Nanti Saja
               </button>
             </div>
@@ -327,11 +374,11 @@ function renderCompletionScreen(container, router, reward, rekomendasi, alreadyF
         ` : ''}
 
         <!-- Tombol Tindakan -->
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <button id="btn-to-ringkasan" style="min-height: 50px; padding: 12px 24px; background: #0D9488; color: #fff; border: none; border-radius: 14px; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(13,148,136,0.3);">
-            📊 Lihat Ringkasan Kebiasaan
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <button id="btn-to-ringkasan" class="dento-btn-3d" style="min-height: 52px; padding: 12px 24px; background: linear-gradient(180deg, #14B8A6, #0D9488); --btn-lip: #0F766E; color: #fff; font-size: 16px;">
+            Lihat Ringkasan Kebiasaan
           </button>
-          <button id="btn-to-home" style="min-height: 46px; padding: 10px 24px; background: #F1F5F9; color: #475569; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer;">
+          <button id="btn-to-home" style="min-height: 48px; padding: 10px 24px; background: #F1F5F9; color: #475569; border: 2px solid #E2E8F0; border-bottom: 4px solid #CBD5E1; border-radius: 16px; font-size: 15px; font-weight: 800; cursor: pointer;">
             Kembali ke Rumah Dento
           </button>
         </div>

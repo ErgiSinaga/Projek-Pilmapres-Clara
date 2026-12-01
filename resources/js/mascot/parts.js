@@ -24,18 +24,24 @@ export const sparkle = (x, y, s = 1, delay = 0) =>
 export const cape = (k = 'merah') => {
   const { fill, dark } = CAPES[k] ?? CAPES.merah;
   return `<g class="m-a m-cape"><path d="M40 104C14 140 0 196 18 232Q38 222 54 236Q76 224 100 238Q124 224 146 236Q162 222 182 232C200 196 186 140 160 104Z" fill="${fill}" stroke="${dark}" stroke-width="4" stroke-linejoin="round"/>` +
-         `<path d="M100 238Q92 190 70 140M100 238Q108 190 130 140" fill="none" stroke="${dark}" stroke-width="3" opacity=".55" stroke-linecap="round"/></g>`;
+         `<path d="M100 238Q92 190 70 140M100 238Q108 190 130 140" fill="none" stroke="${dark}" stroke-width="3" opacity=".55" stroke-linecap="round"/>` +
+         `<path d="M48 118Q34 156 26 200" fill="none" stroke="#fff" stroke-width="3" opacity=".22" stroke-linecap="round"/></g>`;
 };
 
 export const SHOES =
-  `<ellipse cx="72" cy="208" rx="21" ry="10" fill="${C.sky}" stroke="${C.skyDark}" stroke-width="3"/>` +
-  `<ellipse cx="128" cy="208" rx="21" ry="10" fill="${C.sky}" stroke="${C.skyDark}" stroke-width="3"/>` +
-  `<path d="M54 213Q72 220 90 213M110 213Q128 220 146 213" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+  `<g class="m-a m-shoe-l"><ellipse cx="72" cy="208" rx="21" ry="10" fill="${C.sky}" stroke="${C.skyDark}" stroke-width="3"/>` +
+  `<path d="M54 213Q72 220 90 213" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>` +
+  `<g class="m-a m-shoe-r"><ellipse cx="128" cy="208" rx="21" ry="10" fill="${C.sky}" stroke="${C.skyDark}" stroke-width="3"/>` +
+  `<path d="M110 213Q128 220 146 213" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`;
 
 export const body = (uid) =>
-  `<defs><linearGradient id="g${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F3F9FD"/><stop offset="1" stop-color="#D6E9F5"/></linearGradient></defs>` +
+  `<defs>` +
+    `<linearGradient id="g${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".68" stop-color="#F2F9FD"/><stop offset="1" stop-color="#CFE5F5"/></linearGradient>` +
+    `<radialGradient id="h${uid}" cx="35%" cy="22%" r="55%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>` +
+  `</defs>` +
   `<path d="${BODY_D}" fill="url(#g${uid})" stroke="${C.sky}" stroke-width="6" stroke-linejoin="round"/>` +
-  line('M44 58Q46 38 62 30M52 140Q50 160 56 178', C.skyLight, 6);
+  `<path d="${BODY_D}" fill="url(#h${uid})"/>` +
+  line('M44 58Q46 38 62 30M52 140Q50 160 56 178', '#FFFFFF', 5);
 
 // Lapisan status kebersihan (di atas badan, di bawah kostum)
 export const overlay = (kebersihan) =>
@@ -109,31 +115,34 @@ export const EXPR = {
   },
 };
 
-// ---------- Pose tangan ----------
+// ---------- Pose tangan (berartikulasi dari bahu agar bisa mengayun luwes) ----------
 const armPath = (d) => line(d, C.sky, 14) + line(d, C.tooth, 8);
 const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="${C.tooth}" stroke="${C.sky}" stroke-width="4"/>`;
 const arm = (d, x, y) => armPath(d) + hand(x, y);
 
-const L_DOWN = arm('M44 124Q30 150 36 168', 37, 172);
-const R_DOWN = arm('M156 124Q170 150 164 168', 163, 172);
-const L_WAVE = `<g class="m-a m-wave">${arm('M44 124Q22 120 12 98', 11, 93)}` +
+const L_DOWN = `<g class="m-arm-l">${arm('M44 124Q30 150 36 168', 37, 172)}</g>`;
+const R_DOWN = `<g class="m-arm-r">${arm('M156 124Q170 150 164 168', 163, 172)}</g>`;
+const L_WAVE = `<g class="m-arm-wave">${arm('M44 124Q22 120 12 98', 11, 93)}` +
   line('M-6 80Q-13 90 -6 100M-14 76Q-23 90 -14 104', C.sky, 3).replace('<path ', '<path opacity=".6" ') + `</g>`;
 
 const BRUSH =
+  `<g class="m-brush">` +
   line('M188 98L208 42', C.navy, 12) + line('M188 98L208 42', C.sky, 7) +
   `<g transform="translate(210 36) rotate(20)"><rect x="-9" y="-30" width="18" height="30" rx="6" fill="${C.tooth}" stroke="${C.navy}" stroke-width="3"/>` +
   `<rect x="-6" y="-27" width="12" height="13" rx="3" fill="${C.cheek}"/>` +
   `<path d="M-3 -26V-16M3 -26V-16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>` +
+  `<g class="m-foam">` +
   `<circle cx="224" cy="22" r="6" fill="#fff" stroke="${C.tear}" stroke-width="2"/>` +
   `<circle cx="216" cy="6" r="4" fill="#fff" stroke="${C.tear}" stroke-width="2"/>` +
-  `<circle cx="230" cy="42" r="4" fill="#fff" stroke="${C.tear}" stroke-width="2"/>`;
+  `<circle cx="230" cy="42" r="4" fill="#fff" stroke="${C.tear}" stroke-width="2"/>` +
+  `</g></g>`;
 
 export const POSES = {
   turun:  { l: L_DOWN, r: R_DOWN },
   lambai: { l: L_WAVE, r: R_DOWN },
-  atas:   { l: arm('M44 124Q22 106 20 80', 20, 75), r: arm('M156 124Q178 106 180 80', 180, 75) },
-  tunjuk: { l: L_DOWN, r: arm('M156 124Q180 108 178 74', 178, 69) },
-  sikat:  { l: L_WAVE, r: armPath('M156 124Q176 122 186 102') + BRUSH + hand(188, 98) },
+  atas:   { l: `<g class="m-arm-up-l">${arm('M44 124Q22 106 20 80', 20, 75)}</g>`, r: `<g class="m-arm-up-r">${arm('M156 124Q178 106 180 80', 180, 75)}</g>` },
+  tunjuk: { l: L_DOWN, r: `<g class="m-arm-point">${arm('M156 124Q180 108 178 74', 178, 69)}</g>` },
+  sikat:  { l: L_WAVE, r: `<g class="m-arm-brush">${armPath('M156 124Q176 122 186 102') + BRUSH + hand(188, 98)}</g>` },
 };
 
 export const SPARKLES_HERO = sparkle(4, 30, 1, 0) + sparkle(196, -6, .8, .6) + sparkle(-4, 176, .7, 1.1);

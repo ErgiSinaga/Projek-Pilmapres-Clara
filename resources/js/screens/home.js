@@ -64,199 +64,332 @@ export async function createHomeScreen(container, router) {
     bubbleText = `🎉 Hebat sekali! Undangan Post-Test sudah terbuka untukmu. Yuk selesaikan sekarang!`;
   }
 
+  // Inject CSS animasi hover dock dan shine efek
+  if (!document.getElementById('home-anim-style')) {
+    const style = document.createElement('style');
+    style.id = 'home-anim-style';
+    style.textContent = `
+      /* === Gradient background animated === */
+      @keyframes bg-shift {
+        0%,100% { background-position: 0% 50%; }
+        50%      { background-position: 100% 50%; }
+      }
+      .home-wrapper {
+        background: linear-gradient(135deg, #E8F6FB 0%, #D4F0FF 30%, #EAF9F0 60%, #E8F6FB 100%);
+        background-size: 300% 300%;
+        animation: bg-shift 12s ease infinite;
+      }
+
+      /* === Floating orbs background === */
+      @keyframes float-orb {
+        0%,100% { transform: translateY(0) scale(1); opacity: 0.4; }
+        50%      { transform: translateY(-30px) scale(1.08); opacity: 0.6; }
+      }
+      .orb {
+        position: absolute; border-radius: 50%; pointer-events: none;
+        animation: float-orb var(--d, 8s) ease-in-out infinite;
+        animation-delay: var(--delay, 0s);
+      }
+
+      /* === Header glass === */
+      .home-header {
+        background: rgba(255,255,255,0.82);
+        backdrop-filter: blur(18px) saturate(1.8);
+        -webkit-backdrop-filter: blur(18px) saturate(1.8);
+        border-bottom: 2px solid rgba(203,232,247,0.85);
+        box-shadow: 0 2px 0 rgba(255,255,255,0.9) inset, 0 8px 24px rgba(37,67,92,0.08);
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      /* === Stats badge === */
+      .stat-pill {
+        display: flex; align-items: center; gap: 8px;
+        background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFE 100%);
+        border: 2px solid #CBE8F7;
+        border-bottom: 4px solid #A7D7EF;
+        border-radius: 24px;
+        padding: 7px 14px;
+        box-shadow: 0 4px 10px rgba(37,67,92,0.08);
+        transition: transform .15s ease, box-shadow .15s ease;
+      }
+      .stat-pill:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37,67,92,0.12); }
+
+      /* === Progress bar glow === */
+      .prog-bar { position: relative; overflow: hidden; box-shadow: inset 0 2px 3px rgba(0,0,0,0.08); }
+      .prog-bar::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(90deg, transparent 60%, rgba(255,255,255,0.45) 80%, transparent 100%);
+        animation: shimmer 2.5s ease-in-out infinite;
+      }
+      @keyframes shimmer { 0%,100% { transform: translateX(-100%); } 60% { transform: translateX(200%); } }
+
+      /* === Speech bubble bounce === */
+      @keyframes bubble-in {
+        0%   { opacity:0; transform: translateY(12px) scale(.95); }
+        100% { opacity:1; transform: translateY(0) scale(1); }
+      }
+      .speech-bubble {
+        animation: bubble-in .5s cubic-bezier(.34,1.56,.64,1) forwards;
+        border-bottom: 6px solid #7BC3E6 !important;
+      }
+
+      /* === Dock buttons (3D Tactile Game Buttons) === */
+      .dock-nav {
+        flex-wrap: wrap;
+        border-top: 2px solid rgba(203,232,247,0.9);
+        box-shadow: 0 -8px 28px rgba(37,67,92,0.08), inset 0 2px 0 rgba(255,255,255,0.95);
+      }
+      .dock-btn-inner {
+        width: 66px; height: 66px; border-radius: 22px;
+        display: flex; align-items: center; justify-content: center;
+        transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease;
+        position: relative; overflow: hidden;
+      }
+      .dock-btn-inner::before {
+        content: ''; position: absolute;
+        top: 0; left: 0; right: 0; height: 42%;
+        background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 100%);
+        pointer-events: none;
+      }
+      .dock-btn:hover .dock-btn-inner { transform: translateY(-6px) scale(1.08); }
+      .dock-btn:active .dock-btn-inner { transform: translateY(2px) scale(.95); }
+      .dock-btn-label {
+        font-size: 13px; font-weight: 800;
+        color: var(--color-navy);
+        transition: color .15s;
+        margin-top: 6px;
+      }
+      .dock-btn:hover .dock-btn-label { color: var(--color-title); }
+
+      /* === Modal === */
+      .modal-choice-btn {
+        padding: 16px 18px; border-radius: 18px;
+        border: 2px solid #CBE8F7; border-bottom: 5px solid #A4D5EE;
+        background: linear-gradient(180deg, #FFFFFF, #F5FBFF);
+        text-align: left; font-size: 16px; font-weight: 800;
+        color: var(--color-navy); cursor: pointer; width: 100%;
+        transition: border-color .15s, background .15s, transform .15s;
+      }
+      .modal-choice-btn:hover { border-color: var(--color-sky); background: #EBF7FD; transform: translateY(-2px); }
+      .modal-choice-btn:active { transform: translateY(2px); }
+
+      /* === Koin pulse === */
+      @keyframes coin-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(252,211,77,.5); } 50% { box-shadow: 0 0 0 6px rgba(252,211,77,0); } }
+      .koin-badge { animation: coin-pulse 2.5s ease-in-out infinite; }
+
+      /* === Post-test CTA glow === */
+      @keyframes glow-pulse { 0%,100% { box-shadow: 0 6px 16px rgba(37,99,235,.35); } 50% { box-shadow: 0 6px 28px rgba(37,99,235,.65); } }
+      .cta-post-test { animation: glow-pulse 2s ease-in-out infinite, bob 2s infinite ease-in-out; }
+
+      /* === Habit badge pulse red === */
+      @keyframes badge-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+      .habit-badge { animation: badge-pulse 1.5s ease-in-out infinite; }
+    `;
+    document.head.appendChild(style);
+  }
+
   container.innerHTML = `
-    <div style="position: relative; width: 100%; min-height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;">
+    <div class="home-wrapper" style="position: relative; width: 100%; min-height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;">
+
+      <!-- Floating orbs background -->
+      <div style="position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;">
+        <div class="orb" style="width:260px;height:260px;top:-80px;left:-60px;background:radial-gradient(circle,rgba(74,168,216,0.18),transparent 70%);--d:11s;--delay:0s;"></div>
+        <div class="orb" style="width:200px;height:200px;top:30%;right:-50px;background:radial-gradient(circle,rgba(79,191,138,0.15),transparent 70%);--d:9s;--delay:-3s;"></div>
+        <div class="orb" style="width:160px;height:160px;bottom:120px;left:15%;background:radial-gradient(circle,rgba(255,214,90,0.15),transparent 70%);--d:13s;--delay:-6s;"></div>
+        <div class="orb" style="width:120px;height:120px;top:55%;left:60%;background:radial-gradient(circle,rgba(232,93,93,0.1),transparent 70%);--d:8s;--delay:-2s;"></div>
+      </div>
 
       <!-- Latar Belakang Kamar/Taman/Langit SVG -->
-      <div style="position: absolute; inset: 0; z-index: 1; pointer-events: none;">
+      <div style="position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0.92;">
         ${bgSvg}
       </div>
 
-      <!-- Bilah Status Atas -->
-      <header style="position: relative; z-index: 10; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); border-bottom: 2px solid rgba(74, 168, 216, 0.2); box-shadow: 0 4px 16px rgba(0,0,0,0.03);">
+      <!-- Bilah Status Atas (Glass Header) -->
+      <header class="home-header" style="position: relative; z-index: 10; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;">
 
         <!-- Profil & Nama -->
         <div style="display: flex; align-items: center; gap: 12px;">
-          <div style="background: var(--color-sky-light); border: 2px solid var(--color-sky); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--color-title); font-size: 16px;">
+          <div style="background: linear-gradient(135deg, var(--color-sky), var(--color-sky-dark)); width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 17px; box-shadow: 0 4px 12px rgba(47,127,174,0.35);">
             ${homeData.student.kode.split('-')[1] || '01'}
           </div>
           <div>
-            <div style="font-size: 18px; font-weight: 800; color: var(--color-navy); line-height: 1.2;">${homeData.student.pet_name || 'Dento'}</div>
-            <div style="font-size: 12px; font-weight: 600; color: #64748B;">Kode: ${homeData.student.kode}</div>
+            <div style="font-size: 18px; font-weight: 800; color: var(--color-navy); line-height: 1.1;">${homeData.student.pet_name || 'Dento'}</div>
+            <div style="font-size: 11px; font-weight: 600; color: #64748B; margin-top:1px;">Kode: ${homeData.student.kode}</div>
           </div>
         </div>
 
-        <!-- Meter Kebersihan & Kebahagiaan -->
-        <div style="display: flex; gap: 20px; align-items: center;">
+        <!-- Stat Pills -->
+        <div style="display: flex; gap: 12px; align-items: center;">
           <!-- Kebersihan -->
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F7FAE" stroke-width="2.5"><path d="M12 2C8 2 5 5 5 9C5 12 7 14 7 18C7 20 8 22 10 22C11 22 11 20 12 20C13 20 13 22 14 22C16 22 17 20 17 18C17 14 19 12 19 9C19 5 16 2 12 2Z"/></svg>
-            <div style="width: 100px; height: 14px; background: #E2E8F0; border-radius: 10px; overflow: hidden;">
-              <div style="width: ${pet.kebersihan}%; height: 100%; background: ${pet.kebersihan < 40 ? '#EF4444' : (pet.kebersihan < 70 ? '#F59E0B' : '#4AA8D8')}; transition: width 0.3s;"></div>
+          <div class="stat-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F7FAE" stroke-width="2.5"><path d="M12 2C8 2 5 5 5 9C5 12 7 14 7 18C7 20 8 22 10 22C11 22 11 20 12 20C13 20 13 22 14 22C16 22 17 20 17 18C17 14 19 12 19 9C19 5 16 2 12 2Z"/></svg>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <div style="font-size:10px;font-weight:700;color:#64748B;line-height:1;">Kebersihan</div>
+              <div class="prog-bar" style="width: 90px; height: 10px; background: #E2E8F0; border-radius: 10px; overflow: hidden;">
+                <div style="width: ${pet.kebersihan}%; height: 100%; background: linear-gradient(90deg, ${pet.kebersihan < 40 ? '#EF4444,#F87171' : (pet.kebersihan < 70 ? '#F59E0B,#FCD34D' : '#4AA8D8,#38BDF8')}); border-radius:10px; transition: width 0.6s ease;"></div>
+              </div>
             </div>
-            <span style="font-size: 13px; font-weight: 700; color: var(--color-navy); width: 34px;">${pet.kebersihan}%</span>
+            <span style="font-size: 13px; font-weight: 800; color: ${pet.kebersihan < 40 ? '#EF4444' : (pet.kebersihan < 70 ? '#D97706' : '#2F7FAE')};">${pet.kebersihan}%</span>
           </div>
 
           <!-- Kebahagiaan -->
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E85D5D" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            <div style="width: 100px; height: 14px; background: #E2E8F0; border-radius: 10px; overflow: hidden;">
-              <div style="width: ${pet.kebahagiaan}%; height: 100%; background: #E85D5D; transition: width 0.3s;"></div>
+          <div class="stat-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB3C1" stroke="#E85D5D" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <div style="font-size:10px;font-weight:700;color:#64748B;line-height:1;">Kebahagiaan</div>
+              <div class="prog-bar" style="width: 90px; height: 10px; background: #E2E8F0; border-radius: 10px; overflow: hidden;">
+                <div style="width: ${pet.kebahagiaan}%; height: 100%; background: linear-gradient(90deg, #E85D5D, #FB7185); border-radius:10px; transition: width 0.6s ease;"></div>
+              </div>
             </div>
-            <span style="font-size: 13px; font-weight: 700; color: var(--color-navy); width: 34px;">${pet.kebahagiaan}%</span>
+            <span style="font-size: 13px; font-weight: 800; color: #E85D5D;">${pet.kebahagiaan}%</span>
           </div>
         </div>
 
         <!-- Koin, Level & Kontrol -->
-        <div style="display: flex; align-items: center; gap: 14px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
           <!-- Koin -->
-          <div style="display: flex; align-items: center; gap: 6px; background: #FFFBEB; border: 1.5px solid #FCD34D; padding: 6px 14px; border-radius: 20px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFD65A" stroke="#D9A400" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
-            <span style="font-size: 16px; font-weight: 800; color: #B45309;">${pet.koin}</span>
+          <div class="koin-badge" style="display: flex; align-items: center; gap: 6px; background: linear-gradient(135deg,#FEF9C3,#FFFBEB); border: 2px solid #FCD34D; padding: 7px 16px; border-radius: 24px; cursor:default;">
+            <svg width="20" height="20" viewBox="0 0 24 24"><defs><radialGradient id="cg" cx="40%" cy="35%"><stop offset="0%" stop-color="#FFE87A"/><stop offset="100%" stop-color="#D9A400"/></radialGradient></defs><circle cx="12" cy="12" r="9" fill="url(#cg)" stroke="#D9A400" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="800" fill="#92400E">G</text></svg>
+            <span style="font-size: 17px; font-weight: 900; color: #92400E;">${pet.koin}</span>
           </div>
 
-          <!-- Level -->
-          <div style="background: var(--color-sky-dark); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 800;">
-            Level ${pet.level}
+          <!-- Level Badge -->
+          <div style="background: linear-gradient(135deg, var(--color-sky-dark), #1A6A99); color: #fff; padding: 7px 16px; border-radius: 24px; font-size: 13px; font-weight: 900; box-shadow: 0 4px 10px rgba(47,127,174,0.3); letter-spacing:.3px;">
+            Lv.${pet.level}
           </div>
 
           <!-- Tombol Audio Mute -->
-          <button id="btn-toggle-sound" style="background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
-            <span id="sound-icon" style="font-size: 16px;">${sound.isMuted() ? '🔇' : '🔊'}</span>
+          <button id="btn-toggle-sound" style="background: rgba(255,255,255,0.8); border: 1.5px solid #CBD5E1; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .15s, background .15s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+            <span id="sound-icon" style="font-size: 17px;">${sound.isMuted() ? '🔇' : '🔊'}</span>
           </button>
 
           <!-- Keluar -->
-          <button id="btn-logout" title="Keluar" style="background: #FEE2E2; border: 1px solid #FCA5A5; color: #DC2626; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer;">
+          <button id="btn-logout" title="Keluar" style="background: rgba(254,226,226,0.9); border: 1.5px solid #FCA5A5; color: #DC2626; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 800; cursor: pointer; transition: background .15s, transform .15s;" onmouseover="this.style.background='#FEE2E2'" onmouseout="this.style.background='rgba(254,226,226,0.9)'">
             Keluar
           </button>
         </div>
       </header>
 
       <!-- Area Tengah: Gelembung Bicara & Dento Hero -->
-      <main style="position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 20px 0;">
+      <main style="position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 24px 0 12px 0;">
 
         <!-- Gelembung Bicara -->
-        <div style="background: #FFFFFF; border: 2.5px solid var(--color-sky); padding: 14px 22px; border-radius: 20px; box-shadow: 0 8px 24px rgba(37, 67, 92, 0.1); max-width: 440px; margin-bottom: 24px; text-align: center; position: relative;">
-          <p style="margin: 0; font-size: 17px; font-weight: 700; color: var(--color-navy); line-height: 1.4;">
+        <div class="speech-bubble" style="background: rgba(255,255,255,0.95); border: 2.5px solid var(--color-sky); padding: 16px 26px; border-radius: 24px; box-shadow: 0 10px 30px rgba(37,67,92,0.12), 0 2px 8px rgba(74,168,216,0.15); max-width: 460px; margin-bottom: 20px; text-align: center; position: relative; backdrop-filter: blur(8px);">
+          <p style="margin: 0; font-size: 17px; font-weight: 700; color: var(--color-navy); line-height: 1.5;">
             ${bubbleText}
           </p>
-          <div style="position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 12px solid var(--color-sky);"></div>
+          <!-- Panah bubble dengan outline -->
+          <svg style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);" width="24" height="20" viewBox="0 0 24 20"><path d="M12 20L0 0h24z" fill="white" stroke="${'rgba(74,168,216,0.6)'}" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 17L2 2h20z" fill="white"/></svg>
         </div>
 
         <!-- Tombol Aksi Post-Test Jika Terbuka -->
         ${homeData.post_test && homeData.post_test.unlocked && !homeData.post_test.finished ? `
-          <button id="btn-start-post" style="margin-bottom: 20px; min-height: 52px; padding: 12px 28px; background: #2563EB; color: #fff; border: 2px solid #1D4ED8; border-radius: 14px; font-size: 18px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35); animation: bob 2s infinite ease-in-out;">
-            ⭐ Mulai Post-Test Sekarang &rarr;
+          <button id="btn-start-post" class="cta-post-test" style="margin-bottom: 16px; min-height: 54px; padding: 14px 32px; background: linear-gradient(135deg, #2563EB, #1D4ED8); color: #fff; border: none; border-radius: 16px; font-size: 18px; font-weight: 900; cursor: pointer; letter-spacing:.3px;">
+            ⭐ Mulai Post-Test Sekarang →
           </button>
         ` : ''}
 
         <!-- Tombol Sertifikat Jika Post-Test Sudah Selesai -->
         ${homeData.post_test && homeData.post_test.finished ? `
-          <button id="btn-view-cert" style="margin-bottom: 20px; min-height: 52px; padding: 12px 28px; background: #D97706; color: #fff; border: 2px solid #B45309; border-radius: 14px; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);">
-            🏆 Lihat Sertifikat Pahlawan Gigi &rarr;
+          <button id="btn-view-cert" style="margin-bottom: 16px; min-height: 54px; padding: 14px 32px; background: linear-gradient(135deg, #D97706, #B45309); color: #fff; border: none; border-radius: 16px; font-size: 17px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 20px rgba(217,119,6,0.4);">
+            🏆 Lihat Sertifikat Pahlawan Gigi →
           </button>
         ` : ''}
 
         <!-- Maskot Hero Dento -->
-        <div id="mascot-home-host" style="width: 380px; height: 380px; cursor: pointer;"></div>
+        <div id="mascot-home-host" style="width: 380px; height: 380px; cursor: pointer; filter: drop-shadow(0 20px 30px rgba(37,67,92,0.15));"></div>
       </main>
 
-      <!-- Dok Menu Bawah (Ikon Bulat SVG Tanpa Emoji) -->
-      <nav style="position: relative; z-index: 10; padding: 18px 24px; display: flex; justify-content: center; gap: 24px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-top: 2px solid rgba(74, 168, 216, 0.2);">
+      <!-- Dok Menu Bawah -->
+      <nav class="dock-nav" style="position: relative; z-index: 10; padding: 14px 20px 18px; display: flex; justify-content: center; gap: 18px; background: rgba(255,255,255,0.9); backdrop-filter: blur(16px) saturate(1.8); -webkit-backdrop-filter: blur(16px);">
 
         <!-- 1. Makan -->
-        <button class="dock-btn" data-route="game/pilah-makanan" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer;">
-          <div style="width:60px; height:60px; border-radius:50%; background:#FEF3C7; border:3px solid #F59E0B; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(245,158,11,0.25);">
-            <!-- SVG Apel & Sayur -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#F59E0B"><path d="M18.5 7.5A4.5 4.5 0 0 0 14 3c-1.5 0-2.5 1-2.5 1S10.5 3 9 3a4.5 4.5 0 0 0-4.5 4.5C4.5 13 11.5 20 11.5 20s7-7 7-12.5z"/></svg>
+        <button class="dock-btn" data-route="game/pilah-makanan" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; padding:0;">
+          <div class="dock-btn-inner" style="background:linear-gradient(180deg,#FEF3C7,#FDE047); border:2.5px solid #F59E0B; border-bottom:5px solid #D97706; box-shadow:0 8px 18px rgba(245,158,11,0.28);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="#B45309"><path d="M18.5 7.5A4.5 4.5 0 0 0 14 3c-1.5 0-2.5 1-2.5 1S10.5 3 9 3a4.5 4.5 0 0 0-4.5 4.5C4.5 13 11.5 20 11.5 20s7-7 7-12.5z"/></svg>
           </div>
-          <span style="font-size:14px; font-weight:800; color:var(--color-navy);">Makan</span>
+          <span class="dock-btn-label">Makan</span>
         </button>
 
         <!-- 2. Sikat Gigi -->
-        <button class="dock-btn" data-modal="sikat" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer;">
-          <div style="width:60px; height:60px; border-radius:50%; background:#E0F2FE; border:3px solid #0284C7; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(2,132,199,0.25);">
-            <!-- SVG Sikat Gigi -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.5"><path d="M4 20L18 6M15 3L21 9M17 5L19 7"/></svg>
+        <button class="dock-btn" data-modal="sikat" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; padding:0;">
+          <div class="dock-btn-inner" style="background:linear-gradient(180deg,#E0F2FE,#7DD3FC); border:2.5px solid #0284C7; border-bottom:5px solid #0369A1; box-shadow:0 8px 18px rgba(2,132,199,0.28);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#075985" stroke-width="2.6"><path d="M4 20L18 6M15 3L21 9M17 5L19 7"/></svg>
           </div>
-          <span style="font-size:14px; font-weight:800; color:var(--color-navy);">Sikat Gigi</span>
+          <span class="dock-btn-label">Sikat Gigi</span>
         </button>
 
         <!-- 3. Main -->
-        <button class="dock-btn" data-modal="main" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer;">
-          <div style="width:60px; height:60px; border-radius:50%; background:#FCE7F3; border:3px solid #DB2777; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(219,39,119,0.25);">
-            <!-- SVG Puzzle / Kartu Main -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <button class="dock-btn" data-modal="main" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; padding:0;">
+          <div class="dock-btn-inner" style="background:linear-gradient(180deg,#FCE7F3,#F9A8D4); border:2.5px solid #DB2777; border-bottom:5px solid #BE185D; box-shadow:0 8px 18px rgba(219,39,119,0.28);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9D174D" stroke-width="2.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
           </div>
-          <span style="font-size:14px; font-weight:800; color:var(--color-navy);">Main</span>
+          <span class="dock-btn-label">Main</span>
         </button>
 
         <!-- 4. Kelas Dokter Gigi -->
-        <button class="dock-btn" data-route="videos" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer;">
-          <div style="width:60px; height:60px; border-radius:50%; background:#DCFCE7; border:3px solid #16A34A; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(22,163,74,0.25);">
-            <!-- SVG Video Play -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#16A34A"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <button class="dock-btn" data-route="videos" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; padding:0;">
+          <div class="dock-btn-inner" style="background:linear-gradient(180deg,#DCFCE7,#86EFAC); border:2.5px solid #16A34A; border-bottom:5px solid #15803D; box-shadow:0 8px 18px rgba(22,163,74,0.28);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="#166534"><polygon points="6 3 20 12 6 21 6 3"/></svg>
           </div>
-          <span style="font-size:14px; font-weight:800; color:var(--color-navy);">Kelas</span>
+          <span class="dock-btn-label">Kelas</span>
         </button>
 
         <!-- 5. Toko Aksesori -->
-        <button class="dock-btn" data-route="shop" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer;">
-          <div style="width:60px; height:60px; border-radius:50%; background:#EDE9FE; border:3px solid #7C3AED; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(124,58,237,0.25);">
-            <!-- SVG Shopping Bag -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <button class="dock-btn" data-route="shop" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; padding:0;">
+          <div class="dock-btn-inner" style="background:linear-gradient(180deg,#EDE9FE,#C4B5FD); border:2.5px solid #7C3AED; border-bottom:5px solid #6D28D9; box-shadow:0 8px 18px rgba(124,58,237,0.28);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5B21B6" stroke-width="2.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           </div>
-          <span style="font-size:14px; font-weight:800; color:var(--color-navy);">Toko</span>
+          <span class="dock-btn-label">Toko</span>
         </button>
 
         <!-- 6. Pesan Hari Ini -->
-        <button class="dock-btn" data-route="daily" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer;">
-          <div style="width:60px; height:60px; border-radius:50%; background:#FEF08A; border:3px solid #CA8A04; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(202,138,4,0.25);">
-            <!-- SVG Surat Pesan -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CA8A04" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <button class="dock-btn" data-route="daily" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; padding:0;">
+          <div class="dock-btn-inner" style="background:linear-gradient(180deg,#FEF9C3,#FDE047); border:2.5px solid #CA8A04; border-bottom:5px solid #A16207; box-shadow:0 8px 18px rgba(202,138,4,0.25);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#854D0E" stroke-width="2.6"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
-          <span style="font-size:14px; font-weight:800; color:var(--color-navy);">Pesan</span>
+          <span class="dock-btn-label">Pesan</span>
         </button>
 
         <!-- 7. Jurnal Gigi (Habit Tracker) -->
-        <button id="dock-btn-jurnal" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; position:relative;">
-          <div style="width:60px; height:60px; border-radius:50%; background:#CCFBF1; border:3px solid #0D9488; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(13,148,136,0.25); position:relative;">
-            <!-- SVG Buku Jurnal & Senyum Gigi -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 10h6"/><path d="M12 7v6"/></svg>
+        <button id="dock-btn-jurnal" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; padding:0; position:relative;">
+          <div class="dock-btn-inner" style="background:linear-gradient(180deg,#CCFBF1,#5EEAD4); border:2.5px solid #0D9488; border-bottom:5px solid #0F766E; box-shadow:0 8px 18px rgba(13,148,136,0.3); position:relative; overflow:visible;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#115E59" stroke-width="2.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 10h6"/><path d="M12 7v6"/></svg>
             ${(!homeData.habit || !homeData.habit.today_done) ? `
-              <div style="position:absolute; top:-2px; right:-2px; width:16px; height:16px; background:#EF4444; border:2px solid #fff; border-radius:50%; box-shadow:0 0 6px rgba(239,68,68,0.8);"></div>
+              <div class="habit-badge" style="position:absolute; top:-5px; right:-5px; width:18px; height:18px; background:#EF4444; border:2.5px solid #fff; border-radius:50%; box-shadow: 0 2px 6px rgba(239,68,68,0.6);"></div>
             ` : ''}
           </div>
-          <span style="font-size:14px; font-weight:800; color:var(--color-navy);">Jurnal</span>
+          <span class="dock-btn-label">Jurnal</span>
         </button>
 
       </nav>
 
-      <!-- Modal Dialog Pilihan Mini Game (Urutan Sikat / Sikat Bersih & Memory / Kuis) -->
-      <div id="game-modal" style="display:none; position:fixed; inset:0; z-index:100; background:rgba(0,0,0,0.5); backdrop-filter:blur(4px); align-items:center; justify-content:center;">
-        <div style="background:#fff; padding:28px; border-radius:24px; max-width:420px; width:90%; text-align:center; box-shadow:0 12px 32px rgba(0,0,0,0.2);">
-          <h2 id="modal-title" style="color:var(--color-title); font-size:24px; margin:0 0 16px 0;">Pilih Aktivitas</h2>
+      <!-- Modal Dialog Pilihan Mini Game -->
+      <div id="game-modal" style="display:none; position:fixed; inset:0; z-index:100; background:rgba(15,23,42,0.6); backdrop-filter:blur(8px); align-items:center; justify-content:center;">
+        <div style="background:#fff; padding:32px 28px; border-radius:28px; max-width:430px; width:90%; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.25); border:1.5px solid rgba(255,255,255,0.8);">
+          <h2 id="modal-title" style="color:var(--color-title); font-size:24px; font-weight:900; margin:0 0 18px 0;"></h2>
           <div id="modal-options" style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;"></div>
-          <button id="modal-close" style="padding:10px 24px; background:#F1F5F9; border:none; border-radius:10px; font-size:15px; font-weight:700; color:#475569; cursor:pointer;">Tutup</button>
+          <button id="modal-close" style="padding:11px 28px; background:#F1F5F9; border:none; border-radius:12px; font-size:15px; font-weight:700; color:#475569; cursor:pointer; transition:background .15s;" onmouseover="this.style.background='#E2E8F0'" onmouseout="this.style.background='#F1F5F9'">Tutup</button>
         </div>
       </div>
 
       <!-- Modal Sapaan Check-in Harian Jurnal Gigi (Pemicu Login Pertama) -->
       ${homeData.habit && homeData.habit.prompt_today ? `
-        <div id="habit-daily-prompt" style="display:flex; position:fixed; inset:0; z-index:120; background:rgba(0,0,0,0.55); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:20px;">
-          <div style="background:#fff; padding:32px 28px; border-radius:28px; max-width:440px; width:100%; text-align:center; box-shadow:0 16px 40px rgba(0,0,0,0.25); border:3px solid #0D9488;">
-            <div style="width:72px; height:72px; margin:0 auto 16px auto; background:#CCFBF1; border-radius:50%; display:flex; align-items:center; justify-content:center; border:3px solid #0D9488;">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 10h6"/><path d="M12 7v6"/></svg>
+        <div id="habit-daily-prompt" style="display:flex; position:fixed; inset:0; z-index:120; background:rgba(15,23,42,0.65); backdrop-filter:blur(10px); align-items:center; justify-content:center; padding:20px;">
+          <div style="background:#fff; padding:36px 32px; border-radius:32px; max-width:440px; width:100%; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.3); border:3px solid #0D9488; animation: bubble-in .5s cubic-bezier(.34,1.56,.64,1) forwards;">
+            <div style="width:76px; height:76px; margin:0 auto 18px auto; background:linear-gradient(135deg,#CCFBF1,#99F6E4); border-radius:50%; display:flex; align-items:center; justify-content:center; border:3px solid #0D9488; box-shadow: 0 8px 20px rgba(13,148,136,0.25);">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 10h6"/><path d="M12 7v6"/></svg>
             </div>
-            <h2 style="color:var(--color-navy); font-size:24px; font-weight:800; margin:0 0 10px 0;">Yuk Cerita Hari Ini!</h2>
-            <p style="color:#475569; font-size:15px; line-height:1.5; margin:0 0 24px 0;">
-              Yuk cerita tentang kebiasaan gigimu hari ini bersama Dento. Ceritakan dengan jujur ya, tidak ada jawaban yang salah!
+            <h2 style="color:var(--color-navy); font-size:26px; font-weight:900; margin:0 0 10px 0;">Yuk Cerita Hari Ini!</h2>
+            <p style="color:#475569; font-size:15px; line-height:1.6; margin:0 0 26px 0;">
+              Yuk cerita tentang kebiasaan gigimu hari ini bersama Dento.<br>Ceritakan dengan jujur ya, tidak ada jawaban yang salah!
             </p>
             <div style="display:flex; flex-direction:column; gap:12px;">
-              <button id="btn-prompt-cerita" style="min-height:52px; padding:12px 24px; background:linear-gradient(135deg, #0D9488, #059669); color:#fff; border:none; border-radius:16px; font-size:17px; font-weight:800; cursor:pointer; box-shadow:0 6px 16px rgba(13,148,136,0.35);">
+              <button id="btn-prompt-cerita" style="min-height:54px; padding:14px 28px; background:linear-gradient(135deg, #0D9488, #059669); color:#fff; border:none; border-radius:18px; font-size:18px; font-weight:900; cursor:pointer; box-shadow:0 8px 20px rgba(13,148,136,0.4); transition: transform .15s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
                 ✨ Ayo Cerita Sekarang!
               </button>
-              <button id="btn-prompt-nanti" style="min-height:46px; padding:10px 24px; background:#F1F5F9; color:#64748B; border:none; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer;">
+              <button id="btn-prompt-nanti" style="min-height:48px; padding:12px 28px; background:#F1F5F9; color:#64748B; border:none; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer; transition:background .15s;" onmouseover="this.style.background='#E2E8F0'" onmouseout="this.style.background='#F1F5F9'">
                 Nanti Dulu
               </button>
             </div>
