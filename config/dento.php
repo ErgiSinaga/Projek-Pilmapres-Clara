@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'mascot_name' => 'Dento',
+    'mascot_name' => 'Toothy Tooth Buddy',
     'grade_range' => [3, 5],          // asumsi: SD kelas 3-5; memengaruhi tingkat bahasa konten
     'pin_length' => 4,
     'max_failed_attempts' => 5,       // setelah itu terkunci sementara

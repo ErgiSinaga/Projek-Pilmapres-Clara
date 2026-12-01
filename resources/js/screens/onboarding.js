@@ -4,9 +4,9 @@ import { store } from '../store.js';
 
 export function createOnboardingScreen(container, router) {
   let step = 1;
-  let selectedName = 'Dento';
+  let selectedName = 'Toothy Tooth Buddy';
   let mascotInstance = null;
-  const presetNames = ['Dento', 'Gigi Hebat', 'Si Putih', 'Pahlawan Cilik', 'Bintang Senyum'];
+  const presetNames = ['Toothy Tooth Buddy', 'Gigi Hebat', 'Si Putih', 'Pahlawan Cilik', 'Bintang Senyum'];
 
   function render() {
     container.innerHTML = `

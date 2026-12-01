@@ -17,7 +17,7 @@ export function mascotSVG(state = {}, { animated = true, size = 400 } = {}) {
   const id = ++uid;
   const hat = equipped.topi ? (ACCESSORIES.topi[equipped.topi] ?? HEADGEAR) : HEADGEAR;
   const glasses = equipped.kacamata ? (ACCESSORIES.kacamata[equipped.kacamata] ?? '') : '';
-  return `<svg class="mascot${animated ? '' : ' is-static'}" viewBox="-30 -28 260 300" width="${size}" height="${Math.round(size * 300 / 260)}" role="img" aria-label="Dento, pahlawan gigi sehat, ${LABEL[expression] ?? 'senang'}">` +
+  return `<svg class="mascot${animated ? '' : ' is-static'}" viewBox="-30 -28 260 300" width="${size}" height="${Math.round(size * 300 / 260)}" role="img" aria-label="Toothy Tooth Buddy, pahlawan gigi sehat, ${LABEL[expression] ?? 'senang'}">` +
     `<g class="m-shadow"><ellipse cx="100" cy="236" rx="62" ry="8" fill="${C.navy}"/></g>` +
     `<g class="m-react">` +
       SHOES +

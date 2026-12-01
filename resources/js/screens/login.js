@@ -22,7 +22,7 @@ export function createLoginScreen(container, router) {
 
         <div id="mascot-host" style="display: flex; justify-content: center; margin-bottom: 6px; height: 196px; cursor: pointer;"></div>
 
-        <h1 style="color: var(--color-title); font-size: 34px; font-weight: 800; margin: 0 0 4px 0; text-shadow: 0 2px 0 rgba(255,255,255,0.9);">Rumah Dento</h1>
+        <h1 style="color: var(--color-title); font-size: 30px; font-weight: 800; margin: 0 0 4px 0; text-shadow: 0 2px 0 rgba(255,255,255,0.9);">Toothy Tooth Buddy</h1>
         <p style="color: #64748B; font-size: 16px; font-weight: 600; margin: 0 0 24px 0;">Sahabat Pahlawan Gigi Sehat</p>
 
         <div id="error-message" style="display: none; background: #FEF2F2; color: #991B1B; padding: 12px 16px; border-radius: 14px; font-size: 14px; font-weight: 700; margin-bottom: 18px; border: 2px solid #FECACA; border-left: 5px solid #EF4444; text-align: left; line-height: 1.4;"></div>

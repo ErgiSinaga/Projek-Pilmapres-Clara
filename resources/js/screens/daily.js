@@ -20,7 +20,7 @@ export async function createDailyScreen(container, router) {
         <div id="mascot-daily-box" style="display: flex; justify-content: center; height: 180px; margin-bottom: 12px;"></div>
 
         <h1 style="color: var(--color-title); font-size: 26px; font-weight: 800; margin: 0 0 6px 0;">Pesan Hari Ini</h1>
-        <p style="color: #64748B; font-size: 15px; margin: 0 0 24px 0;">Fakta & nasihat sehat dari Dento untukmu</p>
+        <p style="color: #64748B; font-size: 15px; margin: 0 0 24px 0;">Fakta & nasihat sehat dari Toothy Tooth Buddy untukmu</p>
 
         <div id="daily-card" style="background: #FFFBEB; border: 2px dashed #FCD34D; border-radius: 18px; padding: 20px; margin-bottom: 28px; text-align: left; font-size: 17px; line-height: 1.5; color: #78350F; font-weight: 600;">
           Memuat pesan hari ini...

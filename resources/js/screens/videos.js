@@ -48,7 +48,7 @@ export async function createVideosScreen(container, router, params = {}) {
       <!-- Header -->
       <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #F1F5F9; padding-bottom: 14px; margin-bottom: 20px;">
         <button id="btn-back-home" style="background: #F1F5F9; border: none; border-radius: 10px; padding: 8px 16px; font-weight: 700; color: #475569; cursor: pointer;">
-          &larr; Rumah Dento
+          &larr; Rumah Toothy Tooth Buddy
         </button>
         <div style="font-size: 20px; font-weight: 800; color: var(--color-title);">
           Kelas Dokter Gigi Cilik
@@ -69,7 +69,7 @@ export async function createVideosScreen(container, router, params = {}) {
       <p style="color: #475569; font-size: 14px; margin: 0 0 20px 0; text-align: left;">
         ${currentTab === 'inti'
           ? 'Tonton video seru bersama dokter gigi untuk membuka tantangan dan kuis berhadiah koin & XP!'
-          : 'Tonton video tips kilat 30-45 detik yang direkomendasikan Dento untuk gigimu!'}
+          : 'Tonton video tips kilat 30-45 detik yang direkomendasikan Toothy Tooth Buddy untuk gigimu!'}
       </p>
 
       <!-- Daftar Kartu Video -->
@@ -183,7 +183,7 @@ export async function createVideosScreen(container, router, params = {}) {
             <div style="font-size: 48px; margin-bottom: 12px;">🩺🎬🦷</div>
             <h3 style="font-size: 22px; font-weight: 800; margin: 0 0 10px 0;">Video Sedang Disiapkan Dokter Gigi</h3>
             <p style="font-size: 15px; color: #E0F2FE; max-width: 480px; margin: 0 auto 24px auto; line-height: 1.4;">
-              Materi video singkat ini mengedukasi tentang <strong>${video.judul}</strong>. Selesaikan video untuk mendapatkan koin dan apresiasi Dento!
+              Materi video singkat ini mengedukasi tentang <strong>${video.judul}</strong>. Selesaikan video untuk mendapatkan koin dan apresiasi Toothy Tooth Buddy!
             </p>
             <div style="display: inline-flex; flex-direction: column; gap: 10px;">
               <button id="btn-simulate-watch" style="min-height: 52px; padding: 12px 28px; background: #10B981; color: #fff; border: 2px solid #059669; border-radius: 14px; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);">

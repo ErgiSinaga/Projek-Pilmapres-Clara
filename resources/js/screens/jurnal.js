@@ -52,7 +52,7 @@ export async function createJurnalScreen(container, router) {
   }
   container.innerHTML = `
     <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #E8F6FB;">
-      <p style="font-size: 20px; color: var(--color-navy); font-weight: 700;">Membuka Jurnal Gigi Dento...</p>
+      <p style="font-size: 20px; color: var(--color-navy); font-weight: 700;">Membuka Jurnal Gigi Toothy Tooth Buddy...</p>
     </div>
   `;
 
@@ -64,7 +64,7 @@ export async function createJurnalScreen(container, router) {
       container.innerHTML = `
         <div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #E8F6FB; padding: 24px; text-align: center;">
           <h2 style="color: var(--color-navy); font-size: 24px; margin-bottom: 12px;">Pre-Test Belum Selesai</h2>
-          <p style="color: #475569; font-size: 16px; margin-bottom: 24px; max-width: 400px;">Yuk selesaikan Pre-Test terlebih dahulu sebelum mengisi Jurnal Gigi bersama Dento!</p>
+          <p style="color: #475569; font-size: 16px; margin-bottom: 24px; max-width: 400px;">Yuk selesaikan Pre-Test terlebih dahulu sebelum mengisi Jurnal Gigi bersama Toothy Tooth Buddy!</p>
           <button id="btn-to-pretest" style="min-height: 52px; padding: 12px 28px; background: var(--color-sky-dark); color: #fff; border: none; border-radius: 14px; font-size: 16px; font-weight: 800; cursor: pointer;">Mulai Pre-Test &rarr;</button>
         </div>
       `;
@@ -332,7 +332,7 @@ function renderCompletionScreen(container, router, reward, rekomendasi, alreadyF
           ${alreadyFinished ? 'Jurnal Hari Ini Sudah Selesai!' : 'Terima Kasih Sudah Cerita!'}
         </h1>
         <p style="color: #64748B; font-size: 15px; line-height: 1.5; margin: 0 0 24px 0;">
-          Kejujuranmu sangat berharga. Dento bangga kamu sudah menjaga dan memperhatikan kesehatan gigimu hari ini!
+          Kejujuranmu sangat berharga. Toothy Tooth Buddy bangga kamu sudah menjaga dan memperhatikan kesehatan gigimu hari ini!
         </p>
 
         <!-- Hadiah Melapor -->
@@ -344,7 +344,7 @@ function renderCompletionScreen(container, router, reward, rekomendasi, alreadyF
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
               <span style="font-size: 24px; font-weight: 800; color: #2563EB;">+${reward.xp}</span>
-              <span style="font-size: 12px; font-weight: 700; color: #64748B;">XP Dento</span>
+              <span style="font-size: 12px; font-weight: 700; color: #64748B;">XP Buddy</span>
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
               <span style="font-size: 24px; font-weight: 800; color: #EC4899;">+${reward.kebahagiaan}</span>
@@ -379,7 +379,7 @@ function renderCompletionScreen(container, router, reward, rekomendasi, alreadyF
             Lihat Ringkasan Kebiasaan
           </button>
           <button id="btn-to-home" style="min-height: 48px; padding: 10px 24px; background: #F1F5F9; color: #475569; border: 2px solid #E2E8F0; border-bottom: 4px solid #CBD5E1; border-radius: 16px; font-size: 15px; font-weight: 800; cursor: pointer;">
-            Kembali ke Rumah Dento
+            Kembali ke Rumah Toothy Tooth Buddy
           </button>
         </div>
 

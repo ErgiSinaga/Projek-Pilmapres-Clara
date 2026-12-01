@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\File;
 class PetController extends Controller
 {
     public static array $presetNames = [
+        'Toothy Tooth Buddy',
         'Dento',
         'Gigi Hebat',
         'Si Putih',

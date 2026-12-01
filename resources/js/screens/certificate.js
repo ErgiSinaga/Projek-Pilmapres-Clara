@@ -51,7 +51,7 @@ export async function createCertificateScreen(container, router) {
       <!-- Tombol Aksi Layar (Disembunyikan saat Print) -->
       <div class="no-print" style="max-width: 860px; width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
         <button id="btn-back-home" style="background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 10px 18px; font-weight: 700; color: #475569; cursor: pointer;">
-          &larr; Rumah Dento
+          &larr; Rumah Toothy Tooth Buddy
         </button>
         <div style="display: flex; gap: 10px;">
           <button id="btn-print" style="background: #2563EB; color: #fff; border: none; border-radius: 10px; padding: 10px 22px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(37,99,235,0.3);">
@@ -77,7 +77,7 @@ export async function createCertificateScreen(container, router) {
           SERTIFIKAT PENGHARGAAN
         </div>
         <h1 style="font-size: 32px; font-weight: 800; color: var(--color-title); margin: 0 0 16px 0; letter-spacing: 1px;">
-          PAHLAWAN GIGI SEHAT DENTO
+          PAHLAWAN GIGI SEHAT TOOTHY TOOTH BUDDY
         </h1>
 
         <p style="font-size: 16px; color: #475569; margin: 0 0 12px 0;">
@@ -90,7 +90,7 @@ export async function createCertificateScreen(container, router) {
             ${student.kode || 'S1-01'}
           </div>
           <div style="font-size: 16px; font-weight: 700; color: #B45309; margin-top: 4px;">
-            Sahabat "${student.pet_name || 'Dento'}" • Capaian Level ${pet.level}
+            Sahabat "${student.pet_name || 'Toothy Tooth Buddy'}" • Capaian Level ${pet.level}
           </div>
         </div>
 
@@ -116,7 +116,7 @@ export async function createCertificateScreen(container, router) {
           <div style="text-align: center; color: #475569;">
             <div style="font-size: 13px; font-weight: 600; margin-bottom: 28px;">Magelang, ${todayDate}</div>
             <div style="font-size: 14px; font-weight: 800; color: var(--color-navy); border-top: 1.5px solid #64748B; padding-top: 6px; min-width: 160px;">
-              Tim Edukasi Gigi Dento
+              Tim Edukasi Gigi Toothy Tooth Buddy
             </div>
             <div style="font-size: 11px; color: #64748B;">Universitas & Sekolah Mitra</div>
           </div>

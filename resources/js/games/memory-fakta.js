@@ -1,7 +1,7 @@
 import { api } from '../api.js';
 import { createMascot } from '../mascot/mascot.js';
 import { sound } from '../audio.js';
-import { coinSvg } from '../icons.js';
+import { coinSvg, memoryCardSvg } from '../icons.js';
 
 export async function createMemoryFaktaGame(container, router) {
   let sessionData = null;
@@ -35,8 +35,8 @@ export async function createMemoryFaktaGame(container, router) {
     wrapper.innerHTML = `
       <!-- Header -->
       <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #F1F5F9; padding-bottom: 14px; margin-bottom: 16px;">
-        <button id="btn-quit" style="background: #F1F5F9; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; color: #475569; cursor: pointer;">
-          &larr; Rumah Dento
+        <button id="btn-quit" style="background: #F1F5F9; border: 2px solid #E2E8F0; border-bottom: 3.5px solid #CBD5E1; border-radius: 12px; padding: 8px 14px; font-weight: 800; color: #475569; cursor: pointer;">
+          &larr; Rumah
         </button>
         <div style="font-size: 18px; font-weight: 800; color: var(--color-title);">
           Kartu Memory Fakta Gigi
@@ -45,7 +45,7 @@ export async function createMemoryFaktaGame(container, router) {
       </div>
 
       <!-- Baris Status Langkah & Sisa Pasangan -->
-      <div style="display: flex; justify-content: space-between; align-items: center; background: #FDF2F8; border: 2px solid #FBCFE8; border-radius: 16px; padding: 12px 20px; margin-bottom: 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; background: #FDF2F8; border: 2px solid #FBCFE8; border-radius: 16px; padding: 12px 20px; margin-bottom: 20px; flex-wrap: wrap; gap: 8px;">
         <div style="font-size: 15px; font-weight: 700; color: #9D174D;">
           Langkah Membuka: <span style="font-size: 18px; font-weight: 800;">${steps}</span>
         </div>
@@ -57,21 +57,21 @@ export async function createMemoryFaktaGame(container, router) {
         </div>
       </div>
 
-      <!-- Grid 12 Kartu (4x3 atau 3x4) -->
-      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px;">
+      <!-- Grid 12 Kartu (4x3) dengan Ikon SVG Tajam -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; margin-bottom: 20px;">
         ${cards.map((c, idx) => {
           const isFlipped = flippedIndices.includes(idx);
           const isMatched = matchedPairIds.has(c.pair_id);
 
           return `
             <button class="memory-card-btn" data-index="${idx}"
-              style="min-height: 100px; padding: 10px; border-radius: 18px; border: 3px solid ${isMatched ? '#10B981' : (isFlipped ? 'var(--color-sky)' : '#CBD5E1')}; background: ${isMatched ? '#ECFDF5' : (isFlipped ? '#FFFFFF' : '#E0F2FE')}; cursor: ${isMatched || isFlipped ? 'default' : 'pointer'}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: transform 0.2s, background 0.2s;">
+              style="min-height: 118px; padding: 12px 10px; border-radius: 20px; border: 2.5px solid ${isMatched ? '#10B981' : (isFlipped ? 'var(--color-sky)' : '#9BD2ED')}; border-bottom: 5px solid ${isMatched ? '#059669' : (isFlipped ? '#2F7FAE' : '#67B7E1')}; background: ${isMatched ? 'linear-gradient(180deg, #ECFDF5, #D1FAE5)' : (isFlipped ? '#FFFFFF' : 'linear-gradient(180deg, #E8F6FB, #CBE8F7)')}; cursor: ${isMatched || isFlipped ? 'default' : 'pointer'}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(37,67,92,0.06); transition: transform 0.16s ease, background 0.16s ease;">
               ${isFlipped || isMatched ? `
-                <span style="font-size: 32px;">${c.icon}</span>
-                <span style="font-size: 13px; font-weight: 800; color: ${isMatched ? '#065F46' : 'var(--color-navy)'}; line-height: 1.2; text-align: center;">${c.text}</span>
+                ${memoryCardSvg(c.pair_id, 48)}
+                <span style="font-size: 13px; font-weight: 800; color: ${isMatched ? '#065F46' : 'var(--color-navy)'}; line-height: 1.25; text-align: center;">${c.text}</span>
               ` : `
-                <span style="font-size: 28px;">❓</span>
-                <span style="font-size: 11px; font-weight: 700; color: #0284C7;">Buka Kartu</span>
+                ${memoryCardSvg('back', 44)}
+                <span style="font-size: 12px; font-weight: 800; color: #0369A1;">Buka Kartu</span>
               `}
             </button>
           `;
@@ -202,7 +202,7 @@ export async function createMemoryFaktaGame(container, router) {
 
         <div>
           <button id="btn-back-home" style="min-height: 52px; padding: 12px 32px; background: #2563EB; color: #fff; border: 2px solid #1D4ED8; border-radius: 14px; font-size: 18px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);">
-            Kembali ke Rumah Dento &rarr;
+            Kembali ke Rumah Toothy Tooth Buddy &rarr;
           </button>
         </div>
       `;

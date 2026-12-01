@@ -16,6 +16,6 @@ class ExampleTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('id="app"', false);
-        $response->assertSee('Dento', false);
+        $response->assertSee('Toothy Tooth Buddy', false);
     }
 }

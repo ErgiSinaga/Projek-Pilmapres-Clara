@@ -183,11 +183,11 @@ export async function createTestScreen(container, router, params) {
           ${jenis === 'pre' ? `
             <button id="btn-watch-intro"
               style="min-height: 54px; padding: 14px 28px; background: #0D9488; color: #ffffff; border: none; border-radius: 14px; font-size: 18px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);">
-              🎬 Tonton Video Sambutan Dento &rarr;
+              Tonton Video Sambutan Toothy Tooth Buddy &rarr;
             </button>
             <button id="btn-next-action"
               style="min-height: 48px; padding: 12px 24px; background: #F1F5F9; color: #475569; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer;">
-              Langsung Masuk Rumah Dento &rarr;
+              Langsung Masuk Rumah Toothy Tooth Buddy &rarr;
             </button>
           ` : `
             <button id="btn-next-action"

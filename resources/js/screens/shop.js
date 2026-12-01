@@ -11,8 +11,8 @@ export async function createShopScreen(container, router) {
         <!-- Header Toko -->
         <div class="dento-card-3d" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding: 18px 24px; flex-wrap: wrap; gap: 14px;">
           <div>
-            <h1 style="color: var(--color-title); font-size: 26px; font-weight: 800; margin: 0 0 4px 0;">Toko Aksesori Dento</h1>
-            <p style="color: #64748B; font-size: 14px; font-weight: 600; margin: 0;">Gunakan koin hasil belajarmu untuk menghias Dento!</p>
+            <h1 style="color: var(--color-title); font-size: 26px; font-weight: 800; margin: 0 0 4px 0;">Toko Aksesori Toothy Tooth Buddy</h1>
+            <p style="color: #64748B; font-size: 14px; font-weight: 600; margin: 0;">Gunakan koin hasil belajarmu untuk menghias Toothy Tooth Buddy!</p>
           </div>
           <div style="display: flex; align-items: center; gap: 14px;">
             <div style="display: flex; align-items: center; gap: 7px; background: linear-gradient(180deg, #FEF9C3, #FEF08A); border: 2px solid #FCD34D; border-bottom: 4px solid #F59E0B; padding: 8px 16px; border-radius: 20px;">

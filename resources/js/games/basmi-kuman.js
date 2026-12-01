@@ -266,7 +266,7 @@ export async function createBasmiKumanGame(container, router) {
     card.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
         <button id="btn-quit-intro" style="padding: 8px 16px; background: #F1F5F9; border: 2px solid #E2E8F0; border-bottom: 3.5px solid #CBD5E1; border-radius: 12px; font-weight: 800; color: #475569; cursor: pointer;">
-          &larr; Rumah Dento
+          &larr; Rumah
         </button>
         <span style="font-size: 12px; font-weight: 800; color: #7C3AED; background: #EDE9FE; border: 1.5px solid #C4B5FD; padding: 5px 12px; border-radius: 16px;">
           Permainan Tangkas • 30 Detik
@@ -279,7 +279,7 @@ export async function createBasmiKumanGame(container, router) {
         Basmi Kuman Plak!
       </h1>
       <p style="color: #475569; font-size: 15px; font-weight: 600; margin: 0 auto 20px; max-width: 480px; line-height: 1.5;">
-        Bantu Dento melindungi 9 gigi sehat dari serangan kuman plak dalam ${durationSec} detik!
+        Bantu Toothy Tooth Buddy melindungi 9 gigi sehat dari serangan kuman plak dalam ${durationSec} detik!
       </p>
 
       <!-- Panduan Visual 3 Kartu -->
@@ -645,7 +645,7 @@ export async function createBasmiKumanGame(container, router) {
         </div>
         <div style="background: #EFF6FF; border: 2px solid #BFDBFE; border-bottom: 4px solid #60A5FA; border-radius: 16px; padding: 12px 8px;">
           <div style="font-size: 22px; font-weight: 900; color: #2563EB;">+${result.xp_didapat ?? 0}</div>
-          <div style="font-size: 11px; font-weight: 700; color: #64748B;">XP Dento</div>
+          <div style="font-size: 11px; font-weight: 700; color: #64748B;">XP Buddy</div>
         </div>
       </div>
 
@@ -664,7 +664,7 @@ export async function createBasmiKumanGame(container, router) {
         </button>
         <button id="btn-finish-home" class="dento-btn-3d"
           style="min-height: 52px; padding: 12px 28px; background: linear-gradient(180deg, #4AA8D8, #2F7FAE); --btn-lip: #1D597D; color: #fff; font-size: 16px;">
-          Kembali ke Rumah Dento
+          Kembali ke Rumah Toothy Tooth Buddy
         </button>
       </div>
     `;

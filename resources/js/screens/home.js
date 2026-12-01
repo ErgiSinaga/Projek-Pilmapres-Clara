@@ -2,7 +2,7 @@ import { api } from '../api.js';
 import { createMascot } from '../mascot/mascot.js';
 import { ACCESSORIES } from '../mascot/accessories.js';
 import { sound } from '../audio.js';
-import { coinSvg } from '../icons.js';
+import { coinSvg, musicNoteSvg, speakerSvg, modalGameSvg } from '../icons.js';
 
 export async function createHomeScreen(container, router) {
   let homeData = null;
@@ -10,7 +10,7 @@ export async function createHomeScreen(container, router) {
 
   container.innerHTML = `
     <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #E8F6FB;">
-      <p style="font-size: 20px; color: var(--color-navy); font-weight: 700;">Memasuki Rumah Dento...</p>
+      <p style="font-size: 20px; color: var(--color-navy); font-weight: 700;">Memasuki Rumah Toothy Tooth Buddy...</p>
     </div>
   `;
 
@@ -23,7 +23,7 @@ export async function createHomeScreen(container, router) {
       container.innerHTML = `
         <div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #E8F6FB; padding: 20px; text-align: center;">
           <h2 style="color: #EF4444; font-size: 24px; margin-bottom: 12px;">Terjadi Kendala</h2>
-          <p style="color: #475569; font-size: 16px; margin-bottom: 20px;">${err.message || 'Gagal memuat Rumah Dento.'}</p>
+          <p style="color: #475569; font-size: 16px; margin-bottom: 20px;">${err.message || 'Gagal memuat Rumah Toothy Tooth Buddy.'}</p>
           <button id="btn-retry-home" style="padding: 12px 24px; background: var(--color-sky-dark); color: #fff; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">Coba Lagi</button>
         </div>
       `;
@@ -77,24 +77,34 @@ export async function createHomeScreen(container, router) {
         background: linear-gradient(150deg, #E6F5FC 0%, #D9F0FB 50%, #E7F9F0 100%);
       }
 
-      /* === Header Ringan (Tanpa Backdrop Blur Berat) === */
+      /* === Header Transparan Melayang === */
       .home-header {
-        background: rgba(255,255,255,0.96);
-        border-bottom: 2px solid #CBE8F7;
-        box-shadow: 0 6px 20px rgba(37,67,92,0.07);
+        background: transparent;
+        border-bottom: none;
+        box-shadow: none;
         flex-wrap: wrap;
         gap: 12px;
+      }
+      .header-pill-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 2px solid rgba(255, 255, 255, 0.92);
+        border-radius: 999px;
+        padding: 6px 14px 6px 8px;
+        box-shadow: 0 6px 18px rgba(37, 67, 92, 0.08);
       }
 
       /* === Stats badge === */
       .stat-pill {
         display: flex; align-items: center; gap: 8px;
-        background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFE 100%);
-        border: 2px solid #CBE8F7;
+        background: rgba(255, 255, 255, 0.8);
+        border: 2px solid rgba(255, 255, 255, 0.95);
         border-bottom: 4px solid #A7D7EF;
         border-radius: 24px;
         padding: 7px 14px;
-        box-shadow: 0 4px 10px rgba(37,67,92,0.06);
+        box-shadow: 0 6px 16px rgba(37,67,92,0.08);
         transition: transform .15s ease;
       }
       .stat-pill:hover { transform: translateY(-2px); }
@@ -112,11 +122,24 @@ export async function createHomeScreen(container, router) {
         border-bottom: 6px solid #7BC3E6 !important;
       }
 
-      /* === Dock buttons (3D Tactile Game Buttons) === */
+      /* === Dock Bawah Transparan Mengambang (Kapsul Elegan) === */
       .dock-nav {
+        background: transparent !important;
+        border-top: none !important;
+        box-shadow: none !important;
+        padding: 6px 16px 14px !important;
+      }
+      .dock-capsule {
+        display: flex;
+        justify-content: center;
         flex-wrap: wrap;
-        border-top: 2px solid #CBE8F7;
-        box-shadow: 0 -6px 22px rgba(37,67,92,0.07);
+        gap: 16px;
+        background: rgba(255, 255, 255, 0.58);
+        border: 2px solid rgba(255, 255, 255, 0.88);
+        border-bottom: 4px solid rgba(155, 210, 237, 0.7);
+        border-radius: 30px;
+        padding: 10px 22px 8px;
+        box-shadow: 0 10px 26px rgba(37, 67, 92, 0.11);
       }
       .dock-btn-inner {
         width: 66px; height: 66px; border-radius: 22px;
@@ -251,21 +274,43 @@ export async function createHomeScreen(container, router) {
   const xpProgress = xpTotal % 100;
   const habitDone = !!(homeData.habit && homeData.habit.today_done);
   const habitStreak = homeData.habit?.streak ?? 0;
+  const buddyName = homeData.student.pet_name && homeData.student.pet_name !== 'Dento'
+    ? homeData.student.pet_name
+    : 'Toothy Tooth Buddy';
   const toothTips = [
     'Sikat gigi 2 kali sehari: pagi setelah sarapan dan malam sebelum tidur!',
-    'Gunakan pasta gigi berfluoride sebesar biji jagung agar gigi makin kuat.',
+    'Gunakan pasta gigi berfluorida sebesar biji kacang polong agar gigi makin kuat.',
     'Minum air putih setelah makan manis membantu membilas sisa gula di gigi.',
-    'Sikat seluruh permukaan gigi pelan-pelan selama 2 menit ya!',
-    'Buah segar seperti apel dan wortel adalah sahabat baik untuk gigimu.',
-    'Ganti sikat gigimu setiap 3 bulan atau saat bulunya mulai mekar.',
+    'Sikat seluruh permukaan gigi pelan-pelan selama 2 menit dengan gerakan memutar!',
+    'Buah segar seperti apel, pir, dan wortel adalah sahabat alami pembersih gigi.',
+    'Ganti sikat gigimu setiap 3 bulan sekali atau saat bulunya mulai mekar.',
+    'Jangan lupa menyikat gigi geraham belakang tempat sisa makanan suka bersembunyi!',
+    'Susu dan keju kaya kalsium yang membuat lapisan email gigi sekuat perisai.',
+    'Kuman plak paling aktif saat kita tidur, jadi sikat gigi malam itu super penting!',
+    'Bersihkan lidahmu pelan-pelan setelah menyikat gigi agar nafas makin segar.',
+    'Periksa ke dokter gigi setiap 6 bulan sekali—dokter gigi adalah teman baik senyummu!',
+    'Jangan menggosok gigi terlalu keras ya, gerakan lembut menjaga gusi tetap sehat.',
+    'Simpan sikat gigi berdiri tegak di tempat bersih supaya cepat kering.',
+    'Sikat gigi milik pribadi, jangan dipinjamkan agar kuman tidak berpindah.',
+    'Setelah makan permen atau cokelat, segera berkumur air putih untuk mengusir asam.',
+    'Sayuran hijau seperti brokoli dan bayam membuat gusi kuat dan berwarna merah muda sehat.',
+    'Jangan gunakan gigi untuk membuka bungkus plastik atau menggigit benda keras ya!',
+    'Senyum bersih bikin kamu makin percaya diri dan menyebarkan semangat ke teman-teman!',
+    'Minuman bersoda banyak gula dan asam—air putih jauh lebih segar dan ramah gigi!',
+    'Mengunyah makanan dengan pelan membantu air liur melindungi gigi dari kuman nakal.',
+    'Ganti sikat gigi setelah sembuh dari flu supaya kuman lama tidak kembali lagi.',
+    'Gigi susu yang terawat rapi membantu gigi tetap tumbuh sehat dan tersusun indah.',
+    'Gunakan timer 2 menit atau nyanyikan lagu ceria saat menyikat gigi agar makin seru!',
+    'Kebiasaan kecil merawat gigi setiap hari adalah hadiah besar untuk senyummu selamanya!',
   ];
   let tipIndex = Math.floor(Math.random() * toothTips.length);
   const greetings = [
-    `Halo sahabatku! Senang sekali bertemu denganmu hari ini!`,
+    `Halo sahabatku! ${buddyName} senang sekali bertemu denganmu hari ini!`,
     `Yuk kita jaga senyum ceria bersama-sama!`,
-    `Kamu hebat sudah mampir merawat ${homeData.student.pet_name || 'Dento'}!`,
+    `Kamu hebat sudah mampir merawat ${buddyName}!`,
     `Jangan lupa minum air putih hari ini ya, pahlawan gigi!`,
     `Wah, seru banget main bareng kamu! Mau coba permainan apa?`,
+    `Gigi bersih, senyum bersinar, semangat belajar tiap hari!`,
   ];
   let greetIndex = 0;
 
@@ -277,17 +322,17 @@ export async function createHomeScreen(container, router) {
         ${bgSvg}
       </div>
 
-      <!-- Bilah Status Atas (Glass Header) -->
-      <header class="home-header" style="position: relative; z-index: 10; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;">
+      <!-- Bilah Status Atas Transparan dengan Pill Mengambang -->
+      <header class="home-header" style="position: relative; z-index: 10; padding: 12px 22px 6px; display: flex; justify-content: space-between; align-items: center;">
 
         <!-- Profil & Nama -->
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <div style="background: linear-gradient(135deg, var(--color-sky), var(--color-sky-dark)); width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 17px; box-shadow: 0 4px 12px rgba(47,127,174,0.35);">
+        <div class="header-pill-group">
+          <div style="background: linear-gradient(135deg, var(--color-sky), var(--color-sky-dark)); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 16px; box-shadow: 0 4px 10px rgba(47,127,174,0.3);">
             ${homeData.student.kode.split('-')[1] || '01'}
           </div>
           <div>
-            <div style="font-size: 18px; font-weight: 800; color: var(--color-navy); line-height: 1.1;">${homeData.student.pet_name || 'Dento'}</div>
-            <div style="font-size: 11px; font-weight: 600; color: #64748B; margin-top:1px;">Kode: ${homeData.student.kode}</div>
+            <div style="font-size: 16px; font-weight: 800; color: var(--color-navy); line-height: 1.15;">${buddyName}</div>
+            <div style="font-size: 11px; font-weight: 600; color: #64748B;">Kode: ${homeData.student.kode}</div>
           </div>
         </div>
 
@@ -333,12 +378,12 @@ export async function createHomeScreen(container, router) {
 
           <!-- Tombol Musik Latar (BGM) -->
           <button id="btn-toggle-bgm" title="Musik Latar (BGM)" style="background: ${sound.isBgmEnabled() ? 'linear-gradient(180deg, #E0F4FD, #BAE6FD)' : 'rgba(255,255,255,0.85)'}; border: 2px solid ${sound.isBgmEnabled() ? '#4AA8D8' : '#CBD5E1'}; border-bottom: 3.5px solid ${sound.isBgmEnabled() ? '#2F7FAE' : '#94A3B8'}; border-radius: 50%; width: 42px; height: 42px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .15s, background .15s;">
-            <span id="bgm-icon" style="font-size: 16px;">${sound.isBgmEnabled() ? '🎵' : '🚫'}</span>
+            <span id="bgm-icon" style="display:flex;align-items:center;justify-content:center;">${musicNoteSvg(sound.isBgmEnabled(), 18)}</span>
           </button>
 
           <!-- Tombol Audio Mute (Semua Suara) -->
           <button id="btn-toggle-sound" title="Suara & Efek" style="background: rgba(255,255,255,0.88); border: 2px solid #CBD5E1; border-bottom: 3.5px solid #94A3B8; border-radius: 50%; width: 42px; height: 42px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .15s, background .15s;">
-            <span id="sound-icon" style="font-size: 16px;">${sound.isMuted() ? '🔇' : '🔊'}</span>
+            <span id="sound-icon" style="display:flex;align-items:center;justify-content:center;">${speakerSvg(sound.isMuted(), 18)}</span>
           </button>
 
           <!-- Keluar -->
@@ -415,7 +460,7 @@ export async function createHomeScreen(container, router) {
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                   </span>
                   <div>
-                    <div style="font-size: 13px; font-weight: 800; color: var(--color-navy); line-height: 1.2;">Pesan Dento</div>
+                    <div style="font-size: 13px; font-weight: 800; color: var(--color-navy); line-height: 1.2;">Pesan Buddy</div>
                     <div style="font-size: 11px; font-weight: 600; color: #64748B;">Klaim koin harian</div>
                   </div>
                 </div>
@@ -455,10 +500,10 @@ export async function createHomeScreen(container, router) {
           <!-- Maskot Hero Dento -->
           <div id="mascot-home-host" style="width: 310px; height: 340px; display: flex; align-items: center; justify-content: center; cursor: pointer;"></div>
 
-          <!-- Tombol Interaksi Cepat di Bawah Dento -->
+          <!-- Tombol Interaksi Cepat di Bawah Maskot -->
           <button id="btn-sapa-dento" class="dento-btn-3d" style="margin-top: -12px; padding: 8px 20px; border-radius: 22px; background: linear-gradient(180deg, #FFFFFF, #EDF8FE); --btn-lip: #9BD2ED; border: 2px solid #7CC5E8; color: var(--color-title); font-size: 13px; display: inline-flex; align-items: center; gap: 6px;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="#FFD65A" stroke="#D9A400" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Sapa ${homeData.student.pet_name || 'Dento'}!
+            Sapa ${buddyName}!
           </button>
         </section>
 
@@ -479,7 +524,7 @@ export async function createHomeScreen(container, router) {
               <span>Menuju Lv.${pet.level + 1}</span>
             </div>
             <button class="quest-item" data-quest-route="shop" style="justify-content: center; background: linear-gradient(180deg, #F5F3FF, #EDE9FE); border-color: #C4B5FD; border-bottom-color: #8B5CF6; color: #5B21B6; font-size: 13px; font-weight: 800;">
-              Hias ${homeData.student.pet_name || 'Dento'} di Toko →
+              Hias ${buddyName} di Toko →
             </button>
           </div>
 
@@ -503,8 +548,9 @@ export async function createHomeScreen(container, router) {
 
       </main>
 
-      <!-- Dok Menu Bawah -->
-      <nav class="dock-nav" style="position: relative; z-index: 10; padding: 14px 20px 18px; display: flex; justify-content: center; gap: 18px; background: rgba(255,255,255,0.96);">
+      <!-- Dok Menu Bawah Transparan Mengambang (Kapsul Elegan) -->
+      <nav class="dock-nav" style="position: relative; z-index: 10; display: flex; justify-content: center;">
+        <div class="dock-capsule">
 
         <!-- 1. Makan -->
         <button class="dock-btn" data-route="game/pilah-makanan" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; padding:0;">
@@ -565,6 +611,7 @@ export async function createHomeScreen(container, router) {
           <span class="dock-btn-label">Jurnal</span>
         </button>
 
+        </div>
       </nav>
 
       <!-- Modal Dialog Pilihan Mini Game -->
@@ -585,7 +632,7 @@ export async function createHomeScreen(container, router) {
             </div>
             <h2 style="color:var(--color-navy); font-size:26px; font-weight:900; margin:0 0 10px 0;">Yuk Cerita Hari Ini!</h2>
             <p style="color:#475569; font-size:15px; line-height:1.6; margin:0 0 26px 0;">
-              Yuk cerita tentang kebiasaan gigimu hari ini bersama Dento.<br>Ceritakan dengan jujur ya, tidak ada jawaban yang salah!
+              Yuk cerita tentang kebiasaan gigimu hari ini bersama Toothy Tooth Buddy.<br>Ceritakan dengan jujur ya, tidak ada jawaban yang salah!
             </p>
             <div style="display:flex; flex-direction:column; gap:12px;">
               <button id="btn-prompt-cerita" style="min-height:54px; padding:14px 28px; background:linear-gradient(135deg, #0D9488, #059669); color:#fff; border:none; border-radius:18px; font-size:18px; font-weight:900; cursor:pointer; box-shadow:0 8px 20px rgba(13,148,136,0.4); transition: transform .15s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
@@ -616,13 +663,13 @@ export async function createHomeScreen(container, router) {
     const bgmBtn = container.querySelector('#btn-toggle-bgm');
     const bgmIcon = container.querySelector('#bgm-icon');
     const soundIcon = container.querySelector('#sound-icon');
-    if (bgmIcon) bgmIcon.textContent = bgmOn ? '🎵' : '🚫';
+    if (bgmIcon) bgmIcon.innerHTML = musicNoteSvg(bgmOn, 18);
     if (bgmBtn) {
       bgmBtn.style.background = bgmOn ? 'linear-gradient(180deg, #E0F4FD, #BAE6FD)' : 'rgba(255,255,255,0.85)';
       bgmBtn.style.borderColor = bgmOn ? '#4AA8D8' : '#CBD5E1';
       bgmBtn.style.borderBottomColor = bgmOn ? '#2F7FAE' : '#94A3B8';
     }
-    if (soundIcon) soundIcon.textContent = sound.isMuted() ? '🔇' : '🔊';
+    if (soundIcon) soundIcon.innerHTML = speakerSvg(sound.isMuted(), 18);
   };
 
   container.querySelector('#btn-toggle-bgm')?.addEventListener('click', () => {
@@ -693,7 +740,7 @@ export async function createHomeScreen(container, router) {
   });
 
   container.querySelector('#btn-logout').addEventListener('click', async () => {
-    if (confirm('Kamu ingin keluar dari Dento?')) {
+    if (confirm('Kamu ingin keluar dari Toothy Tooth Buddy?')) {
       await api.post('/api/logout', {});
       router.navigate('login');
     }
@@ -725,13 +772,19 @@ export async function createHomeScreen(container, router) {
       } else if (modalType === 'sikat') {
         modalTitle.textContent = 'Pilih Aktivitas Sikat Gigi';
         modalOptions.innerHTML = `
-          <button class="modal-choice-btn" data-target="game/urutan-sikat">
-            🦷 Urutan Menyikat Gigi
-            <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:4px;">Urutkan 6 langkah sikat gigi yang benar.</div>
+          <button class="modal-choice-btn" data-target="game/urutan-sikat" style="display:flex;align-items:center;gap:12px;">
+            ${modalGameSvg('urutan')}
+            <div>
+              <div>Urutan Menyikat Gigi</div>
+              <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:2px;">Urutkan 6 langkah sikat gigi yang benar.</div>
+            </div>
           </button>
-          <button class="modal-choice-btn" data-target="game/sikat-bersih">
-            ✨ Sikat Gigi Bersih
-            <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:4px;">Gosok 6 zona gigi dan bersihkan gelembung plak!</div>
+          <button class="modal-choice-btn" data-target="game/sikat-bersih" style="display:flex;align-items:center;gap:12px;">
+            ${modalGameSvg('sikat')}
+            <div>
+              <div>Sikat Gigi Bersih</div>
+              <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:2px;">Pakai benang gigi, sikat gigi, & obat kumur sampai berkilau!</div>
+            </div>
           </button>
         `;
         bindModalChoices();
@@ -739,17 +792,26 @@ export async function createHomeScreen(container, router) {
       } else if (modalType === 'main') {
         modalTitle.textContent = 'Pilih Permainan Cerdas';
         modalOptions.innerHTML = `
-          <button class="modal-choice-btn" data-target="game/memory-fakta">
-            🃏 Kartu Memory Fakta
-            <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:4px;">Temukan 6 pasang kartu bergambar tentang gigi sehat.</div>
+          <button class="modal-choice-btn" data-target="game/memory-fakta" style="display:flex;align-items:center;gap:12px;">
+            ${modalGameSvg('memory')}
+            <div>
+              <div>Kartu Memory Fakta</div>
+              <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:2px;">Temukan 6 pasang kartu bergambar tentang gigi sehat.</div>
+            </div>
           </button>
-          <button class="modal-choice-btn" data-target="game/kuis-kilat">
-            ⚡ Kuis Kilat Gigi Sehat
-            <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:4px;">Tantangan 5 pertanyaan seru dengan penjelasan langsung!</div>
+          <button class="modal-choice-btn" data-target="game/kuis-kilat" style="display:flex;align-items:center;gap:12px;">
+            ${modalGameSvg('kuis')}
+            <div>
+              <div>Kuis Kilat Gigi Sehat</div>
+              <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:2px;">Tantangan 5 pertanyaan seru dengan penjelasan langsung!</div>
+            </div>
           </button>
-          <button class="modal-choice-btn" data-target="game/basmi-kuman">
-            🛡️ Basmi Kuman Plak
-            <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:4px;">Aksi tangkas 30 detik usir kuman plak & kumpulkan perisai fluorida!</div>
+          <button class="modal-choice-btn" data-target="game/basmi-kuman" style="display:flex;align-items:center;gap:12px;">
+            ${modalGameSvg('basmi')}
+            <div>
+              <div>Basmi Kuman Plak</div>
+              <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:2px;">Aksi tangkas 30 detik usir kuman plak & kumpulkan perisai fluorida!</div>
+            </div>
           </button>
         `;
         bindModalChoices();

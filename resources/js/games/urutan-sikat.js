@@ -34,7 +34,7 @@ export async function createUrutanSikatGame(container, router) {
       <!-- Header -->
       <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #F1F5F9; padding-bottom: 14px; margin-bottom: 20px;">
         <button id="btn-quit" style="background: #F1F5F9; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; color: #475569; cursor: pointer;">
-          &larr; Rumah Dento
+          &larr; Rumah
         </button>
         <div style="font-size: 18px; font-weight: 800; color: var(--color-title);">
           Urutan Menyikat Gigi yang Tepat
@@ -211,7 +211,7 @@ export async function createUrutanSikatGame(container, router) {
 
         <button id="btn-return"
           style="min-height: 56px; padding: 14px 40px; background: #059669; color: #fff; border: none; border-radius: 14px; font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(5,150,105,0.3);">
-          Kembali ke Rumah Dento &rarr;
+          Kembali ke Rumah Toothy Tooth Buddy &rarr;
         </button>
       </div>
     `;

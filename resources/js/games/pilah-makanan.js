@@ -1,7 +1,7 @@
 import { api } from '../api.js';
 import { createMascot } from '../mascot/mascot.js';
 import { sound } from '../audio.js';
-import { coinSvg } from '../icons.js';
+import { coinSvg, foodSvg } from '../icons.js';
 
 export async function createPilahMakananGame(container, router) {
   let sessionData = null;
@@ -46,8 +46,8 @@ export async function createPilahMakananGame(container, router) {
     wrapper.innerHTML = `
       <!-- Header -->
       <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #F1F5F9; padding-bottom: 14px; margin-bottom: 20px;">
-        <button id="btn-quit" style="background: #F1F5F9; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; color: #475569; cursor: pointer;">
-          &larr; Rumah Dento
+        <button id="btn-quit" style="background: #F1F5F9; border: 2px solid #E2E8F0; border-bottom: 3.5px solid #CBD5E1; border-radius: 12px; padding: 8px 14px; font-weight: 800; color: #475569; cursor: pointer;">
+          &larr; Rumah
         </button>
         <div style="font-size: 18px; font-weight: 800; color: var(--color-title);">
           Pilah Makanan (${currentIndex + 1} / ${items.length})
@@ -58,14 +58,14 @@ export async function createPilahMakananGame(container, router) {
       <!-- Bubble Alasan jika salah -->
       <div id="feedback-bubble" style="display:none; background:#FFFBEB; border:2px solid #FCD34D; border-radius:14px; padding:12px 18px; margin-bottom:18px; font-size:15px; font-weight:700; color:#78350F; line-height:1.4;"></div>
 
-      <!-- Kartu Makanan Tengah -->
+      <!-- Kartu Makanan Tengah (Ikon SVG Spesifik per Makanan) -->
       <div style="margin: 20px 0 32px 0; display: flex; justify-content: center;">
-        <div style="background: #E8F6FB; border: 3px solid var(--color-sky); border-radius: 24px; padding: 24px; width: 220px; box-shadow: 0 8px 20px rgba(74, 168, 216, 0.2); transition: transform 0.2s;">
-          <div style="font-size: 54px; margin-bottom: 8px;">🍎</div>
-          <div style="font-size: 22px; font-weight: 800; color: var(--color-navy); line-height: 1.3;">
+        <div style="background: linear-gradient(180deg, #FFFFFF, #E8F6FB); border: 3px solid var(--color-sky); border-bottom: 6px solid #2F7FAE; border-radius: 26px; padding: 24px; width: 240px; box-shadow: 0 10px 22px rgba(74, 168, 216, 0.16); transition: transform 0.2s;">
+          <div style="margin-bottom: 10px;">${foodSvg(currentItem.svg_key, 80)}</div>
+          <div style="font-size: 21px; font-weight: 800; color: var(--color-navy); line-height: 1.3;">
             ${currentItem.nama}
           </div>
-          <div style="font-size: 13px; color: #64748B; margin-top: 6px;">Pilih keranjang yang tepat:</div>
+          <div style="font-size: 13px; font-weight: 600; color: #64748B; margin-top: 6px;">Pilih keranjang yang tepat:</div>
         </div>
       </div>
 
@@ -201,14 +201,14 @@ export async function createPilahMakananGame(container, router) {
           </div>
           <div style="border-left: 2px solid #FDE68A;"></div>
           <div>
-            <div style="font-size: 12px; color: #92400E; font-weight: 700;">XP DENTO</div>
+            <div style="font-size: 12px; color: #92400E; font-weight: 700;">XP BUDDY</div>
             <div style="font-size: 24px; font-weight: 800; color: #2563EB;">+10 XP ⭐</div>
           </div>
         </div>
 
         <button id="btn-return"
           style="min-height: 56px; padding: 14px 40px; background: #059669; color: #fff; border: none; border-radius: 14px; font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(5,150,105,0.3);">
-          Kembali ke Rumah Dento &rarr;
+          Kembali ke Rumah Toothy Tooth Buddy &rarr;
         </button>
       </div>
     `;

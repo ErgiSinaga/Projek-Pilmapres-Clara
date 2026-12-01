@@ -51,9 +51,9 @@ export async function createSurveyScreen(container, router) {
   container.innerHTML = `
     <div style="min-height: 100vh; padding: 32px 16px; display: flex; justify-content: center; box-sizing: border-box;">
       <div style="background: #ffffff; padding: 36px 32px; border-radius: 28px; box-shadow: 0 12px 32px rgba(37, 67, 92, 0.08); max-width: 680px; width: 100%; border: 2px solid #E8F6FB;">
-        <h1 style="color: var(--color-title); font-size: 28px; font-weight: 800; margin: 0 0 8px 0; text-align: center;">Kuesioner Sahabat Dento</h1>
+        <h1 style="color: var(--color-title); font-size: 28px; font-weight: 800; margin: 0 0 8px 0; text-align: center;">Kuesioner Sahabat Toothy Tooth Buddy</h1>
         <p style="color: #64748B; font-size: 16px; margin: 0 0 28px 0; text-align: center;">
-          Bagaimana perasaanmu setelah bermain dan belajar bersama Dento? Pilih wajah yang paling mewakili perasaanmu ya!
+          Bagaimana perasaanmu setelah bermain dan belajar bersama Toothy Tooth Buddy? Pilih wajah yang paling mewakili perasaanmu ya!
         </p>
 
         <div id="survey-items" style="display: flex; flex-direction: column; gap: 24px; margin-bottom: 32px;"></div>
@@ -131,7 +131,7 @@ export async function createSurveyScreen(container, router) {
 
     try {
       await api.post('/api/survey', { responses: payload });
-      alert('Terima kasih banyak atas penilaianmu! Yuk tonton video penutup spesial dari Dento!');
+      alert('Terima kasih banyak atas penilaianmu! Yuk tonton video penutup spesial dari Toothy Tooth Buddy!');
       router.navigate('videos?v=VP-penutup&src=penutup');
     } catch (err) {
       alert('Gagal mengirim kuesioner. Silakan coba lagi.');
