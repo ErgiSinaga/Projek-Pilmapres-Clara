@@ -55,6 +55,10 @@ const routes = {
     const { createKuisKilatGame } = await import('./games/kuis-kilat.js');
     return createKuisKilatGame(container, routerInstance);
   },
+  'game/basmi-kuman': async (container) => {
+    const { createBasmiKumanGame } = await import('./games/basmi-kuman.js');
+    return createBasmiKumanGame(container, routerInstance);
+  },
   videos: async (container, params) => {
     const { createVideosScreen } = await import('./screens/videos.js');
     return createVideosScreen(container, routerInstance, params);

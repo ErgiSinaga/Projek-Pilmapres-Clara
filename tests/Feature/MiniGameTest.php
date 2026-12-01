@@ -196,4 +196,32 @@ class MiniGameTest extends TestCase
                 'xp_didapat' => 10,   // XP tetap diberikan penuh
             ]);
     }
+
+    public function test_can_start_and_finish_basmi_kuman_game(): void
+    {
+        $start = $this->actingAs($this->student, 'student')
+            ->postJson(route('api.games.start', ['kode' => 'basmi-kuman']));
+
+        $start->assertStatus(200)
+            ->assertJsonStructure(['session_id', 'game_kode', 'duration_seconds', 'max_score', 'fakta_edukasi'])
+            ->assertJson(['game_kode' => 'basmi-kuman', 'duration_seconds' => 30]);
+
+        $sessionId = $start->json('session_id');
+
+        $finish = $this->actingAs($this->student, 'student')
+            ->postJson(route('api.games.finish', ['kode' => 'basmi-kuman']), [
+                'game_session_id' => $sessionId,
+                'skor' => 25, // melebihi max_score 20 -> di-clamp ke 20, koin maks 15
+                'detail' => ['germs_cleared' => 16, 'shields_collected' => 4, 'best_combo' => 7],
+            ]);
+
+        $finish->assertStatus(200)
+            ->assertJson([
+                'skor' => 20,
+                'koin_didapat' => 15,
+                'xp_didapat' => 10,
+                'kebersihan_tambah' => 10,
+                'kebahagiaan_tambah' => 10,
+            ]);
+    }
 }

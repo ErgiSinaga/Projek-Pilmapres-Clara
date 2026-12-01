@@ -788,6 +788,10 @@ export async function createHomeScreen(container, router) {
             ⚡ Kuis Kilat Gigi Sehat
             <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:4px;">Tantangan 5 pertanyaan seru dengan penjelasan langsung!</div>
           </button>
+          <button class="modal-choice-btn" data-target="game/basmi-kuman">
+            🛡️ Basmi Kuman Plak
+            <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:4px;">Aksi tangkas 30 detik usir kuman plak & kumpulkan perisai fluorida!</div>
+          </button>
         `;
         bindModalChoices();
         modal.style.display = 'flex';

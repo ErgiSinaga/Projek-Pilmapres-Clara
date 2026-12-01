@@ -19,6 +19,7 @@ class GameController extends Controller
         'sikat-bersih',
         'memory-fakta',
         'kuis-kilat',
+        'basmi-kuman',
     ];
 
     /**
@@ -89,6 +90,10 @@ class GameController extends Controller
             shuffle($allQuiz);
             $selected = array_slice($allQuiz, 0, 5);
             $payload['questions'] = $selected;
+        } elseif ($kode === 'basmi-kuman') {
+            $payload['duration_seconds'] = 30;
+            $payload['max_score'] = 20;
+            $payload['fakta_edukasi'] = 'Kuman plak suka sisa makanan manis dan menghasilkan asam. Menyikat gigi 2 kali sehari dengan pasta berfluorida membantu melindungi gigi!';
         }
 
         return response()->json($payload);
@@ -171,6 +176,11 @@ class GameController extends Controller
             $cleanReward = 0;
             $happyReward = 10;
             $potentialCoins = $clampedScore * 2; // 2 per benar, maks 10
+        } elseif ($kode === 'basmi-kuman') {
+            $clampedScore = (int) min(20, max(0, round($rawScore)));
+            $cleanReward = 10;
+            $happyReward = 10;
+            $potentialCoins = min(15, $clampedScore); // maks 15 koin per sesi
         }
 
         // Batas koin per aktivitas per hari (SPEC A6 & config dento.php)
