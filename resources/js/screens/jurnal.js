@@ -116,7 +116,7 @@ export async function createJurnalScreen(container, router) {
       <div style="min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, #F0FDF4 0%, #E8F6FB 50%, #EEF9FF 100%);">
         
         <!-- Header & Progress -->
-        <header style="padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.8); backdrop-filter: blur(16px) saturate(1.8); border-bottom: 1px solid rgba(13,148,136,0.2); box-shadow: 0 2px 12px rgba(13,148,136,0.06);">
+        <header style="padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.96); border-bottom: 2px solid rgba(13,148,136,0.2); box-shadow: 0 2px 12px rgba(13,148,136,0.06);">
           <button id="btn-exit-jurnal" style="padding: 8px 18px; background: rgba(241,245,249,0.9); border: 1.5px solid #E2E8F0; border-radius: 12px; font-size: 14px; font-weight: 700; color: #475569; cursor: pointer; transition: background .15s, transform .15s;" onmouseover="this.style.background='#E2E8F0'" onmouseout="this.style.background='rgba(241,245,249,0.9)'">
             ← Nanti Dulu
           </button>
@@ -143,10 +143,10 @@ export async function createJurnalScreen(container, router) {
           
           <!-- Maskot Dento dengan Balon Dialog -->
           <div class="j-bubble-in" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; width: 100%;">
-            <div id="mascot-jurnal-host" style="width: 200px; height: 200px; margin-bottom: 10px; filter: drop-shadow(0 12px 20px rgba(13,148,136,0.18));"></div>
+            <div id="mascot-jurnal-host" style="width: 200px; height: 200px; margin-bottom: 10px;"></div>
             
             <!-- Speech Bubble -->
-            <div id="jurnal-speech-bubble" style="background: rgba(255,255,255,0.96); border: 2.5px solid #0D9488; border-radius: 24px; padding: 20px 28px; position: relative; max-width: 540px; width: 100%; box-shadow: 0 10px 30px rgba(13,148,136,0.14), 0 2px 8px rgba(13,148,136,0.1); text-align: center; cursor: pointer; backdrop-filter: blur(8px);">
+            <div id="jurnal-speech-bubble" style="background: #FFFFFF; border: 2.5px solid #0D9488; border-bottom: 5px solid #0F766E; border-radius: 24px; padding: 20px 28px; position: relative; max-width: 540px; width: 100%; box-shadow: 0 10px 26px rgba(13,148,136,0.12); text-align: center; cursor: pointer;">
               <p style="font-size: 18px; font-weight: 800; color: var(--color-navy); line-height: 1.5; margin: 0 0 8px 0;">
                 ${item.teks}
               </p>

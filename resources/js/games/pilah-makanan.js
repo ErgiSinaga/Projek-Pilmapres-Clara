@@ -1,6 +1,7 @@
 import { api } from '../api.js';
 import { createMascot } from '../mascot/mascot.js';
 import { sound } from '../audio.js';
+import { coinSvg } from '../icons.js';
 
 export async function createPilahMakananGame(container, router) {
   let sessionData = null;
@@ -196,7 +197,7 @@ export async function createPilahMakananGame(container, router) {
         <div style="background: #FFFBEB; border: 2px solid #FCD34D; border-radius: 16px; padding: 16px; margin: 0 auto 24px auto; max-width: 320px; display: flex; justify-content: space-around;">
           <div>
             <div style="font-size: 12px; color: #92400E; font-weight: 700;">KOIN DIDAPAT</div>
-            <div style="font-size: 24px; font-weight: 800; color: #B45309;">+${finishRes ? finishRes.koin_didapat : correctCount * 2} 🪙</div>
+            <div style="font-size: 24px; font-weight: 800; color: #B45309; display: inline-flex; align-items: center; gap: 5px;">+${finishRes ? finishRes.koin_didapat : correctCount * 2} ${coinSvg(22)}</div>
           </div>
           <div style="border-left: 2px solid #FDE68A;"></div>
           <div>

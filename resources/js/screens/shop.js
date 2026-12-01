@@ -1,4 +1,5 @@
 import { api } from '../api.js';
+import { coinSvg, shopItemSvg } from '../icons.js';
 
 export async function createShopScreen(container, router) {
   let shopData = null;
@@ -14,8 +15,8 @@ export async function createShopScreen(container, router) {
             <p style="color: #64748B; font-size: 14px; font-weight: 600; margin: 0;">Gunakan koin hasil belajarmu untuk menghias Dento!</p>
           </div>
           <div style="display: flex; align-items: center; gap: 14px;">
-            <div style="display: flex; align-items: center; gap: 6px; background: linear-gradient(180deg, #FEF9C3, #FEF08A); border: 2px solid #FCD34D; border-bottom: 4px solid #F59E0B; padding: 8px 16px; border-radius: 20px;">
-              <span style="font-size: 18px;">🪙</span>
+            <div style="display: flex; align-items: center; gap: 7px; background: linear-gradient(180deg, #FEF9C3, #FEF08A); border: 2px solid #FCD34D; border-bottom: 4px solid #F59E0B; padding: 8px 16px; border-radius: 20px;">
+              ${coinSvg(22)}
               <span id="shop-coin-display" style="font-size: 20px; font-weight: 800; color: #92400E;">0</span>
             </div>
             <button id="btn-back-home" class="dento-btn-3d" style="min-height: 44px; padding: 10px 18px; background: linear-gradient(180deg, #4AA8D8, #2F7FAE); --btn-lip: #1D597D; color: #fff; border-radius: 14px; font-size: 15px;">
@@ -52,16 +53,16 @@ export async function createShopScreen(container, router) {
           Slot: ${item.slot}
         </div>
 
-        <div style="width: 84px; height: 84px; border-radius: 22px; background: linear-gradient(180deg, #E8F6FB, #D2EEF9); border: 2px solid #B7E2F6; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 36px; box-shadow: inset 0 2px 6px rgba(255,255,255,0.8);">
-          ${item.slot === 'topi' ? '🎩' : (item.slot === 'kacamata' ? '👓' : (item.slot === 'jubah' ? '🦸' : '🖼️'))}
+        <div style="width: 84px; height: 84px; border-radius: 22px; background: linear-gradient(180deg, #E8F6FB, #D2EEF9); border: 2px solid #B7E2F6; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; box-shadow: inset 0 2px 6px rgba(255,255,255,0.8);">
+          ${shopItemSvg(item.slot, item.svg_key)}
         </div>
 
         <div style="font-size: 17px; font-weight: 800; color: var(--color-navy); margin-bottom: 4px;">
           ${item.nama}
         </div>
 
-        <div style="font-size: 15px; font-weight: 800; color: #B45309; margin-bottom: 16px;">
-          🪙 ${item.harga} Koin
+        <div style="font-size: 15px; font-weight: 800; color: #B45309; margin-bottom: 16px; display: inline-flex; align-items: center; gap: 6px;">
+          ${coinSvg(18)} <span>${item.harga} Koin</span>
         </div>
 
         <div style="width: 100%; margin-top: auto;">

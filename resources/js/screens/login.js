@@ -9,8 +9,8 @@ export function createLoginScreen(container, router) {
     <div class="dento-scene-bg" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; position: relative; overflow: hidden;">
 
       <!-- Dekorasi awan & gelembung lembut -->
-      <div style="position: absolute; top: 6%; left: 6%; width: 120px; height: 50px; background: rgba(255,255,255,0.7); border-radius: 40px; filter: blur(1px); animation: dento-float-slow 9s ease-in-out infinite; pointer-events: none;"></div>
-      <div style="position: absolute; top: 14%; right: 8%; width: 150px; height: 58px; background: rgba(255,255,255,0.65); border-radius: 50px; filter: blur(1px); animation: dento-float-slow 11s ease-in-out infinite reverse; pointer-events: none;"></div>
+      <div style="position: absolute; top: 6%; left: 6%; width: 120px; height: 50px; background: rgba(255,255,255,0.68); border-radius: 40px; animation: dento-float-slow 9s ease-in-out infinite; pointer-events: none;"></div>
+      <div style="position: absolute; top: 14%; right: 8%; width: 150px; height: 58px; background: rgba(255,255,255,0.62); border-radius: 50px; animation: dento-float-slow 11s ease-in-out infinite reverse; pointer-events: none;"></div>
       <div style="position: absolute; bottom: 8%; left: 10%; width: 90px; height: 90px; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(74,168,216,0.16)); border-radius: 50%; animation: dento-float-slow 7s ease-in-out infinite; pointer-events: none;"></div>
 
       <div class="dento-card-3d" style="padding: 36px 32px 32px; max-width: 440px; width: 100%; text-align: center; position: relative; z-index: 2;">

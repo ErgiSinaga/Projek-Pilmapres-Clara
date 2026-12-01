@@ -32,7 +32,7 @@ export async function createJurnalRingkasanScreen(container, router) {
     <div class="dento-scene-bg" style="display: flex; flex-direction: column; justify-content: space-between;">
       
       <!-- Header -->
-      <header style="padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.88); backdrop-filter: blur(12px); border-bottom: 2px solid #CBE8F7; box-shadow: 0 4px 16px rgba(37,67,92,0.05);">
+      <header style="padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.96); border-bottom: 2px solid #CBE8F7; box-shadow: 0 4px 16px rgba(37,67,92,0.05);">
         <button id="btn-back-home" style="padding: 9px 16px; background: #F1F5F9; border: 2px solid #E2E8F0; border-bottom: 4px solid #CBD5E1; border-radius: 12px; font-size: 14px; font-weight: 800; color: #475569; cursor: pointer;">
           &larr; Kembali ke Rumah Dento
         </button>

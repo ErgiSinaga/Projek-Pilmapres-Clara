@@ -236,7 +236,7 @@ export async function createVideosScreen(container, router, params = {}) {
       </div>
 
       <!-- Modal Kuis Tantangan (Untuk Video Inti) -->
-      <div id="challenge-modal" style="display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px;">
+      <div id="challenge-modal" style="display: none; position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.58); align-items: center; justify-content: center; padding: 16px;">
         <div style="background: #fff; border-radius: 24px; padding: 28px; max-width: 540px; width: 100%; max-height: 90vh; overflow-y: auto; text-align: left; box-shadow: 0 16px 40px rgba(0,0,0,0.2);">
           <h2 style="font-size: 22px; font-weight: 800; color: var(--color-title); margin: 0 0 14px 0;">
             Kuis Tantangan: ${video.judul}

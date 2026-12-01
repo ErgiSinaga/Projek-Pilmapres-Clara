@@ -200,8 +200,7 @@ export async function createBasmiKumanGame(container, router) {
       display: flex;
       flex-direction: column;
       align-items: center;
-      animation: bk-pop-in 0.28s cubic-bezier(.34,1.56,.64,1) forwards, bk-wiggle 1.6s ease-in-out 0.28s infinite;
-      filter: drop-shadow(0 6px 10px rgba(37,67,92,0.22));
+      animation: bk-pop-in 0.26s cubic-bezier(.34,1.56,.64,1) forwards, bk-wiggle 1.6s ease-in-out 0.26s infinite;
       will-change: transform, opacity;
       pointer-events: none;
     }

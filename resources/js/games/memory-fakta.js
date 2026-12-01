@@ -1,6 +1,7 @@
 import { api } from '../api.js';
 import { createMascot } from '../mascot/mascot.js';
 import { sound } from '../audio.js';
+import { coinSvg } from '../icons.js';
 
 export async function createMemoryFaktaGame(container, router) {
   let sessionData = null;
@@ -191,7 +192,7 @@ export async function createMemoryFaktaGame(container, router) {
           </div>
           <div>
             <div style="font-size: 13px; color: #64748B; font-weight: 700;">Koin Didapat</div>
-            <div style="font-size: 26px; font-weight: 800; color: #B45309;">+${resp.koin_didapat} 🪙</div>
+            <div style="font-size: 26px; font-weight: 800; color: #B45309; display: inline-flex; align-items: center; gap: 5px;">+${resp.koin_didapat} ${coinSvg(24)}</div>
           </div>
           <div>
             <div style="font-size: 13px; color: #64748B; font-weight: 700;">XP Naik</div>

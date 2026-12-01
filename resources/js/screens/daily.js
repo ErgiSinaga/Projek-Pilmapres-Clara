@@ -1,6 +1,7 @@
 import { api } from '../api.js';
 import { createMascot } from '../mascot/mascot.js';
 import { sound } from '../audio.js';
+import { coinSvg } from '../icons.js';
 
 export async function createDailyScreen(container, router) {
   let dailyData = null;
@@ -27,8 +28,8 @@ export async function createDailyScreen(container, router) {
 
         <div id="claim-area">
           <button id="btn-claim-daily" disabled
-            style="min-height: 56px; width: 100%; background: #94A3B8; color: #fff; border: none; border-radius: 14px; font-size: 19px; font-weight: 700; cursor: not-allowed; transition: all 0.2s;">
-            Klaim Hadiah 5 Koin 🪙
+            style="min-height: 56px; width: 100%; background: #94A3B8; color: #fff; border: none; border-radius: 14px; font-size: 19px; font-weight: 700; cursor: not-allowed; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+            Klaim Hadiah 5 Koin ${coinSvg(22)}
           </button>
         </div>
 
@@ -81,7 +82,7 @@ export async function createDailyScreen(container, router) {
         } catch (err) {
           alert(err.message || 'Gagal mengklaim koin.');
           claimBtn.disabled = false;
-          claimBtn.textContent = 'Klaim Hadiah 5 Koin 🪙';
+          claimBtn.innerHTML = `Klaim Hadiah 5 Koin ${coinSvg(22)}`;
         }
       });
     }

@@ -2,6 +2,7 @@ import { api } from '../api.js';
 import { createMascot } from '../mascot/mascot.js';
 import { ACCESSORIES } from '../mascot/accessories.js';
 import { sound } from '../audio.js';
+import { coinSvg } from '../icons.js';
 
 export async function createHomeScreen(container, router) {
   let homeData = null;
@@ -72,35 +73,15 @@ export async function createHomeScreen(container, router) {
     document.head.appendChild(style);
   }
   style.textContent = `
-      /* === Gradient background animated === */
-      @keyframes bg-shift {
-        0%,100% { background-position: 0% 50%; }
-        50%      { background-position: 100% 50%; }
-      }
       .home-wrapper {
-        background: linear-gradient(135deg, #E8F6FB 0%, #D4F0FF 30%, #EAF9F0 60%, #E8F6FB 100%);
-        background-size: 300% 300%;
-        animation: bg-shift 12s ease infinite;
+        background: linear-gradient(150deg, #E6F5FC 0%, #D9F0FB 50%, #E7F9F0 100%);
       }
 
-      /* === Floating orbs background === */
-      @keyframes float-orb {
-        0%,100% { transform: translateY(0) scale(1); opacity: 0.4; }
-        50%      { transform: translateY(-30px) scale(1.08); opacity: 0.6; }
-      }
-      .orb {
-        position: absolute; border-radius: 50%; pointer-events: none;
-        animation: float-orb var(--d, 8s) ease-in-out infinite;
-        animation-delay: var(--delay, 0s);
-      }
-
-      /* === Header glass === */
+      /* === Header Ringan (Tanpa Backdrop Blur Berat) === */
       .home-header {
-        background: rgba(255,255,255,0.82);
-        backdrop-filter: blur(18px) saturate(1.8);
-        -webkit-backdrop-filter: blur(18px) saturate(1.8);
-        border-bottom: 2px solid rgba(203,232,247,0.85);
-        box-shadow: 0 2px 0 rgba(255,255,255,0.9) inset, 0 8px 24px rgba(37,67,92,0.08);
+        background: rgba(255,255,255,0.96);
+        border-bottom: 2px solid #CBE8F7;
+        box-shadow: 0 6px 20px rgba(37,67,92,0.07);
         flex-wrap: wrap;
         gap: 12px;
       }
@@ -113,40 +94,34 @@ export async function createHomeScreen(container, router) {
         border-bottom: 4px solid #A7D7EF;
         border-radius: 24px;
         padding: 7px 14px;
-        box-shadow: 0 4px 10px rgba(37,67,92,0.08);
-        transition: transform .15s ease, box-shadow .15s ease;
+        box-shadow: 0 4px 10px rgba(37,67,92,0.06);
+        transition: transform .15s ease;
       }
-      .stat-pill:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37,67,92,0.12); }
+      .stat-pill:hover { transform: translateY(-2px); }
 
-      /* === Progress bar glow === */
+      /* === Progress bar === */
       .prog-bar { position: relative; overflow: hidden; box-shadow: inset 0 2px 3px rgba(0,0,0,0.08); }
-      .prog-bar::after {
-        content: ''; position: absolute; inset: 0;
-        background: linear-gradient(90deg, transparent 60%, rgba(255,255,255,0.45) 80%, transparent 100%);
-        animation: shimmer 2.5s ease-in-out infinite;
-      }
-      @keyframes shimmer { 0%,100% { transform: translateX(-100%); } 60% { transform: translateX(200%); } }
 
       /* === Speech bubble bounce === */
       @keyframes bubble-in {
-        0%   { opacity:0; transform: translateY(12px) scale(.95); }
-        100% { opacity:1; transform: translateY(0) scale(1); }
+        0%   { opacity:0; transform: translate3d(0, 10px, 0) scale(.96); }
+        100% { opacity:1; transform: translate3d(0, 0, 0) scale(1); }
       }
       .speech-bubble {
-        animation: bubble-in .5s cubic-bezier(.34,1.56,.64,1) forwards;
+        animation: bubble-in .35s cubic-bezier(.34,1.56,.64,1) forwards;
         border-bottom: 6px solid #7BC3E6 !important;
       }
 
       /* === Dock buttons (3D Tactile Game Buttons) === */
       .dock-nav {
         flex-wrap: wrap;
-        border-top: 2px solid rgba(203,232,247,0.9);
-        box-shadow: 0 -8px 28px rgba(37,67,92,0.08), inset 0 2px 0 rgba(255,255,255,0.95);
+        border-top: 2px solid #CBE8F7;
+        box-shadow: 0 -6px 22px rgba(37,67,92,0.07);
       }
       .dock-btn-inner {
         width: 66px; height: 66px; border-radius: 22px;
         display: flex; align-items: center; justify-content: center;
-        transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease;
+        transition: transform .16s cubic-bezier(.34,1.56,.64,1);
         position: relative; overflow: hidden;
       }
       .dock-btn-inner::before {
@@ -155,8 +130,8 @@ export async function createHomeScreen(container, router) {
         background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 100%);
         pointer-events: none;
       }
-      .dock-btn:hover .dock-btn-inner { transform: translateY(-6px) scale(1.08); }
-      .dock-btn:active .dock-btn-inner { transform: translateY(2px) scale(.95); }
+      .dock-btn:hover .dock-btn-inner { transform: translate3d(0, -5px, 0) scale(1.07); }
+      .dock-btn:active .dock-btn-inner { transform: translate3d(0, 2px, 0) scale(.95); }
       .dock-btn-label {
         font-size: 13px; font-weight: 800;
         color: var(--color-navy);
@@ -177,17 +152,12 @@ export async function createHomeScreen(container, router) {
       .modal-choice-btn:hover { border-color: var(--color-sky); background: #EBF7FD; transform: translateY(-2px); }
       .modal-choice-btn:active { transform: translateY(2px); }
 
-      /* === Koin pulse === */
-      @keyframes coin-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(252,211,77,.5); } 50% { box-shadow: 0 0 0 6px rgba(252,211,77,0); } }
-      .koin-badge { animation: coin-pulse 2.5s ease-in-out infinite; }
+      /* === Post-test CTA === */
+      .cta-post-test { animation: bob-breathe 2.4s ease-in-out infinite; }
 
-      /* === Post-test CTA glow === */
-      @keyframes glow-pulse { 0%,100% { box-shadow: 0 6px 16px rgba(37,99,235,.35); } 50% { box-shadow: 0 6px 28px rgba(37,99,235,.65); } }
-      .cta-post-test { animation: glow-pulse 2s ease-in-out infinite, bob 2s infinite ease-in-out; }
-
-      /* === Habit badge pulse red === */
-      @keyframes badge-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
-      .habit-badge { animation: badge-pulse 1.6s ease-in-out infinite; }
+      /* === Habit badge pulse === */
+      @keyframes badge-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+      .habit-badge { animation: badge-pulse 1.8s ease-in-out infinite; }
 
       /* === Stage 3 Kolom Responsif === */
       .home-stage-grid {
@@ -212,21 +182,18 @@ export async function createHomeScreen(container, router) {
         .home-side-right { order: 3; }
       }
 
-      /* === Kartu Widget Samping Home === */
+      /* === Kartu Widget Samping Home (Ringan tanpa blur berat) === */
       .home-widget-card {
-        background: rgba(255, 255, 255, 0.88);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border: 2px solid rgba(203, 232, 247, 0.95);
+        background: rgba(255, 255, 255, 0.95);
+        border: 2px solid #CBE8F7;
         border-bottom: 5px solid #9BD2ED;
         border-radius: 24px;
         padding: 16px;
-        box-shadow: 0 12px 28px rgba(37, 67, 92, 0.1), inset 0 2px 0 rgba(255,255,255,0.95);
-        transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), box-shadow 0.22s ease;
+        box-shadow: 0 10px 24px rgba(37, 67, 92, 0.09);
+        transition: transform 0.18s cubic-bezier(0.22,1,0.36,1);
       }
       .home-widget-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 16px 32px rgba(37, 67, 92, 0.13);
       }
       .quest-item {
         width: 100%;
@@ -305,16 +272,8 @@ export async function createHomeScreen(container, router) {
   container.innerHTML = `
     <div class="home-wrapper" style="position: relative; width: 100%; min-height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;">
 
-      <!-- Floating orbs background -->
-      <div style="position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;">
-        <div class="orb" style="width:260px;height:260px;top:-80px;left:-60px;background:radial-gradient(circle,rgba(74,168,216,0.18),transparent 70%);--d:11s;--delay:0s;"></div>
-        <div class="orb" style="width:200px;height:200px;top:30%;right:-50px;background:radial-gradient(circle,rgba(79,191,138,0.15),transparent 70%);--d:9s;--delay:-3s;"></div>
-        <div class="orb" style="width:160px;height:160px;bottom:120px;left:15%;background:radial-gradient(circle,rgba(255,214,90,0.15),transparent 70%);--d:13s;--delay:-6s;"></div>
-        <div class="orb" style="width:120px;height:120px;top:55%;left:60%;background:radial-gradient(circle,rgba(232,93,93,0.1),transparent 70%);--d:8s;--delay:-2s;"></div>
-      </div>
-
       <!-- Latar Belakang Kamar/Taman/Langit SVG -->
-      <div style="position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0.92;">
+      <div style="position: absolute; inset: 0; z-index: 2; pointer-events: none;">
         ${bgSvg}
       </div>
 
@@ -362,8 +321,8 @@ export async function createHomeScreen(container, router) {
         <!-- Koin, Level & Kontrol -->
         <div style="display: flex; align-items: center; gap: 12px;">
           <!-- Koin -->
-          <div class="koin-badge" style="display: flex; align-items: center; gap: 6px; background: linear-gradient(135deg,#FEF9C3,#FFFBEB); border: 2px solid #FCD34D; padding: 7px 16px; border-radius: 24px; cursor:default;">
-            <svg width="20" height="20" viewBox="0 0 24 24"><defs><radialGradient id="cg" cx="40%" cy="35%"><stop offset="0%" stop-color="#FFE87A"/><stop offset="100%" stop-color="#D9A400"/></radialGradient></defs><circle cx="12" cy="12" r="9" fill="url(#cg)" stroke="#D9A400" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="800" fill="#92400E">G</text></svg>
+          <div class="koin-badge" style="display: flex; align-items: center; gap: 6px; background: linear-gradient(180deg,#FEF9C3,#FEF08A); border: 2px solid #FCD34D; border-bottom: 4px solid #F59E0B; padding: 6px 14px; border-radius: 24px; cursor:default;">
+            ${coinSvg(20)}
             <span style="font-size: 17px; font-weight: 900; color: #92400E;">${pet.koin}</span>
           </div>
 
@@ -472,7 +431,7 @@ export async function createHomeScreen(container, router) {
         <section class="home-center-stage" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
 
           <!-- Gelembung Bicara -->
-          <div id="home-speech-bubble" class="speech-bubble" style="background: rgba(255,255,255,0.96); border: 2.5px solid var(--color-sky); padding: 14px 24px; border-radius: 24px; box-shadow: 0 10px 28px rgba(37,67,92,0.12), 0 2px 8px rgba(74,168,216,0.15); max-width: 440px; margin-bottom: 14px; text-align: center; position: relative; backdrop-filter: blur(8px);">
+          <div id="home-speech-bubble" class="speech-bubble" style="background: #FFFFFF; border: 2.5px solid var(--color-sky); padding: 14px 24px; border-radius: 24px; box-shadow: 0 10px 26px rgba(37,67,92,0.11); max-width: 440px; margin-bottom: 14px; text-align: center; position: relative;">
             <p id="home-bubble-text" style="margin: 0; font-size: 16px; font-weight: 700; color: var(--color-navy); line-height: 1.45; transition: opacity 0.2s ease;">
               ${bubbleText}
             </p>
@@ -545,7 +504,7 @@ export async function createHomeScreen(container, router) {
       </main>
 
       <!-- Dok Menu Bawah -->
-      <nav class="dock-nav" style="position: relative; z-index: 10; padding: 14px 20px 18px; display: flex; justify-content: center; gap: 18px; background: rgba(255,255,255,0.9); backdrop-filter: blur(16px) saturate(1.8); -webkit-backdrop-filter: blur(16px);">
+      <nav class="dock-nav" style="position: relative; z-index: 10; padding: 14px 20px 18px; display: flex; justify-content: center; gap: 18px; background: rgba(255,255,255,0.96);">
 
         <!-- 1. Makan -->
         <button class="dock-btn" data-route="game/pilah-makanan" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; padding:0;">
@@ -609,17 +568,17 @@ export async function createHomeScreen(container, router) {
       </nav>
 
       <!-- Modal Dialog Pilihan Mini Game -->
-      <div id="game-modal" style="display:none; position:fixed; inset:0; z-index:100; background:rgba(15,23,42,0.6); backdrop-filter:blur(8px); align-items:center; justify-content:center;">
-        <div style="background:#fff; padding:32px 28px; border-radius:28px; max-width:430px; width:90%; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.25); border:1.5px solid rgba(255,255,255,0.8);">
+      <div id="game-modal" style="display:none; position:fixed; inset:0; z-index:100; background:rgba(15,23,42,0.55); align-items:center; justify-content:center;">
+        <div style="background:#fff; padding:32px 28px; border-radius:28px; max-width:430px; width:90%; text-align:center; box-shadow:0 24px 56px rgba(0,0,0,0.25); border:2px solid #CBE8F7; border-bottom:6px solid #9BD2ED;">
           <h2 id="modal-title" style="color:var(--color-title); font-size:24px; font-weight:900; margin:0 0 18px 0;"></h2>
           <div id="modal-options" style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;"></div>
-          <button id="modal-close" style="padding:11px 28px; background:#F1F5F9; border:none; border-radius:12px; font-size:15px; font-weight:700; color:#475569; cursor:pointer; transition:background .15s;" onmouseover="this.style.background='#E2E8F0'" onmouseout="this.style.background='#F1F5F9'">Tutup</button>
+          <button id="modal-close" style="padding:11px 28px; background:#F1F5F9; border:none; border-radius:12px; font-size:15px; font-weight:700; color:#475569; cursor:pointer; transition:background .15s;">Tutup</button>
         </div>
       </div>
 
       <!-- Modal Sapaan Check-in Harian Jurnal Gigi (Pemicu Login Pertama) -->
       ${homeData.habit && homeData.habit.prompt_today ? `
-        <div id="habit-daily-prompt" style="display:flex; position:fixed; inset:0; z-index:120; background:rgba(15,23,42,0.65); backdrop-filter:blur(10px); align-items:center; justify-content:center; padding:20px;">
+        <div id="habit-daily-prompt" style="display:flex; position:fixed; inset:0; z-index:120; background:rgba(15,23,42,0.58); align-items:center; justify-content:center; padding:20px;">
           <div style="background:#fff; padding:36px 32px; border-radius:32px; max-width:440px; width:100%; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.3); border:3px solid #0D9488; animation: bubble-in .5s cubic-bezier(.34,1.56,.64,1) forwards;">
             <div style="width:76px; height:76px; margin:0 auto 18px auto; background:linear-gradient(135deg,#CCFBF1,#99F6E4); border-radius:50%; display:flex; align-items:center; justify-content:center; border:3px solid #0D9488; box-shadow: 0 8px 20px rgba(13,148,136,0.25);">
               <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 10h6"/><path d="M12 7v6"/></svg>
