@@ -68,14 +68,18 @@ class GameController extends Controller
             ];
             $payload['timer_seconds'] = 120; // 2 menit cincin timer positif
         } elseif ($kode === 'memory-fakta') {
-            // 6 pasang kartu konsep (gambar + kata)
+            // 10 pasang kartu konsep (20 kartu — grid 5x4 rapi)
             $conceptPairs = [
-                ['key' => 'sikat', 'nama' => 'Sikat Gigi', 'icon' => '🪥', 'fakta' => 'Sikat 2x sehari'],
-                ['key' => 'pasta', 'nama' => 'Pasta Fluorida', 'icon' => '🧴', 'fakta' => 'Biji kacang polong'],
-                ['key' => 'apel', 'nama' => 'Apel Segar', 'icon' => '🍎', 'fakta' => 'Serat pembersih'],
-                ['key' => 'air', 'nama' => 'Air Putih', 'icon' => '💧', 'fakta' => 'Bilas sisa kuman'],
-                ['key' => 'dokter', 'nama' => 'Dokter Gigi', 'icon' => '🩺', 'fakta' => 'Periksa tiap 6 bulan'],
-                ['key' => 'keju', 'nama' => 'Keju Kalsium', 'icon' => '🧀', 'fakta' => 'Kalsium kuat'],
+                ['key' => 'sikat',  'nama' => 'Sikat Gigi',     'icon' => 'sikat',  'fakta' => 'Sikat 2x sehari'],
+                ['key' => 'pasta',  'nama' => 'Pasta Fluorida', 'icon' => 'pasta',  'fakta' => 'Biji kacang polong'],
+                ['key' => 'apel',   'nama' => 'Apel Segar',     'icon' => 'apel',   'fakta' => 'Serat pembersih'],
+                ['key' => 'air',    'nama' => 'Air Putih',      'icon' => 'air',    'fakta' => 'Bilas sisa gula'],
+                ['key' => 'dokter', 'nama' => 'Dokter Gigi',    'icon' => 'dokter', 'fakta' => 'Periksa 6 bulan'],
+                ['key' => 'keju',   'nama' => 'Keju Kalsium',   'icon' => 'keju',   'fakta' => 'Email gigi kuat'],
+                ['key' => 'benang', 'nama' => 'Benang Gigi',    'icon' => 'benang', 'fakta' => 'Bersihkan sela'],
+                ['key' => 'susu',   'nama' => 'Susu Segar',     'icon' => 'susu',   'fakta' => 'Kaya kalsium'],
+                ['key' => 'wortel', 'nama' => 'Wortel Renyah',  'icon' => 'wortel', 'fakta' => 'Rangsang air liur'],
+                ['key' => 'waktu',  'nama' => 'Timer 2 Menit',  'icon' => 'waktu',  'fakta' => 'Gosok memutar'],
             ];
             $cards = [];
             foreach ($conceptPairs as $pair) {

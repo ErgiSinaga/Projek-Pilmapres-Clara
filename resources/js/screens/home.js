@@ -808,7 +808,7 @@ export async function createHomeScreen(container, router) {
             ${modalGameSvg('memory')}
             <div>
               <div>Kartu Memory Fakta</div>
-              <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:2px;">Temukan 6 pasang kartu bergambar tentang gigi sehat.</div>
+              <div style="font-size:12px; font-weight:600; color:#64748B; margin-top:2px;">Temukan 10 pasang kartu bergambar tentang gigi sehat.</div>
             </div>
           </button>
           <button class="modal-choice-btn" data-target="game/kuis-kilat" style="display:flex;align-items:center;gap:12px;">

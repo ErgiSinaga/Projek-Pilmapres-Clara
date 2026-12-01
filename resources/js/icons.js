@@ -122,6 +122,39 @@ export function memoryCardSvg(pairId, size = 46) {
       `<circle cx="43" cy="40" r="2.5" fill="#D97706" opacity="0.55"/>`
     );
   }
+  if (pairId === 'benang') {
+    return wrap(
+      `<circle cx="32" cy="32" r="28" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="2.5"/>` +
+      `<path d="M32 13 C22 13, 18 22, 22 30 L28 34 V51 C28 54, 36 54, 36 51 V34 L42 30 C44 24, 41 16, 36 15" fill="none" stroke="#EC4899" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<line x1="23" y1="22" x2="39" y2="22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>` +
+      `<path d="M32 39 V49" stroke="#38BDF8" stroke-width="3" stroke-dasharray="3 3" stroke-linecap="round"/>`
+    );
+  }
+  if (pairId === 'susu') {
+    return wrap(
+      `<circle cx="32" cy="32" r="28" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2.5"/>` +
+      `<path d="M21 26 H43 V51 H21 Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5" stroke-linejoin="round"/>` +
+      `<polygon points="21,26 32,15 43,26" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5" stroke-linejoin="round"/>` +
+      `<rect x="25" y="34" width="14" height="10" rx="3" fill="#38BDF8"/>`
+    );
+  }
+  if (pairId === 'wortel') {
+    return wrap(
+      `<circle cx="32" cy="32" r="28" fill="#FFF7ED" stroke="#FED7AA" stroke-width="2.5"/>` +
+      `<path d="M18 46 L42 20 C47 25 47 31 42 36 L22 50 C19 52 16 49 18 46 Z" fill="#F97316" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="round"/>` +
+      `<path d="M42 20 Q49 12 52 17 M42 20 Q44 11 49 13 M42 20 Q52 19 50 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>`
+    );
+  }
+  if (pairId === 'waktu') {
+    return wrap(
+      `<circle cx="32" cy="32" r="28" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2.5"/>` +
+      `<circle cx="32" cy="34" r="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="3"/>` +
+      `<rect x="28" y="13" width="8" height="4" rx="2" fill="#0D9488"/>` +
+      `<line x1="32" y1="34" x2="32" y2="24" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>` +
+      `<line x1="32" y1="34" x2="40" y2="38" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round"/>` +
+      `<circle cx="32" cy="34" r="2.5" fill="#0F766E"/>`
+    );
+  }
   // Kartu tertutup (bagian belakang)
   return wrap(
     `<circle cx="32" cy="32" r="24" fill="#FFFFFF" stroke="#7CC5E8" stroke-width="3"/>` +
