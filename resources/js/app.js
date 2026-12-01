@@ -2,6 +2,7 @@ import '../css/app.css';
 import { Router } from './router.js';
 import { store } from './store.js';
 import { api } from './api.js';
+import { sound } from './audio.js';
 
 let routerInstance;
 
@@ -77,6 +78,12 @@ const routes = {
 };
 
 routerInstance = new Router(routes, 'login');
+
+// Otomatis redam BGM saat berada di halaman video agar suara dokter gigi terdengar jelas
+routerInstance.beforeEach((path) => {
+  sound.setBgmDucked(path === 'videos');
+  return true;
+});
 
 document.addEventListener('DOMContentLoaded', () => {
   const appContainer = document.getElementById('app');

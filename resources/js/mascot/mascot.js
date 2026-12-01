@@ -1,5 +1,6 @@
 import { C, CAPES, EXPR, POSES, MOUTH_CLOSED, SPARKLES_HERO, cape, SHOES, body, overlay, CLASPS, BADGE, HEADGEAR } from './parts.js';
 import { ACCESSORIES } from './accessories.js';   // topi, kacamata (SVG buatan sendiri, lihat A.7)
+import { sound } from '../audio.js';
 import './mascot.css';
 
 const LABEL = { senang: 'senang', semangat: 'bersemangat', bingung: 'bingung', sedih: 'sedih', makan: 'sedang makan', tidur: 'tidur', bersih: 'bersih berkilau' };
@@ -199,6 +200,7 @@ export function createMascot(host, initial = {}, { animated = true, size = 400, 
     set({ expression: pick.expression });
     react(pick.react);
     burstSparkles();
+    try { sound.playEffect('sparkle'); } catch (e) {}
     setTimeout(() => {
       if (state.expression === pick.expression) set({ expression: prevExpr });
     }, pick.duration);

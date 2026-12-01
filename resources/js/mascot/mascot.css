@@ -1,12 +1,22 @@
-.mascot { display: block; overflow: visible; filter: drop-shadow(0 14px 26px rgba(37,67,92,0.18)) drop-shadow(0 3px 8px rgba(37,67,92,0.1)); }
+.mascot {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 14px 26px rgba(37,67,92,0.16)) drop-shadow(0 3px 8px rgba(37,67,92,0.09));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+  will-change: transform;
+}
+.mascot:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 18px 32px rgba(37,67,92,0.22)) drop-shadow(0 4px 10px rgba(74,168,216,0.18));
+}
 .m-a { transform-box: fill-box; transform-origin: center; }
 
-/* === Animasi Organik: Napas, Squash & Stretch, Ayunan Kepala === */
+/* === Animasi Organik Super Halus: Napas, Squash & Stretch, Ayunan Lembut === */
 @keyframes bob-breathe {
-  0%,100% { transform: translateY(0px) scaleX(1.015) scaleY(0.985) rotate(0deg); }
-  25%     { transform: translateY(-9px) scaleX(0.985) scaleY(1.02) rotate(-1.6deg); }
-  50%     { transform: translateY(-13px) scaleX(0.99) scaleY(1.015) rotate(0.4deg); }
-  75%     { transform: translateY(-6px) scaleX(1.005) scaleY(0.995) rotate(1.5deg); }
+  0%,100% { transform: translate3d(0, 0px, 0) scaleX(1.012) scaleY(0.988) rotate(0deg); }
+  25%     { transform: translate3d(0, -8px, 0) scaleX(0.99) scaleY(1.016) rotate(-1.3deg); }
+  50%     { transform: translate3d(0, -12px, 0) scaleX(0.992) scaleY(1.012) rotate(0.3deg); }
+  75%     { transform: translate3d(0, -5px, 0) scaleX(1.006) scaleY(0.994) rotate(1.3deg); }
 }
 
 @keyframes shadow-sync {
@@ -119,12 +129,12 @@
 }
 
 /* === Kelas Animasi === */
-.m-bob     { transform-origin: 100px 180px; animation: bob-breathe 3.4s cubic-bezier(.42,0,.58,1) infinite; }
-.m-shadow  { transform-origin: 100px 236px; animation: shadow-sync 3.4s cubic-bezier(.42,0,.58,1) infinite; }
-.m-shoe-l  { transform-origin: 72px 208px;  animation: shoe-tap-l 3.4s ease-in-out infinite; }
-.m-shoe-r  { transform-origin: 128px 208px; animation: shoe-tap-r 3.4s ease-in-out infinite; }
+.m-bob     { transform-origin: 100px 180px; animation: bob-breathe 3.8s cubic-bezier(.45,.05,.55,.95) infinite; will-change: transform; }
+.m-shadow  { transform-origin: 100px 236px; animation: shadow-sync 3.8s cubic-bezier(.45,.05,.55,.95) infinite; will-change: transform, opacity; }
+.m-shoe-l  { transform-origin: 72px 208px;  animation: shoe-tap-l 3.8s ease-in-out infinite; }
+.m-shoe-r  { transform-origin: 128px 208px; animation: shoe-tap-r 3.8s ease-in-out infinite; }
 .m-blink   { animation: blink 5.2s ease-in-out infinite; }
-.m-cape    { transform-origin: 100px 104px; animation: flap 2.6s cubic-bezier(.4,0,.6,1) infinite; }
+.m-cape    { transform-origin: 100px 104px; animation: flap 2.8s cubic-bezier(.4,0,.6,1) infinite; will-change: transform; }
 
 .m-arm-wave  { transform-origin: 44px 124px;  animation: wave-arm 1.3s ease-in-out infinite; }
 .m-arm-l     { transform-origin: 44px 124px;  animation: arm-sway-l 3.4s ease-in-out infinite; }

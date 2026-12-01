@@ -131,3 +131,39 @@ body {
   background: #FFFFFF;
   box-shadow: 0 0 0 4px rgba(74, 168, 216, 0.18);
 }
+
+/* === Transisi Layar Halus (GPU-Accelerated) === */
+@keyframes dento-screen-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#app {
+  transition: opacity 0.14s ease-out, transform 0.14s ease-out;
+  will-change: opacity, transform;
+}
+
+#app.dento-screen-leave {
+  opacity: 0;
+  transform: scale(0.995);
+}
+
+#app.dento-screen-enter {
+  animation: dento-screen-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app,
+  #app.dento-screen-enter,
+  #app.dento-screen-leave {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

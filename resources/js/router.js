@@ -41,10 +41,19 @@ export class Router {
 
     const handler = this.routes[path] || this.routes[this.defaultRoute];
     if (handler && this.container) {
+      // Transisi keluar halus sebelum mengganti layar
+      this.container.classList.remove('dento-screen-enter');
+      this.container.classList.add('dento-screen-leave');
+      await new Promise((r) => setTimeout(r, 110));
+
       if (this.currentScreen && typeof this.currentScreen.destroy === 'function') {
         this.currentScreen.destroy();
       }
       this.currentScreen = await handler(this.container, params);
+
+      this.container.classList.remove('dento-screen-leave');
+      void this.container.offsetWidth;
+      this.container.classList.add('dento-screen-enter');
     }
   }
 }
