@@ -20,8 +20,11 @@ $app = Application::configure(basePath: dirname(__DIR__))
         );
 
         if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL'])) {
-            $exceptions->report(function (Throwable $e): void {
-                error_log('LARAVEL_ERR: '.$e::class.' - '.$e->getMessage().' @ '.$e->getFile().':'.$e->getLine());
+            $exceptions->report(function (Throwable $e): bool {
+                $msg = preg_replace('/:\/\/[^@\s]+@/', '://***@', $e->getMessage()) ?? $e->getMessage();
+                error_log('LARAVEL_ERR: '.$e::class.' | '.$msg.' @ '.basename($e->getFile()).':'.$e->getLine());
+
+                return false;
             });
         }
     })->create();
