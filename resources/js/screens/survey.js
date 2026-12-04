@@ -131,8 +131,8 @@ export async function createSurveyScreen(container, router) {
 
     try {
       await api.post('/api/survey', { responses: payload });
-      alert('Terima kasih banyak atas penilaianmu! Yuk tonton video penutup spesial dari Toothy Tooth Buddy!');
-      router.navigate('videos?v=VP-penutup&src=penutup');
+      alert('Terima kasih banyak atas penilaianmu! Sertifikat Pahlawan Gigimu sudah siap!');
+      router.navigate('certificate');
     } catch (err) {
       alert('Gagal mengirim kuesioner. Silakan coba lagi.');
       submitBtn.disabled = false;

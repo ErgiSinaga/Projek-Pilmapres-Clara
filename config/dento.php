@@ -12,7 +12,7 @@ return [
     'post_test_unlock' => [
         'mode' => 'auto',             // 'auto' | 'manual' (manual = hanya guru yang membuka)
         'min_active_days' => 3,
-        'min_videos' => 4,
+        'min_videos' => 1,
         'min_level' => 3,
         'min_checkins' => 3,          // syarat check-in jurnal selesai
     ],

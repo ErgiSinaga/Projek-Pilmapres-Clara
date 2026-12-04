@@ -9,9 +9,9 @@
       },
       "rekomendasi": {
         "tipe": "video",
-        "target": "M1-sikat-malam",
-        "judul": "Kenapa Harus Sikat Gigi Sebelum Tidur?",
-        "deskripsi": "Yuk tonton video singkat 30 detik tentang perlindungan gigi di malam hari!"
+        "target": "video-1",
+        "judul": "Super Denis: Superhero SIAGA Lawan Karies!",
+        "deskripsi": "Yuk tonton video animasi kesehatan gigi supaya makin semangat menyikat gigi sebelum tidur!"
       },
       "tip": "tip_sikat_malam"
     },
@@ -22,10 +22,10 @@
         "nilai": "belum"
       },
       "rekomendasi": {
-        "tipe": "video",
-        "target": "M2-sikat-pagi",
-        "judul": "Segar Seharian: Sikat Gigi Setelah Sarapan",
-        "deskripsi": "Cari tahu serunya sikat gigi pagi setelah sarapan yuk!"
+        "tipe": "game",
+        "target": "sikat-bersih",
+        "judul": "Ayo Main Sikat Gigi Bersih!",
+        "deskripsi": "Latih kebiasaan sikat gigi pagi setelah sarapan sambil membersihkan plak bersama Toothy!"
       },
       "tip": "tip_sikat_pagi"
     },
@@ -51,9 +51,9 @@
       },
       "rekomendasi": {
         "tipe": "video",
-        "target": "M4-kumur",
-        "judul": "Kumur Air Putih: Jurus Kilat Lawan Gula",
-        "deskripsi": "Lihat trik cepat berkumur setelah menikmati makanan manis!"
+        "target": "video-1",
+        "judul": "Jurus Super Denis Lawan Asam & Karies!",
+        "deskripsi": "Tonton kembali video animasi kesehatan gigi untuk mengingat cara mengusir kuman dan asam!"
       },
       "tip": "tip_kumur"
     },
@@ -64,10 +64,10 @@
         "nilai": "belum"
       },
       "rekomendasi": {
-        "tipe": "video",
-        "target": "M3-manis",
-        "judul": "Sahabat Gigi: Segarnya Air Putih",
-        "deskripsi": "Mengapa air putih adalah minuman terbaik untuk gigimu?"
+        "tipe": "game",
+        "target": "basmi-kuman",
+        "judul": "Ayo Main Basmi Kuman Plak!",
+        "deskripsi": "Usir kuman plak dan jangan lupa banyak minum air putih setiap hari ya!"
       },
       "tip": "tip_air_putih"
     }

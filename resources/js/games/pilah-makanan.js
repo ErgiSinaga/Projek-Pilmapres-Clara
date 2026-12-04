@@ -124,9 +124,9 @@ export async function createPilahMakananGame(container, router) {
 
         const bubble = wrapper.querySelector('#feedback-bubble');
         if (retryItems.length >= 3) {
-          bubble.innerHTML = `💡 Coba perhatikan lagi: ${currentItem.alasan}<br><button id="btn-watch-hint-video" style="margin-top:8px; padding:6px 14px; background:#0D9488; color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:800; cursor:pointer;">🎬 Tonton Video Tips (M3: Makanan Manis)</button>`;
+          bubble.innerHTML = `💡 Coba perhatikan lagi: ${currentItem.alasan}<br><button id="btn-watch-hint-video" style="margin-top:8px; padding:6px 14px; background:#0D9488; color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:800; cursor:pointer;">🎬 Tonton Video Animasi Gigi Sehat</button>`;
           bubble.querySelector('#btn-watch-hint-video')?.addEventListener('click', () => {
-            router.navigate('videos?v=M3-manis&src=petunjuk_game');
+            router.navigate('videos?src=petunjuk_game&back=game/pilah-makanan');
           });
         } else {
           bubble.textContent = `💡 Coba perhatikan lagi: ${currentItem.alasan}`;

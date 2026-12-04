@@ -3,190 +3,47 @@
     "id": "video-1",
     "urutan": 1,
     "tipe": "inti",
-    "judul": "Kenalan dengan Gigi Sehat Kita",
-    "deskripsi": "Mengenal bagian-bagian gigi anak, lapisan email yang kuat, dan mengapa gigi susu sangat penting dirawat.",
-    "tp": "TP1",
-    "durasi_detik": 120,
-    "file": "kenalan_gigi.mp4",
-    "poster": "kenalan_gigi.png",
-    "caption_vtt": "kenalan_gigi.vtt",
+    "judul": "Super Denis: Superhero SIAGA Lawan Karies!",
+    "deskripsi": "Video animasi seru kesehatan gigi: kenali cara kuman dan asam menyebabkan gigi berlubang (karies), serta jurus jitu merawat gigi tetap kuat dan sehat!",
+    "tp": "TP1–TP5",
+    "durasi_detik": 238,
+    "file": "edukasi_gigi.mp4",
+    "poster": "edukasi_gigi.png",
+    "caption_vtt": null,
     "tantangan": [
       {
         "id": "v1_q1",
-        "pertanyaan": "Apa nama lapisan terluar gigi yang paling keras dan melindungi gigi kita?",
-        "opsi": ["Lapisan Email Gigi", "Lapisan Permen", "Lapisan Karet"],
+        "pertanyaan": "Apa yang dihasilkan oleh kuman mulut dari sisa makanan manis sehingga dapat merusak lapisan pelindung gigi?",
+        "opsi": [
+          "Zat asam yang dapat mengikis email gigi dan menyebabkan karies",
+          "Gelembung sabun yang membuat gigi mengilap",
+          "Vitamin yang menguatkan gigi"
+        ],
         "benar": 0,
-        "alasan": "Email adalah lapisan terluar gigi yang sangat keras untuk melindungi bagian dalam gigi."
+        "alasan": "Kuman mulut mengolah sisa gula menjadi zat asam yang menyerang tameng (email) gigi dan memicu gigi berlubang (karies)."
       },
       {
         "id": "v1_q2",
-        "pertanyaan": "Mengapa gigi susu yang kita miliki saat ini harus dijaga dan dirawat dengan baik?",
-        "opsi": ["Sebagai penunjuk jalan dan penjaga ruang untuk gigi tetap yang akan tumbuh nanti", "Supaya bisa dilepas pasang", "Gigi susu tidak perlu dirawat"],
+        "pertanyaan": "Kapan waktu terbaik menyikat gigi setiap hari agar terhindar dari karies?",
+        "opsi": [
+          "2 kali sehari: pagi setelah sarapan dan malam sebelum tidur",
+          "Cukup 1 kali seminggu saat hari libur",
+          "Hanya saat gigi mulai terasa sakit"
+        ],
         "benar": 0,
-        "alasan": "Gigi susu menjaga ruang rahang agar gigi dewasa nantinya dapat tumbuh dengan rapi."
-      }
-    ]
-  },
-  {
-    "id": "video-2",
-    "urutan": 2,
-    "tipe": "inti",
-    "judul": "Makanan Sahabat & Makanan Perusak Gigi",
-    "deskripsi": "Memilih makanan bergizi yang menyehatkan gigi dan mengenali camilan manis yang disukai kuman.",
-    "tp": "TP3",
-    "durasi_detik": 150,
-    "file": "makanan_gigi.mp4",
-    "poster": "makanan_gigi.png",
-    "caption_vtt": "makanan_gigi.vtt",
-    "tantangan": [
-      {
-        "id": "v2_q1",
-        "pertanyaan": "Mengapa makanan manis dan lengket seperti permen gulali berbahaya bagi gigi?",
-        "opsi": ["Gula yang menempel diolah kuman menjadi zat asam perusak email gigi", "Membuat gigi kita berwarna biru seketika", "Membuat gigi cepat kenyang"],
-        "benar": 0,
-        "alasan": "Bakteri mulut mengonsumsi sisa gula dan mengeluarkan zat asam yang mengikis email gigi."
+        "alasan": "Menyikat gigi 2 kali sehari (pagi setelah sarapan dan malam sebelum tidur) membersihkan plak dan melindungi gigi dari karies."
       },
       {
-        "id": "v2_q2",
-        "pertanyaan": "Camilan apa yang sangat baik untuk membersihkan gigi secara alami saat dikunyah?",
-        "opsi": ["Buah apel segar atau sayuran renyah", "Cokelat karamel manis", "Keripik asin yang lengket"],
+        "id": "v1_q3",
+        "pertanyaan": "Selain rajin menyikat gigi, langkah apa lagi yang membantu menjaga gigi tetap sehat dan kuat?",
+        "opsi": [
+          "Kurangi makanan manis lengket, perbanyak buah/sayur, dan periksa ke dokter gigi setiap 6 bulan",
+          "Sering minum minuman bersoda dan makan permen sebelum tidur",
+          "Menggunakan gigi untuk menggigit benda keras"
+        ],
         "benar": 0,
-        "alasan": "Serat buah dan sayuran merangsang air liur yang membersihkan rongga mulut secara alami."
+        "alasan": "Pola makan sehat dan rutin ke dokter gigi setiap 6 bulan sekali menjaga gigi tetap sehat dan bebas karies."
       }
     ]
-  },
-  {
-    "id": "video-3",
-    "urutan": 3,
-    "tipe": "inti",
-    "judul": "Petualangan 2 Menit Menyikat Gigi",
-    "deskripsi": "Teknik menyikat gigi yang tepat dengan gerakan melingkar lembut dan pasta gigi berfluorida.",
-    "tp": "TP2",
-    "durasi_detik": 120,
-    "file": "cara_sikat.mp4",
-    "poster": "cara_sikat.png",
-    "caption_vtt": "cara_sikat.vtt",
-    "tantangan": [
-      {
-        "id": "v3_q1",
-        "pertanyaan": "Berapa lama waktu menyikat gigi yang dianjurkan oleh dokter gigi?",
-        "opsi": ["2 Menit (120 detik)", "10 Detik", "1 Jam"],
-        "benar": 0,
-        "alasan": "Waktu 2 menit cukup untuk membersihkan seluruh zona gigi depan, belakang, dan permukaan kunyah."
-      },
-      {
-        "id": "v3_q2",
-        "pertanyaan": "Berapa takaran pasta gigi berfluorida yang tepat untuk anak SD?",
-        "opsi": ["Sebesar biji kacang polong", "Sepenuh satu mangkuk besar", "Tidak perlu pasta gigi sama sekali"],
-        "benar": 0,
-        "alasan": "Sebesar biji kacang polong sudah cukup memberikan perlindungan fluorida yang optimal dan aman."
-      }
-    ]
-  },
-  {
-    "id": "video-4",
-    "urutan": 4,
-    "tipe": "inti",
-    "judul": "Gigi Berlubang & Sahabat Dokter Gigi",
-    "deskripsi": "Mengenal proses terbentuknya lubang gigi dan asyiknya berkunjung ke dokter gigi secara rutin.",
-    "tp": "TP4, TP5",
-    "durasi_detik": 140,
-    "file": "dokter_gigi.mp4",
-    "poster": "dokter_gigi.png",
-    "caption_vtt": "dokter_gigi.vtt",
-    "tantangan": [
-      {
-        "id": "v4_q1",
-        "pertanyaan": "Berapa kali kita sebaiknya memeriksakan gigi ke dokter gigi secara rutin?",
-        "opsi": ["Setiap 6 bulan sekali (2 kali setahun)", "Hanya jika gigi sudah sakit parah", "10 tahun sekali"],
-        "benar": 0,
-        "alasan": "Pemeriksaan 6 bulan sekali menemukan masalah sebelum terjadi rasa sakit pada gigi."
-      },
-      {
-        "id": "v4_q2",
-        "pertanyaan": "Apa yang harus kita lakukan jika melihat ada titik hitam kecil di gigi kita?",
-        "opsi": ["Segera periksa ke dokter gigi agar bisa dirawat lebih awal", "Didiamkan saja sampai gigi goyang", "Ditusuk dengan benda tajam"],
-        "benar": 0,
-        "alasan": "Pemeriksaan dokter gigi sedini mungkin mencegah gigi berlubang semakin parah."
-      }
-    ]
-  },
-  {
-    "id": "M1-sikat-malam",
-    "urutan": 101,
-    "tipe": "mikro",
-    "judul": "Kenapa Sikat Gigi Malam Itu Wajib?",
-    "deskripsi": "Video singkat 45 detik: Alasan penting melindungi gigi dari kuman saat kita tidur lelap.",
-    "tp": "TP1",
-    "durasi_detik": 45,
-    "file": "m1_sikat_malam.mp4",
-    "poster": "m1_sikat_malam.png",
-    "caption_vtt": "m1_sikat_malam.vtt",
-    "tantangan": []
-  },
-  {
-    "id": "M2-sikat-pagi",
-    "urutan": 102,
-    "tipe": "mikro",
-    "judul": "Segar Seharian: Sikat Gigi Setelah Sarapan",
-    "deskripsi": "Video singkat 45 detik: Bersihkan sisa makanan sarapan agar senyum ceria dan nafas segar di sekolah.",
-    "tp": "TP1",
-    "durasi_detik": 45,
-    "file": "m2_sikat_pagi.mp4",
-    "poster": "m2_sikat_pagi.png",
-    "caption_vtt": "m2_sikat_pagi.vtt",
-    "tantangan": []
-  },
-  {
-    "id": "M3-manis",
-    "urutan": 103,
-    "tipe": "mikro",
-    "judul": "Makanan Manis & Rahasia Kuman Gigi",
-    "deskripsi": "Video singkat 45 detik: Mengapa kuman suka sekali berpesta saat ada sisa gula menempel di gigi.",
-    "tp": "TP3",
-    "durasi_detik": 45,
-    "file": "m3_manis.mp4",
-    "poster": "m3_manis.png",
-    "caption_vtt": "m3_manis.vtt",
-    "tantangan": []
-  },
-  {
-    "id": "M4-kumur",
-    "urutan": 104,
-    "tipe": "mikro",
-    "judul": "Jurus Kilat: Berkumur Air Putih",
-    "deskripsi": "Video singkat 35 detik: Langkah cepat membilas gula dan asam setelah makan atau minum manis.",
-    "tp": "TP1",
-    "durasi_detik": 35,
-    "file": "m4_kumur.mp4",
-    "poster": "m4_kumur.png",
-    "caption_vtt": "m4_kumur.vtt",
-    "tantangan": []
-  },
-  {
-    "id": "V0-pembuka",
-    "urutan": 201,
-    "tipe": "pembuka",
-    "judul": "Selamat Datang di Rumah Dento!",
-    "deskripsi": "Video pembuka: Sambutan dari Dento untuk memulai petualangan senyum sehat bersama.",
-    "tp": "TP1",
-    "durasi_detik": 40,
-    "file": "v0_pembuka.mp4",
-    "poster": "v0_pembuka.png",
-    "caption_vtt": "v0_pembuka.vtt",
-    "tantangan": []
-  },
-  {
-    "id": "VP-penutup",
-    "urutan": 202,
-    "tipe": "penutup",
-    "judul": "Pesan Kelulusan: Sahabat Dento Selamanya",
-    "deskripsi": "Video penutup: Apresiasi Dento atas ketekunanmu belajar dan merawat gigi setiap hari.",
-    "tp": "TP1",
-    "durasi_detik": 45,
-    "file": "vp_penutup.mp4",
-    "poster": "vp_penutup.png",
-    "caption_vtt": "vp_penutup.vtt",
-    "tantangan": []
   }
 ]

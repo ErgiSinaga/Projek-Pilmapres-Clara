@@ -84,7 +84,7 @@ class PetController extends Controller
                 $checkinsDone = $student->completed_checkins_count;
 
                 $postTestUnlocked = $activeDays >= ($postConfig['min_active_days'] ?? 3)
-                    && $videosDone >= ($postConfig['min_videos'] ?? 4)
+                    && $videosDone >= ($postConfig['min_videos'] ?? 1)
                     && $petLevel >= ($postConfig['min_level'] ?? 3)
                     && $checkinsDone >= ($postConfig['min_checkins'] ?? 3);
             }
@@ -100,6 +100,10 @@ class PetController extends Controller
             && config('dento.habit.prompt_on_first_login_of_day', true)
             && $todayStatus !== 'selesai'
             && $dilewatiCount === 0;
+
+        $mainVideoProgress = VideoProgress::where('student_id', $student->id)
+            ->where('video_id', 'video-1')
+            ->first();
 
         return response()->json([
             'student' => [
@@ -117,6 +121,12 @@ class PetController extends Controller
                 'unlocked' => $postTestUnlocked,
                 'started' => $postTest !== null,
                 'finished' => $postTest && $postTest->finished_at !== null,
+            ],
+            'video' => [
+                'id' => 'video-1',
+                'completed' => $mainVideoProgress && $mainVideoProgress->selesai_at !== null,
+                'rewarded' => $mainVideoProgress && $mainVideoProgress->skor_tantangan !== null,
+                'detik_ditonton' => $mainVideoProgress ? $mainVideoProgress->detik_ditonton : 0,
             ],
             'habit' => [
                 'enabled' => config('dento.habit.enabled', true),

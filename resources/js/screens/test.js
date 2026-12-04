@@ -182,8 +182,8 @@ export async function createTestScreen(container, router, params) {
         <div style="display: flex; flex-direction: column; gap: 12px; max-width: 380px; margin: 0 auto;">
           ${jenis === 'pre' ? `
             <button id="btn-watch-intro"
-              style="min-height: 54px; padding: 14px 28px; background: #0D9488; color: #ffffff; border: none; border-radius: 14px; font-size: 18px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);">
-              Tonton Video Sambutan Toothy Tooth Buddy &rarr;
+              style="min-height: 54px; padding: 14px 28px; background: linear-gradient(180deg, #14B8A6, #0D9488); color: #ffffff; border: none; border-radius: 14px; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);">
+              🎬 Tonton Video Animasi Kesehatan Gigi &rarr;
             </button>
             <button id="btn-next-action"
               style="min-height: 48px; padding: 12px 24px; background: #F1F5F9; color: #475569; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer;">
@@ -208,7 +208,7 @@ export async function createTestScreen(container, router, params) {
     mascotInstance.react('pop');
 
     content.querySelector('#btn-watch-intro')?.addEventListener('click', () => {
-      router.navigate('videos?v=V0-pembuka&src=pembuka');
+      router.navigate('videos?src=pasca_pretest');
     });
 
     content.querySelector('#btn-next-action')?.addEventListener('click', () => {

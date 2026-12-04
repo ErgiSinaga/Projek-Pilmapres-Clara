@@ -107,7 +107,7 @@ export function createOnboardingScreen(container, router) {
           </div>
           <div style="display: flex; gap: 12px; align-items: center; background: #F8FAFC; padding: 12px 16px; border-radius: 12px;">
             <div style="font-size: 24px; font-weight: 800; color: var(--color-sky); width: 32px;">3</div>
-            <div style="font-size: 15px; color: #334155;"><strong>Kelas Dokter Gigi</strong>: Tonton video seru dan jawab tantangannya untuk kumpulkan koin!</div>
+            <div style="font-size: 15px; color: #334155;"><strong>Video Animasi Gigi</strong>: Tonton animasi seru Super Denis lawan karies dan jawab tantangannya untuk kumpulkan koin!</div>
           </div>
         </div>
 

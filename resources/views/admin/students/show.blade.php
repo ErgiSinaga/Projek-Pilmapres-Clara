@@ -87,8 +87,14 @@
             </h3>
             <div style="margin-bottom: 16px;">
                 <strong style="font-size: 14px; color: #475569; display: block; margin-bottom: 8px;">Video Ditonton:</strong>
+                @php
+                    $videosFile = database_path('content/videos.json');
+                    $totalVideos = \Illuminate\Support\Facades\File::exists($videosFile)
+                        ? count(json_decode(\Illuminate\Support\Facades\File::get($videosFile), true) ?? [])
+                        : 1;
+                @endphp
                 <div style="font-size: 13px; color: #334155;">
-                    {{ $student->videoProgress->whereNotNull('selesai_at')->count() }} dari 4 video telah diselesaikan.
+                    {{ $student->videoProgress->whereNotNull('selesai_at')->count() }} dari {{ max(1, $totalVideos) }} video telah diselesaikan.
                 </div>
             </div>
             <div>

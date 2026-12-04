@@ -9,6 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class VideoController extends Controller
 {
@@ -75,7 +76,7 @@ class VideoController extends Controller
                 'durasi_detik' => $v['durasi_detik'] ?? 120,
                 'file_name' => $v['file'] ?? '',
                 'file_exists' => $fileExists,
-                'file_url' => $fileExists ? asset('media/videos/'.$v['file']) : null,
+                'file_url' => $fileExists ? route('videos.stream', ['filename' => $v['file']]) : null,
                 'poster_url' => isset($v['poster']) && File::exists(public_path('media/videos/'.$v['poster']))
                     ? asset('media/videos/'.$v['poster'])
                     : null,
@@ -90,6 +91,25 @@ class VideoController extends Controller
 
         return response()->json([
             'videos' => $result,
+        ]);
+    }
+
+    /**
+     * Mengirimkan file video lokal dengan dukungan penuh HTTP Byte-Range (206 Partial Content)
+     * dan header cache agar pemutaran instan, mulus, dan mendukung rewind di semua server.
+     */
+    public function stream(string $filename): BinaryFileResponse
+    {
+        $safeName = basename($filename);
+        $path = public_path('media/videos/'.$safeName);
+
+        if (! File::exists($path) || ! str_ends_with(strtolower($safeName), '.mp4')) {
+            abort(404);
+        }
+
+        return response()->file($path, [
+            'Content-Type' => 'video/mp4',
+            'Cache-Control' => 'public, max-age=31536000, immutable',
         ]);
     }
 
@@ -159,6 +179,13 @@ class VideoController extends Controller
         $sumber = $request->input('sumber');
         if ($sumber && ! $prog->sumber) {
             $prog->sumber = $sumber;
+        }
+
+        if ($request->filled('detik')) {
+            $reportedDetik = min($durasi, max(0, (int) $request->input('detik')));
+            if ($reportedDetik > $prog->detik_ditonton) {
+                $prog->detik_ditonton = $reportedDetik;
+            }
         }
 
         $isTeacherAssisted = $request->boolean('teacher_assisted', false);

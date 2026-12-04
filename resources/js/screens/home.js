@@ -273,6 +273,7 @@ export async function createHomeScreen(container, router) {
   const xpTotal = pet.xp ?? 0;
   const xpProgress = xpTotal % 100;
   const habitDone = !!(homeData.habit && homeData.habit.today_done);
+  const videoDone = !!(homeData.video && homeData.video.completed);
   const habitStreak = homeData.habit?.streak ?? 0;
   const buddyName = homeData.student.pet_name && homeData.student.pet_name !== 'Dento'
     ? homeData.student.pet_name
@@ -453,7 +454,23 @@ export async function createHomeScreen(container, router) {
                 </span>
               </button>
 
-              <!-- Misi 3: Pesan Harian -->
+              <!-- Misi 3: Video Animasi Kesehatan Gigi -->
+              <button class="quest-item" data-quest-route="videos?src=misi">
+                <div style="display: flex; align-items: center; gap: 9px;">
+                  <span style="width: 28px; height: 28px; border-radius: 9px; background: #DCFCE7; color: #15803D; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  </span>
+                  <div>
+                    <div style="font-size: 13px; font-weight: 800; color: var(--color-navy); line-height: 1.2;">Video Animasi</div>
+                    <div style="font-size: 11px; font-weight: 600; color: #64748B;">${videoDone ? 'Sudah ditonton!' : 'Super Denis Lawan Karies'}</div>
+                  </div>
+                </div>
+                <span style="font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 10px; background: ${videoDone ? '#DCFCE7' : '#DBEAFE'}; color: ${videoDone ? '#15803D' : '#1D4ED8'}; white-space: nowrap;">
+                  ${videoDone ? 'Selesai ✓' : 'Tonton →'}
+                </span>
+              </button>
+
+              <!-- Misi 4: Pesan Harian -->
               <button class="quest-item" data-quest-route="daily">
                 <div style="display: flex; align-items: center; gap: 9px;">
                   <span style="width: 28px; height: 28px; border-radius: 9px; background: #FEF9C3; color: #A16207; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
@@ -576,12 +593,15 @@ export async function createHomeScreen(container, router) {
           <span class="dock-btn-label">Main</span>
         </button>
 
-        <!-- 4. Kelas Dokter Gigi -->
-        <button class="dock-btn" data-route="videos" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; padding:0;">
-          <div class="dock-btn-inner" style="background:linear-gradient(180deg,#DCFCE7,#86EFAC); border:2.5px solid #16A34A; border-bottom:5px solid #15803D; box-shadow:0 8px 18px rgba(22,163,74,0.28);">
+        <!-- 4. Video Animasi Kesehatan Gigi -->
+        <button class="dock-btn" data-route="videos?src=kelas" title="Video Animasi Kesehatan Gigi" style="border:none; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; padding:0; position:relative;">
+          <div class="dock-btn-inner" style="background:linear-gradient(180deg,#DCFCE7,#86EFAC); border:2.5px solid #16A34A; border-bottom:5px solid #15803D; box-shadow:0 8px 18px rgba(22,163,74,0.28); position:relative; overflow:visible;">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="#166534"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            ${!videoDone ? `
+              <div class="habit-badge" style="position:absolute; top:-5px; right:-5px; width:18px; height:18px; background:#F59E0B; border:2.5px solid #fff; border-radius:50%; box-shadow: 0 2px 6px rgba(245,158,11,0.6);"></div>
+            ` : ''}
           </div>
-          <span class="dock-btn-label">Kelas</span>
+          <span class="dock-btn-label">Video</span>
         </button>
 
         <!-- 5. Toko Aksesori -->
@@ -861,6 +881,23 @@ export async function createHomeScreen(container, router) {
     } catch (e) {}
     container.querySelector('#habit-daily-prompt')?.remove();
   });
+
+  // Prefetch ringan poster & video animasi saat idle agar langsung mulus ketika tombol Video diklik
+  if (!document.getElementById('prefetch-edukasi-video')) {
+    const posterLink = document.createElement('link');
+    posterLink.id = 'prefetch-edukasi-poster';
+    posterLink.rel = 'prefetch';
+    posterLink.as = 'image';
+    posterLink.href = '/media/videos/edukasi_gigi.png';
+    document.head.appendChild(posterLink);
+
+    const videoLink = document.createElement('link');
+    videoLink.id = 'prefetch-edukasi-video';
+    videoLink.rel = 'prefetch';
+    videoLink.as = 'video';
+    videoLink.href = '/stream/videos/edukasi_gigi.mp4';
+    document.head.appendChild(videoLink);
+  }
 
   return {
     destroy() {

@@ -21,6 +21,12 @@ Route::get('/', function () {
     return view('app');
 })->name('home');
 
+// Streaming Video Edukasi stateless dengan dukungan HTTP Byte-Range (206 Partial Content) & Cache
+Route::get('/stream/videos/{filename}', [VideoController::class, 'stream'])
+    ->where('filename', '[A-Za-z0-9_.-]+')
+    ->withoutMiddleware(['web'])
+    ->name('videos.stream');
+
 if (app()->environment('local')) {
     Route::get('/dev/mascot', function () {
         return view('app');

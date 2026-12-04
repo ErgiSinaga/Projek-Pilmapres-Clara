@@ -313,7 +313,7 @@ class TestEngineController extends Controller
         $checkinsDone = $student->completed_checkins_count;
 
         return $activeDays >= ($config['min_active_days'] ?? 3)
-            && $videosCount >= ($config['min_videos'] ?? 4)
+            && $videosCount >= ($config['min_videos'] ?? 1)
             && $petLevel >= ($config['min_level'] ?? 3)
             && $checkinsDone >= ($config['min_checkins'] ?? 3);
     }
