@@ -31,9 +31,13 @@ class DashboardController extends Controller
             ->whereNotNull('finished_at')
             ->count();
 
-        // Rata-rata hari aktif per murid
+        // Rata-rata hari aktif per murid (kompatibel MySQL, MariaDB, PostgreSQL, & SQLite)
+        $dateExpr = DB::connection()->getDriverName() === 'pgsql'
+            ? 'CAST(login_at AS DATE)'
+            : 'DATE(login_at)';
+
         $activeDaysSubquery = LoginLog::whereIn('student_id', $studentIds)
-            ->select('student_id', DB::raw('COUNT(DISTINCT DATE(login_at)) as active_days'))
+            ->select('student_id', DB::raw("COUNT(DISTINCT {$dateExpr}) as active_days"))
             ->groupBy('student_id');
 
         $avgActiveDays = $totalStudents > 0

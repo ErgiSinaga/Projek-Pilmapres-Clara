@@ -210,8 +210,12 @@ class Student extends Authenticatable
 
     public function getActiveDaysCountAttribute(): int
     {
+        $dateExpr = $this->getConnection()->getDriverName() === 'pgsql'
+            ? 'CAST(login_at AS DATE)'
+            : 'DATE(login_at)';
+
         return (int) ($this->loginLogs()
-            ->selectRaw('COUNT(DISTINCT DATE(login_at)) as agg')
+            ->selectRaw("COUNT(DISTINCT {$dateExpr}) as agg")
             ->value('agg') ?? 0);
     }
 }

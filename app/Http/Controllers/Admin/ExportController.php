@@ -13,6 +13,7 @@ use App\Models\TestAnswer;
 use App\Models\VideoProgress;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -298,9 +299,13 @@ class ExportController extends Controller
 
         $header = ['kode_peserta', 'tanggal', 'jumlah_login', 'total_durasi_menit'];
 
+        $dateExpr = DB::connection()->getDriverName() === 'pgsql'
+            ? 'CAST(login_at AS DATE)'
+            : 'DATE(login_at)';
+
         $logs = LoginLog::whereIn('student_id', $studentIds)
-            ->selectRaw('student_id, DATE(login_at) as tgl, COUNT(*) as jml')
-            ->groupBy('student_id', 'tgl')
+            ->selectRaw("student_id, {$dateExpr} as tgl, COUNT(*) as jml")
+            ->groupByRaw("student_id, {$dateExpr}")
             ->orderBy('tgl')
             ->get();
 

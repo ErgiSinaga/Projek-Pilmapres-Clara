@@ -63,8 +63,15 @@ class VideoController extends Controller
                 $unlocked = true;
             }
 
+            $isVercel = isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']);
             $mediaFile = public_path('media/videos/'.($v['file'] ?? ''));
-            $fileExists = File::exists($mediaFile);
+            $fileExists = $isVercel
+                ? ! empty($v['file'])
+                : File::exists($mediaFile);
+
+            $posterExists = isset($v['poster']) && ($isVercel
+                ? ! empty($v['poster'])
+                : File::exists(public_path('media/videos/'.$v['poster'])));
 
             $result[] = [
                 'id' => $vid,
@@ -76,8 +83,10 @@ class VideoController extends Controller
                 'durasi_detik' => $v['durasi_detik'] ?? 120,
                 'file_name' => $v['file'] ?? '',
                 'file_exists' => $fileExists,
-                'file_url' => $fileExists ? route('videos.stream', ['filename' => $v['file']]) : null,
-                'poster_url' => isset($v['poster']) && File::exists(public_path('media/videos/'.$v['poster']))
+                'file_url' => $fileExists
+                    ? ($isVercel ? asset('media/videos/'.$v['file']) : route('videos.stream', ['filename' => $v['file']]))
+                    : null,
+                'poster_url' => $posterExists
                     ? asset('media/videos/'.$v['poster'])
                     : null,
                 'unlocked' => $unlocked,
