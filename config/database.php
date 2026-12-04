@@ -11,6 +11,17 @@ if (is_string($sanitizedDbUrl) && $sanitizedDbUrl !== '') {
         ['', '?', ''],
         $sanitizedDbUrl
     );
+
+    $parsedHost = parse_url($sanitizedDbUrl, PHP_URL_HOST);
+    if (is_string($parsedHost) && str_ends_with($parsedHost, '.neon.tech')) {
+        $endpointId = explode('.', $parsedHost)[0];
+        if (str_ends_with($endpointId, '-pooler')) {
+            $endpointId = substr($endpointId, 0, -7);
+        }
+        if ($endpointId !== '' && ! getenv('PGOPTIONS')) {
+            putenv('PGOPTIONS=endpoint='.$endpointId);
+        }
+    }
 }
 
 return [
