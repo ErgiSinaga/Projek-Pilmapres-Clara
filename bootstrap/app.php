@@ -18,6 +18,12 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL'])) {
+            $exceptions->report(function (Throwable $e): void {
+                error_log('LARAVEL_ERR: '.$e::class.' - '.$e->getMessage().' @ '.$e->getFile().':'.$e->getLine());
+            });
+        }
     })->create();
 
 if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL'])) {
