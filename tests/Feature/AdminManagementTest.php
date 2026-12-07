@@ -160,4 +160,66 @@ class AdminManagementTest extends TestCase
         $this->assertEquals(0, $this->studentA->failed_attempts);
         $this->assertNull($this->studentA->locked_until);
     }
+
+    public function test_custom_student_creation_stores_uppercase_code_and_allows_student_login(): void
+    {
+        $response = $this->actingAs($this->guruA, 'web')->post('/admin/students/custom', [
+            'class_id' => $this->classA->id,
+            'kode' => 'pilmapresfk',
+            'pin' => '2026',
+        ]);
+
+        $response->assertRedirect(route('admin.students.index'));
+        $response->assertSessionHas('new_pin_alert', [
+            'kode' => 'PILMAPRESFK',
+            'pin' => '2026',
+        ]);
+
+        $student = Student::withoutGlobalScopes()->where('kode', 'PILMAPRESFK')->first();
+        $this->assertNotNull($student);
+        $this->assertEquals($this->schoolA->id, $student->school_id);
+        $this->assertEquals($this->classA->id, $student->class_id);
+        $this->assertTrue(Hash::check('2026', $student->pin_hash));
+        $this->assertDatabaseHas('pet_states', ['student_id' => $student->id]);
+
+        // Verify student can immediately log in using lowercase kode + custom 4-digit PIN
+        $loginResponse = $this->postJson('/api/login', [
+            'kode' => 'pilmapresfk',
+            'pin' => '2026',
+        ]);
+
+        $loginResponse->assertStatus(200)
+            ->assertJsonPath('student.kode', 'PILMAPRESFK');
+    }
+
+    public function test_custom_student_creation_rejects_duplicate_code_and_invalid_pin(): void
+    {
+        // Duplicate code (case-insensitive)
+        $dupResponse = $this->actingAs($this->guruA, 'web')->post('/admin/students/custom', [
+            'class_id' => $this->classA->id,
+            'kode' => 's1-01',
+            'pin' => '2026',
+        ]);
+        $dupResponse->assertSessionHasErrors('kode');
+
+        // Invalid PIN (non-numeric or wrong length)
+        $pinResponse = $this->actingAs($this->guruA, 'web')->post('/admin/students/custom', [
+            'class_id' => $this->classA->id,
+            'kode' => 'pilmapresfk',
+            'pin' => '20ab',
+        ]);
+        $pinResponse->assertSessionHasErrors('pin');
+    }
+
+    public function test_guru_cannot_create_custom_student_for_other_school(): void
+    {
+        $response = $this->actingAs($this->guruA, 'web')->post('/admin/students/custom', [
+            'class_id' => $this->classB->id,
+            'kode' => 'pilmapresfk',
+            'pin' => '2026',
+        ]);
+
+        $response->assertStatus(403);
+        $this->assertDatabaseMissing('students', ['kode' => 'PILMAPRESFK']);
+    }
 }

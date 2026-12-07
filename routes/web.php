@@ -100,6 +100,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Manajemen Murid
         Route::get('/students', [StudentManagementController::class, 'index'])->name('students.index');
         Route::post('/students/generate', [StudentManagementController::class, 'generate'])->name('students.generate');
+        Route::post('/students/custom', [StudentManagementController::class, 'storeCustom'])->name('students.store-custom');
         Route::get('/students/cards', [StudentManagementController::class, 'printCards'])->name('students.cards');
         Route::get('/students/{student}', [StudentManagementController::class, 'show'])->name('students.show');
         Route::post('/students/{student}/reset-pin', [StudentManagementController::class, 'resetPin'])->name('students.reset-pin');

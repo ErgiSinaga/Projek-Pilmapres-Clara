@@ -113,6 +113,72 @@ class StudentManagementController extends Controller
         ]);
     }
 
+    public function storeCustom(Request $request): RedirectResponse
+    {
+        Gate::authorize('create', Student::class);
+
+        $pinLength = (int) config('dento.pin_length', 4);
+        $request->merge([
+            'kode' => strtoupper(trim((string) $request->input('kode', ''))),
+            'pin' => trim((string) $request->input('pin', '')),
+        ]);
+
+        $validated = $request->validate(
+            [
+                'class_id' => ['required', 'exists:classes,id'],
+                'kode' => ['required', 'string', 'min:3', 'max:50', 'regex:/^[A-Z0-9_-]+$/', 'unique:students,kode'],
+                'pin' => ['required', 'string', 'digits:'.$pinLength],
+            ],
+            [
+                'class_id.required' => 'Silakan pilih kelas terlebih dahulu.',
+                'kode.required' => 'Kode peserta wajib diisi.',
+                'kode.min' => 'Kode peserta minimal 3 karakter.',
+                'kode.max' => 'Kode peserta maksimal 50 karakter.',
+                'kode.regex' => 'Kode peserta hanya boleh berisi huruf, angka, tanda hubung (-), atau garis bawah (_).',
+                'kode.unique' => 'Kode peserta tersebut sudah digunakan. Pilih kode lain.',
+                'pin.required' => "PIN {$pinLength} digit wajib diisi.",
+                'pin.digits' => "PIN harus berupa tepat {$pinLength} angka (0-9).",
+            ]
+        );
+
+        $class = SchoolClass::with('school')->findOrFail($validated['class_id']);
+        $user = $request->user();
+
+        if ($user->isGuru() && (int) $user->school_id !== (int) $class->school_id) {
+            abort(403, 'Anda tidak berwenang mengelola kelas di luar sekolah Anda.');
+        }
+
+        $student = Student::create([
+            'school_id' => $class->school_id,
+            'class_id' => $class->id,
+            'kode' => $validated['kode'],
+            'pin_hash' => Hash::make($validated['pin']),
+            'pet_name' => null,
+            'failed_attempts' => 0,
+            'locked_until' => null,
+            'consent_confirmed_at' => Carbon::now(),
+        ]);
+
+        PetState::create([
+            'student_id' => $student->id,
+            'kebersihan' => 100,
+            'kebahagiaan' => 100,
+            'koin' => 0,
+            'xp' => 0,
+            'level' => 1,
+            'last_seen_at' => Carbon::now(),
+            'last_decay_at' => Carbon::now(),
+        ]);
+
+        return redirect()->route('admin.students.index')->with([
+            'success' => "Akun peserta {$student->kode} berhasil dibuat.",
+            'new_pin_alert' => [
+                'kode' => $student->kode,
+                'pin' => $validated['pin'],
+            ],
+        ]);
+    }
+
     public function printCards(): View|RedirectResponse
     {
         $cards = session('generated_cards');

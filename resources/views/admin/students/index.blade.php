@@ -17,7 +17,7 @@
             <select name="class_id" required style="padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px;">
                 <option value="">-- Pilih Kelas --</option>
                 @foreach($classes as $c)
-                    <option value="{{ $c->id }}">{{ $c->school->kode }} - {{ $c->nama }}</option>
+                    <option value="{{ $c->id }}" {{ $classes->count() === 1 ? 'selected' : '' }}>{{ $c->school->kode }} - {{ $c->nama }}</option>
                 @endforeach
             </select>
             <input type="number" name="count" min="1" max="50" value="10" required style="width: 70px; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px;">
@@ -28,12 +28,67 @@
     </div>
 </div>
 
+@if($errors->any())
+    <div style="background-color: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 14px;">
+        <strong style="display: block; margin-bottom: 4px;">Gagal menyimpan data:</strong>
+        <ul style="margin: 0; padding-left: 18px;">
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+<!-- Form Buat Akun Manual (Kode & PIN Custom) -->
+<div style="background: #ffffff; padding: 16px 20px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 20px;">
+    <form method="POST" action="{{ route('admin.students.store-custom') }}" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        @csrf
+        <strong style="font-size: 14px; color: var(--color-title); margin-right: 4px;">Buat Akun Manual:</strong>
+        <select name="class_id" required style="padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px;">
+            <option value="">-- Pilih Kelas --</option>
+            @foreach($classes as $c)
+                <option value="{{ $c->id }}" {{ (string) old('class_id') === (string) $c->id || (!old('class_id') && $classes->count() === 1) ? 'selected' : '' }}>
+                    {{ $c->school->kode }} - {{ $c->nama }}
+                </option>
+            @endforeach
+        </select>
+        <input
+            type="text"
+            name="kode"
+            value="{{ old('kode') }}"
+            placeholder="Kode peserta (cth: pilmapresfk)"
+            maxlength="50"
+            required
+            autocomplete="off"
+            style="min-width: 220px; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px;"
+        >
+        <input
+            type="text"
+            name="pin"
+            value="{{ old('pin') }}"
+            placeholder="PIN 4 angka (cth: 2026)"
+            maxlength="4"
+            pattern="[0-9]{4}"
+            inputmode="numeric"
+            required
+            autocomplete="off"
+            style="width: 190px; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px;"
+        >
+        <button type="submit" style="padding: 8px 16px; background-color: var(--color-title); color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px;">
+            + Buat Akun Manual
+        </button>
+    </form>
+    <p style="margin: 8px 0 0 0; font-size: 12px; color: #64748B;">
+        Kode boleh berupa huruf, angka, <code>-</code>, atau <code>_</code> (otomatis disimpan huruf kapital, login tidak membedakan besar/kecil). PIN wajib tepat 4 angka.
+    </p>
+</div>
+
 @if(session('new_pin_alert'))
     <div style="background-color: #fef3c7; border: 2px solid #f59e0b; padding: 16px; border-radius: 8px; margin-bottom: 20px;">
-        <strong style="color: #92400e; font-size: 16px; display: block; margin-bottom: 4px;">⚠️ PIN Baru Dihasilkan:</strong>
+        <strong style="color: #92400e; font-size: 16px; display: block; margin-bottom: 4px;">⚠️ Informasi Akun & PIN:</strong>
         <p style="margin: 0; color: #78350f; font-size: 15px;">
             Kode Peserta: <strong>{{ session('new_pin_alert')['kode'] }}</strong> |
-            PIN Baru: <strong style="font-size: 18px; color: #b45309; background: #fff; padding: 2px 8px; border-radius: 4px; border: 1px dashed #f59e0b;">{{ session('new_pin_alert')['pin'] }}</strong>
+            PIN: <strong style="font-size: 18px; color: #b45309; background: #fff; padding: 2px 8px; border-radius: 4px; border: 1px dashed #f59e0b;">{{ session('new_pin_alert')['pin'] }}</strong>
             <br><small>PIN ini hanya ditampilkan sekarang. Harap segera catat dan serahkan kepada murid!</small>
         </p>
     </div>
