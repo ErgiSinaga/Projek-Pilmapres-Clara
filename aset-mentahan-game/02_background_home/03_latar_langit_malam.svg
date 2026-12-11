@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="1600" height="1000">
+  <defs>
+    <linearGradient id="cosmicSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#142942"/>
+      <stop offset="55%" stop-color="#27537E"/>
+      <stop offset="100%" stop-color="#5BA3D4"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="500" fill="url(#cosmicSky)"/>
+  <circle cx="80" cy="70" r="3" fill="#FFFDF7" opacity="0.9"/>
+  <circle cx="160" cy="130" r="2.5" fill="#FFD65A" opacity="0.85"/>
+  <circle cx="280" cy="50" r="3.5" fill="#FFFDF7" opacity="0.9"/>
+  <circle cx="390" cy="110" r="2" fill="#FFFDF7" opacity="0.8"/>
+  <circle cx="500" cy="45" r="3" fill="#FFD65A" opacity="0.9"/>
+  <circle cx="650" cy="90" r="3.5" fill="#FFFDF7" opacity="0.95"/>
+  <circle cx="720" cy="160" r="2.5" fill="#FFFDF7" opacity="0.75"/>
+  <circle cx="686" cy="72" r="44" fill="#FFE58F" opacity="0.16"/>
+  <path d="M680 50 A26 26 0 1 0 710 86 A22 22 0 1 1 680 50 Z" fill="#FFE58F"/>
+  <path d="M-20 420 Q120 370 270 415 Q420 380 560 415 Q700 375 820 425 L820 500 L-20 500 Z" fill="rgba(255,255,255,0.14)"/>
+  <path d="M-20 450 Q100 405 240 440 Q380 410 520 440 Q680 405 820 450 L820 500 L-20 500 Z" fill="rgba(255,255,255,0.24)"/>
+</svg>

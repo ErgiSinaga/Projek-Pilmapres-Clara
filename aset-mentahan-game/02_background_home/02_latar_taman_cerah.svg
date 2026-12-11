@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="1600" height="1000">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BD8F8"/>
+      <stop offset="65%" stop-color="#D7F0FD"/>
+      <stop offset="100%" stop-color="#F2FAFF"/>
+    </linearGradient>
+    <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7AE091"/>
+      <stop offset="100%" stop-color="#3DB35B"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF099"/>
+      <stop offset="70%" stop-color="#FFE58F" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FFE58F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="350" fill="url(#skyGrad)"/>
+  <circle cx="120" cy="90" r="78" fill="url(#sunGlow)"/>
+  <circle cx="120" cy="90" r="38" fill="#FFE066"/>
+  <path d="M235 106 Q255 74 290 88 Q322 60 355 88 Q385 94 385 120 Q365 138 248 134 Z" fill="#D5EEFA"/>
+  <path d="M240 100 Q260 70 290 85 Q320 60 350 85 Q380 90 380 115 Q360 132 250 128 Z" fill="#FFFFFF"/>
+  <path d="M520 80 Q540 55 570 70 Q600 50 625 75 Q650 80 650 105 Q630 120 530 115 Z" fill="#FFFFFF" opacity="0.95"/>
+  <ellipse cx="620" cy="360" rx="340" ry="110" fill="#9DE8AE"/>
+  <ellipse cx="220" cy="390" rx="400" ry="125" fill="#82DC97"/>
+  <rect x="0" y="340" width="800" height="160" fill="url(#grassGrad)"/>
+  <circle cx="150" cy="384" r="10" fill="#FFFDF7"/>
+  <circle cx="150" cy="384" r="4.5" fill="#FFD65A"/>
+  <circle cx="680" cy="396" r="10" fill="#FFB3C1"/>
+  <circle cx="680" cy="396" r="4.5" fill="#FFD65A"/>
+  <circle cx="590" cy="422" r="8" fill="#FFFDF7"/>
+  <circle cx="590" cy="422" r="4" fill="#4AA8D8"/>
+</svg>

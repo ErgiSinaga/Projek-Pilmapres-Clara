@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 365" width="1380" height="1095">
+  <defs>
+    <linearGradient id="sbWallBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="50%" stop-color="#BBF7D0"/>
+      <stop offset="50%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="460" height="365" fill="url(#sbWallBg)"/>
+  <g opacity="0.25" stroke="#4ADE80" stroke-width="2">
+    <line x1="40" y1="0" x2="40" y2="182"/><line x1="90" y1="0" x2="90" y2="182"/>
+    <line x1="140" y1="0" x2="140" y2="182"/><line x1="320" y1="0" x2="320" y2="182"/>
+    <line x1="370" y1="0" x2="370" y2="182"/><line x1="420" y1="0" x2="420" y2="182"/>
+  </g>
+  <rect x="352" y="16" width="84" height="72" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="4" opacity="0.9"/>
+  <rect x="358" y="22" width="72" height="60" rx="8" fill="#E0F4FD"/>
+  <circle cx="378" cy="40" r="9" fill="#FDE047"/>
+  <line x1="394" y1="22" x2="394" y2="82" stroke="#D97706" stroke-width="3"/>
+  <line x1="358" y1="52" x2="430" y2="52" stroke="#D97706" stroke-width="3"/>
+</svg>

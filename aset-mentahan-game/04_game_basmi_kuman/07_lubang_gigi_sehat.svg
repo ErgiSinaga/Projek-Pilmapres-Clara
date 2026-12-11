@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" width="600" height="550">
+      <defs><linearGradient id="bkTooth" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="72%" stop-color="#F1F9FE"/><stop offset="100%" stop-color="#D7ECF8"/></linearGradient></defs>
+      <path d="M60 12 C40 4, 16 12, 14 40 C12 60, 22 72, 26 90 C30 104, 44 104, 50 92 C54 84, 66 84, 70 92 C76 104, 90 104, 94 90 C98 72, 108 60, 106 40 C104 12, 80 4, 60 12 Z" fill="url(#bkTooth)" stroke="#7CC5E8" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M28 34 Q30 22 44 18" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    </svg>
